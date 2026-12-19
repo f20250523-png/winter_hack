@@ -1,0 +1,120 @@
+run_id,site,role,present,expected,started_at_matches,before,after
+12548/2025-01-01,AGC,arrival,26,28,,pass,pass
+12002/2025-01-02,AGC,departure,19,20,,pass,pass
+12548/2025-01-08,AGC,arrival,26,28,,pass,pass
+12002/2025-01-09,AGC,departure,19,20,,pass,pass
+12548/2025-01-15,AGC,arrival,26,28,,pass,pass
+12002/2025-01-16,AGC,departure,19,20,,NDLS departure delay differs by >1 min,pass
+12548/2025-01-22,AGC,arrival,26,28,,pass,pass
+12002/2025-01-23,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2025-01-29,AGC,arrival,26,28,,pass,pass
+12002/2025-01-30,AGC,departure,19,20,,NDLS departure delay differs by >1 min,pass
+12004/2025-02-05,CNB,arrival,12,14,,NDLS departure delay differs by >1 min,pass
+12308/2025-02-04,CNB,departure,51,56,JU,pass,pass
+12004/2025-02-09,CNB,arrival,13,14,GZB,NDLS departure delay differs by >1 min | GZB arrival reverses chronology,pass
+12308/2025-02-08,CNB,departure,0,0,,Missing or unidentified run | Missing interchange departure,Missing or unidentified run | Missing direct interchange departure
+12004/2025-02-13,CNB,arrival,13,14,,NDLS departure delay differs by >1 min,pass
+12308/2025-02-12,CNB,departure,0,0,,Missing or unidentified run | Missing interchange departure,Missing or unidentified run | Missing direct interchange departure
+12004/2025-02-19,CNB,arrival,13,14,,NDLS departure delay differs by >1 min,pass
+12308/2025-02-18,CNB,departure,52,56,JU,pass,pass
+12004/2025-02-26,CNB,arrival,13,14,GZB,NDLS departure delay differs by >1 min | GZB arrival reverses chronology,pass
+12308/2025-02-25,CNB,departure,0,634,,Missing interchange departure,Missing direct interchange departure
+12007/2025-03-03,SBC,arrival,5,6,,MAS departure delay differs by >1 min,pass
+20660/2025-03-03,SBC,departure,14,14,SBC,pass,pass
+12007/2025-03-10,SBC,arrival,5,6,MAS,pass,pass
+20660/2025-03-10,SBC,departure,13,14,,pass,Missing direct interchange departure
+12007/2025-03-15,SBC,arrival,5,6,,MAS departure delay differs by >1 min,pass
+20660/2025-03-15,SBC,departure,14,14,SBC,pass,pass
+12007/2025-03-21,SBC,arrival,5,6,,pass,pass
+20660/2025-03-21,SBC,departure,14,14,SBC,pass,pass
+12007/2025-03-29,SBC,arrival,6,6,MAS,pass,pass
+20660/2025-03-29,SBC,departure,13,14,,SBC departure delay differs by >1 min,Missing direct interchange departure
+12051/2025-07-02,RN,arrival,17,20,,CSMT departure delay differs by >1 min,pass
+12618/2025-07-01,RN,departure,77,84,,pass,pass
+12051/2025-07-08,RN,arrival,16,20,,CSMT departure delay differs by >1 min,pass
+12618/2025-07-07,RN,departure,79,84,NZM,pass,pass
+12051/2025-07-15,RN,arrival,18,20,,CSMT departure delay differs by >1 min,pass
+12618/2025-07-14,RN,departure,79,84,NZM,pass,pass
+12051/2025-07-22,RN,arrival,17,20,TNA,CSMT departure delay differs by >1 min | TNA arrival reverses chronology,pass
+12618/2025-07-21,RN,departure,79,84,NZM,pass,pass
+12051/2025-07-29,RN,arrival,18,20,,pass,pass
+12618/2025-07-28,RN,departure,78,84,FDB,NZM departure delay differs by >1 min | FDB arrival reverses chronology,pass
+12419/2025-12-03,NDLS,arrival,28,32,LKO,pass,pass
+12013/2025-12-03,NDLS,departure,12,14,,pass,Missing direct interchange departure
+12419/2025-12-08,NDLS,arrival,19,164,,Missing interchange arrival,Missing direct interchange arrival
+12013/2025-12-08,NDLS,departure,12,14,,NDLS departure delay differs by >1 min,Missing direct interchange departure
+12419/2025-12-15,NDLS,arrival,28,32,,pass,pass
+12013/2025-12-15,NDLS,departure,12,14,,pass,Missing direct interchange departure
+12419/2025-12-22,NDLS,arrival,1,32,,LKO departure delay differs by >1 min,Missing upstream departure anchor
+12013/2025-12-22,NDLS,departure,12,14,,pass,Missing direct interchange departure
+12419/2025-12-29,NDLS,arrival,30,32,,LKO departure delay differs by >1 min,pass
+12013/2025-12-29,NDLS,departure,12,14,,NDLS departure delay differs by >1 min,Missing direct interchange departure
+12004/2025-02-03,CNB,arrival,13,14,,pass,pass
+12419/2025-12-02,NDLS,arrival,28,32,ON,LKO departure delay differs by >1 min | ON arrival reverses chronology,pass
+12013/2025-12-02,NDLS,departure,13,14,,NDLS departure delay differs by >1 min,Missing direct interchange departure
+12004/2025-02-12,CNB,arrival,0,0,,Missing or unidentified run | Missing interchange arrival,Missing or unidentified run | Missing direct interchange arrival
+12308/2025-02-11,CNB,departure,53,56,JU,pass,pass
+12548/2026-01-01,AGC,arrival,24,28,,pass,pass
+12002/2026-01-02,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-01-08,AGC,arrival,26,28,,pass,pass
+12002/2026-01-09,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-01-15,AGC,arrival,25,28,,pass,pass
+12002/2026-01-16,AGC,departure,18,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-01-22,AGC,arrival,26,28,,pass,pass
+12002/2026-01-23,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-01-29,AGC,arrival,26,28,,pass,pass
+12002/2026-01-30,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12419/2026-01-03,NDLS,arrival,26,164,,LKO departure delay differs by >1 min | Missing interchange arrival,Missing direct interchange arrival
+12013/2026-01-03,NDLS,departure,12,14,NDLS,pass,pass
+12419/2026-01-10,NDLS,arrival,30,32,,pass,pass
+12013/2026-01-10,NDLS,departure,12,14,UMB,NDLS departure delay differs by >1 min | UMB arrival reverses chronology,Missing direct interchange departure
+12419/2026-01-17,NDLS,arrival,30,164,,Missing interchange arrival,Missing direct interchange arrival
+12013/2026-01-17,NDLS,departure,14,14,NDLS,pass,pass
+12419/2026-01-24,NDLS,arrival,30,32,,LKO departure delay differs by >1 min,pass
+12013/2026-01-24,NDLS,departure,13,14,NDLS,pass,pass
+12419/2026-01-28,NDLS,arrival,30,32,,LKO departure delay differs by >1 min,pass
+12013/2026-01-28,NDLS,departure,12,14,SIR,NDLS departure delay differs by >1 min | UMB arrival reverses chronology,Missing direct interchange departure
+12007/2026-01-05,SBC,arrival,5,6,KPD,MAS departure delay differs by >1 min | KPD arrival reverses chronology,pass
+20660/2026-01-05,SBC,departure,14,14,SBC,pass,pass
+12007/2026-01-12,SBC,arrival,5,6,,pass,pass
+20660/2026-01-12,SBC,departure,13,14,KGI,SBC departure delay differs by >1 min | KGI arrival reverses chronology,Missing direct interchange departure
+12007/2026-01-19,SBC,arrival,5,6,,MAS departure delay differs by >1 min,pass
+20660/2026-01-19,SBC,departure,14,14,SBC,pass,pass
+12007/2026-01-26,SBC,arrival,5,6,,MAS departure delay differs by >1 min,pass
+20660/2026-01-26,SBC,departure,14,14,SBC,pass,pass
+12007/2026-01-31,SBC,arrival,4,6,KPD,MAS departure delay differs by >1 min | KPD arrival reverses chronology,pass
+20660/2026-01-31,SBC,departure,13,14,KGI,SBC departure delay differs by >1 min | KGI arrival reverses chronology,Missing direct interchange departure
+12548/2026-04-01,AGC,arrival,26,28,,SBIB departure delay differs by >1 min,pass
+12002/2026-04-02,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-04-08,AGC,arrival,26,28,MSH,SBIB departure delay differs by >1 min | MSH arrival reverses chronology,pass
+12002/2026-04-09,AGC,departure,18,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-04-15,AGC,arrival,26,28,MSH,SBIB departure delay differs by >1 min | MSH arrival reverses chronology,pass
+12002/2026-04-16,AGC,departure,18,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-04-22,AGC,arrival,24,28,,pass,pass
+12002/2026-04-23,AGC,departure,18,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12548/2026-04-29,AGC,arrival,24,28,MSH,SBIB departure delay differs by >1 min | MSH arrival reverses chronology,pass
+12002/2026-04-30,AGC,departure,19,20,MTJ,NDLS departure delay differs by >1 min | MTJ arrival reverses chronology,pass
+12419/2026-04-03,NDLS,arrival,30,32,,LKO departure delay differs by >1 min,pass
+12013/2026-04-03,NDLS,departure,13,14,NDLS,pass,pass
+12419/2026-04-10,NDLS,arrival,30,32,,pass,pass
+12013/2026-04-10,NDLS,departure,12,14,SIR,NDLS departure delay differs by >1 min | UMB arrival reverses chronology,Missing direct interchange departure
+12419/2026-04-17,NDLS,arrival,32,34,,pass,pass
+12013/2026-04-17,NDLS,departure,12,14,UMB,NDLS departure delay differs by >1 min | UMB arrival reverses chronology,Missing direct interchange departure
+12419/2026-04-24,NDLS,arrival,32,34,,LKO departure delay differs by >1 min,pass
+12013/2026-04-24,NDLS,departure,12,14,NDLS,pass,pass
+12419/2026-04-28,NDLS,arrival,30,164,,LKO departure delay differs by >1 min | Missing interchange arrival,Missing direct interchange arrival
+12013/2026-04-28,NDLS,departure,14,14,NDLS,pass,pass
+12007/2026-04-04,SBC,arrival,6,6,MAS,pass,pass
+20660/2026-04-04,SBC,departure,14,14,SBC,pass,pass
+12007/2026-04-11,SBC,arrival,5,6,KPD,MAS departure delay differs by >1 min | KPD arrival reverses chronology,pass
+20660/2026-04-11,SBC,departure,13,14,KGI,SBC departure delay differs by >1 min | KGI arrival reverses chronology,Missing direct interchange departure
+12007/2026-04-18,SBC,arrival,5,6,,pass,pass
+20660/2026-04-18,SBC,departure,13,14,KGI,SBC departure delay differs by >1 min | KGI arrival reverses chronology,Missing direct interchange departure
+12007/2026-04-25,SBC,arrival,5,6,KPD,MAS departure delay differs by >1 min | KPD arrival reverses chronology,pass
+20660/2026-04-25,SBC,departure,14,14,SBC,pass,pass
+12007/2026-04-29,SBC,arrival,5,6,,MAS departure delay differs by >1 min,pass
+20660/2026-04-29,SBC,departure,13,14,KGI,SBC departure delay differs by >1 min | KGI arrival reverses chronology,Missing direct interchange departure
+12548/2025-12-17,AGC,arrival,26,28,,SBIB departure delay differs by >1 min,pass
+12280/2025-12-18,AGC,departure,15,22,NZM,NDLS departure delay differs by >1 min | NZM arrival reverses chronology,pass
+12548/2026-12-17,AGC,arrival,29,30,GG,pass,pass
+12280/2026-12-18,AGC,departure,14,20,NZM,pass,pass

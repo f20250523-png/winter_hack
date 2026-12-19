@@ -47,3 +47,74 @@ models/segment_runtime.py used by python validate.py for offline VALIDATION_REPO
 Next recording 21 Dec 04:05 IST, see Phase 6. Run python collect.py --fetch then python validate.py once required environment is present. Report is regenerated offline. Prior phase notes describe the initial sample only.
 ### Final verification
 tests/test_guard.py mocks HTTP errors, cache, headers, redaction and daily cap. Across runs 23 passed, 3 expected failures. No live credential loaded. Caller must set RAILCORE_API_KEY for validation. Legacy standalone CLI is unchanged and outside the validation ledger. RailCore docs describe actual destination ETA after completion, but 12280 lacked eta_destination_at and several actuals. Use station actuals only. Avoid simultaneous collectors. No evidence to claim useful candidate accuracy yet.
+
+### Historical availability check, 19 December 2026
+23 new guarded probes, 28 attempts total, 36 history attempts left. Used the existing Windows credential mapped to RAILCORE_API_KEY in the child process only. Raw responses and ledger saved locally. Oldest observed actual 12280 JHS 20 Dec 2018 14:03 IST (only one actual station). Earliest sampled 12280 AGC departure 19 Dec 2019 11:38. Earliest sampled matching AGC arrival and departure 15 Jun 2023 07:20:36 and 09:54:37. Also both AGC events on 18 Dec 2023, 19 Dec 2024, 18 Dec 2025. Availability varies by date. 2025 pair has 12548 COMPLETED, 12280 AT_STATION with AGC actual departure. The current completed-only collector will skip this pair and may repeat the probe. Check cached dates before further collection. No universal cutoff established.
+
+### 2025 seasonal collection — Step 0, 19 December 2026
+One call for 12548 originating 1 Jan 2025. Cached data/raw/12548/2025-01-01.json, HTTP 200 COMPLETED. Of 28 scheduled events at 15 stops, 26 had actual timestamps. SBIB and PDWA lacked actual departures. AGC actual arrival 2 Jan 11:25:35 IST. Applied the requested full station history check and stopped before pair collection. Ledger 29 calls today including 28 earlier attempts. No validation run.
+
+## 2025 seasonal collection update — 19 December 2026
+
+One of 25 pairs accepted. The 1 January 12548 origin run reached AGC on 2 January at 11:25:35 IST against 07:15 (+250 min 35 s). Train 12002 departed 09:41:03 against 07:55. Scheduled gap 40 minutes. The connection was missed by 104 min 32 s before transfer time. Treat as a fog-season example, weather unverified. Timestamps present 26/28 and 19/20. Missing events retained as blank.
+
+12004 eligible on 3 February at CNB, scheduled arrival 11:23. Skip 3 March SBC (12007 had only one upstream station with actuals), and 2 December NDLS (12013 missing origin departure). July pending. Sample too small for seasonal scoring. Earlier validation tables refer to December 2026 only.
+
+RailCore route discovery rejected historical date 2025-02-03 (400) and returned 403 SCOPE_MISSING for CNB–PRYJ on 2026-12-21. Enable journeys:read. Use another future service date to discover candidates, then verify every 2025 timetable from its own run. Task ledger journey seasons2025 has 7/80 requests including probe, day total 35/90. Resume using season_fetch.py and data/processed/seasons2025/plan.json. python season_data.py regenerates runs.csv, connections.csv and availability.csv there. The original CSVs remain available for the earlier study.
+
+## Seasonal data checkpoint — 19 December 2026, daily cap reached
+
+This supersedes the earlier one-pair checkpoint. 21/25 usable 2025 connections, 42 accepted runs, 634 station rows. Today 90/90 attempts including 28 before this task. Task seasons2025 used 62/80 including discovery and probe. 18 calls remain after midnight IST. The next collection must read data/calls.sqlite, data/processed/seasons2025/plan.json and availability.csv, and reuse all cached responses. Never repeat an attempted train/date. No scoring at this checkpoint.
+
+RailCore granted journeys:read. Route discovery requires present/future dates so candidates came from 22 Dec 2026 route searches. Each scheduled gap below comes from that pair's own historical responses. Source https://railcore.tech/docs/api/live-train defines started_at as actual departure at the first station. Count it only at that station, including upstream evidence for 12007 at MAS. Preserve missing station actuals in runs.csv, keep started_at separately, record departure_source in connections.csv. This resolves the earlier rejection of 3 March and 2 December. Season labels describe calendar periods. Routes and seasons are confounded.
+
+- AGC 12548 to 12002, Jan 2/9/16/23/30, terminating, requested pair, 40 min. 1 Jan origin arrived on 2 Jan 11:25:35 vs 07:15, +250m35s. 12002 left 09:41:03. Missed by 104m32s.
+- CNB 12004 to 12308, Feb 5/19, passing, 107 min. 12308 runs four days per week, enters CNB on day 2. Feb 9/13 had no second run (404), Feb 26 missing second departure. Feb 3 had only an inbound probe. Feb 12 outgoing is cached and eligible (Feb 11 origin). Fetch 12004 Feb 12 first. For two more pairs try Fri origins Feb 7/21 for 12308 and next-day 12004, verifying availability before spending both calls. Alternatives include Feb 14 origin, other verified running days. Keep one train pair per site.
+- SBC 12007 to 20660, Mar 3/10/15/21/29, passing, avoids Thursdays, daily Mysuru departure, 60 min.
+- RN 12051 to 12618, Jul 2/8/15/22/29, passing, daily southbound services, 2025 monsoon gap 85 min. 12618 starts previous day.
+- NDLS 12419 to 12013, Dec 2/3/15/29, terminating, daily inbound from Lucknow, 90 min. Dec 8 missing inbound arrival, Dec 22 insufficient upstream reports. Try Dec 20 or 21 to spread dates. Fetch 12419 first.
+
+Use season_fetch.fetch and season_data.inspect, persist plan after each change and season_data.build(plan) after collection. Client reads RAILCORE_KEY then RAILCORE_API_KEY, load Windows user variables into process if needed. Each fetch reserves a call in the existing ledger and checks both caps. Run only the seasonal validation after collection per latest Steps 1–5. Keep the legacy study independent. New CSVs under data/processed/seasons2025. No replacements of named trains so far.
+
+## 21-date 2025 offline study — 19 December 2026
+Run python -B -m pytest -p no:cacheprovider -q tests/test_maths_2025.py -rx and python -B math2025.py in the project root. Rerun after tomorrow's collection adds four dates. Check the narrative and denominators against the expanded data. VALIDATION_REPORT_legacy.md retains the earlier study. The older validate.py targets a different dataset and overwrites VALIDATION_REPORT.md.
+
+No network, training, ledger access, schedule changes or production edits in this study. New tests 18 passed including 8 known answers and 500 randomized trials, six strict expected failures (test_diverted both legs, test_reversed both legs and both arrival orders). Verify chronology before declaring a final outcome and classify a confirmed lost interchange on diversion. These are proposals only.
+
+Station fields present 1088/1184. Six of 21 dates pass the one-minute rule when using started_at as actual origin departure where station departure is absent. All 15 rejected dates had conflicting zero origin delay, four also had reversed events. Excluded from Parts 3–5, including 29 December. First At Risk lead 466.05 and 245.63 minutes on 2 Jan and 15 Dec, respectively. Both UNKNOWN at departure and MISSED after arrival. One false alarm among four eligible positive gaps (9 Jan AGC, 95 min). Naive also 1/4. Shifted T=13 Brier 0.1191 vs 0.1314 naive, 6165 forecast ticks across 90 scenarios, two real misses, not interpretable. No tuning. Arrival tails 46.1% low, 23.6% high on 1312 repeated ticks across all 21. Integrity subset 38.0% and 42.0% on 405 ticks. Keep the original data flags available and investigate origin delay semantics before relaxing integrity rules.
+## Additional 2026 RailCore sample collected 19 December 2026
+
+The user authorized 60 additional calls on the separate key. The ledger records paid60_dec19, 60 distinct HTTP 200 responses, last header 440 credits remaining. This is independent of seasons2025 and its 80-attempt cap. Preserve the original sample. No fitting or scoring performed.
+
+Sampling plan fixed before fetching. January and April 2026 each cover five dates per pair, AGC 12548 to 12002, NDLS 12419 to 12013, SBC 12007 to 20660. The dates differ across routes. Treat months as calendar groups. Times include IST offsets and gaps use minutes. Missing values stay blank.
+
+- all_station_rows.csv contains all 830 station rows across 60 runs. plan.json lists site, journey date, first train and origin date, second train and origin date, calendar group.
+- availability.csv contains the original minimum-data checks. Three 12419 arrivals are missing. audited_connections.csv shows the original audit for the other 27 pairs. Its started_at fallback may be unreliable. strict_connections.csv contains the sole pass (4 April, Bengaluru).
+- direct_checks.csv flags when started_at equals a later departure (26 runs). direct_pairs.csv is a separate exploratory subset of 14 pairs. It ignores started_at entirely, requires direct interchange events and original upstream coverage from station fields, and checks chronology and available delay fields within one minute. It includes a 36-minute negative gap at NDLS on January 24. That date failed the original full audit. Keep these results apart from strict validation.
+- checked_segments.csv contains 226 non-origin stopping departures to interchange arrivals over 27 Train 1 dates. Both endpoints have direct actuals and agree with their reported delays within one minute. Extra delay is arrival delay minus upstream departure delay. Use these for segment maths only. Split by journey date, since multiple observations on one run are dependent.
+
+### Calibration part 1
+Across the 2025–26 seasonal plans and paired Agra cache, 93 of 119 run-role records pass versus 53 under the earlier started_at rule. Connections rose from 8 to 35 of 59 candidates. Missing direct departure still excludes 15 and 29 December 2025 NDLS. 24 January 2026 qualifies. See data/processed/calibration for all exclusions.
+
+### Calibration part 2
+415 departure-to-arrival observations from 54 inbound runs in data/processed/calibration_obs.csv. Each observation retains the run identity and scheduled horizon.
+
+### Calibration part 3
+config/delay_profiles.json holds the full-sample research table. Replay fits separate profiles in each fold. Each run receives equal total weight per fitted pool. Minimum eight runs and strictly ordered quantiles, with horizon pool then all-data fallback.
+
+### Calibration part 4
+Completed held-out replay with both splits. Coverage, Brier, shift calibration, warnings and real outcomes are in data/processed/calibration. Origin gaps were not imputed.
+
+### Calibration parts 4 and 5
+Completed leave-one-run-out and 2025-to-2026 replay, including January and April 2026 separately. Table alone and table plus overdue re-anchoring passed all four criteria in leave-one-run-out. Both failed coverage in the year split. The combined variant also added false alarms. Re-anchoring alone failed coverage and T=13 Brier in both checks. No calibration candidate was adopted. The exact delay range and probability formula stay at their v5.1 values.
+
+### Calibration part 6
+Fog Mode v5.2 validates actual event order before terminal states, detects a confirmed loss of the interchange on diversion or partial cancellation, and carries At Risk with data_delayed across stale inputs. Pass the previous state of the same journey via previous_state or CLI --previous-state. The recorder loads the prior tick for the same journey. Fresh departure evidence and contradictory timestamps can end a stale hold. January 2 retained At Risk for 19 affected stale ticks. Its recorded departure remained UNKNOWN until the arrival order could be confirmed. Probability functions and thresholds are unchanged. Full suite 52 passed, 2 expected failures for fresh-report threshold hysteresis, 1 external pytest-plugin deprecation warning.
+
+Offline rerun from project root
+1. python -B prepare_calibration.py
+2. python -B score_calibration.py
+3. python -B calibration_report.py
+4. python -m pytest -q
+
+CALIBRATION_REPORT.md explains the v5.2 decision and points to the detailed CSVs. VALIDATION_REPORT.md retains the earlier validation as a historical snapshot. This task made zero API calls and did not access the key, call ledger or collection schedule.

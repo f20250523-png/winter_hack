@@ -1,0 +1,501 @@
+check,group,variant,unit,n,distinct_runs,real_misses,interpretation,below,within,above
+LOO,<90,Naive,run,34,34,1,not interpretable,0.5882352941176471,0.0,0.4117647058823529
+LOO,<90,Naive,forecast,476,34,1,not interpretable,0.48739495798319327,0.0,0.5126050420168067
+LOO,<90,Production,run,34,34,1,not interpretable,0.5294117647058824,0.35294117647058826,0.11764705882352941
+LOO,<90,Production,forecast,476,34,1,not interpretable,0.41596638655462187,0.4096638655462185,0.17436974789915966
+LOO,<90,Re-anchor,run,34,34,1,not interpretable,0.5588235294117647,0.4411764705882353,0.0
+LOO,<90,Re-anchor,forecast,476,34,1,not interpretable,0.4180672268907563,0.4369747899159664,0.14495798319327732
+LOO,<90,Table,run,34,34,1,not interpretable,0.08823529411764706,0.8235294117647058,0.08823529411764706
+LOO,<90,Table,forecast,476,34,1,not interpretable,0.04831932773109244,0.7878151260504201,0.1638655462184874
+LOO,<90,Table + re-anchor,run,34,34,1,not interpretable,0.11764705882352941,0.8823529411764706,0.0
+LOO,<90,Table + re-anchor,forecast,476,34,1,not interpretable,0.05042016806722689,0.8046218487394958,0.14495798319327732
+LOO,>=90,Naive,run,54,54,2,not interpretable,0.8333333333333334,0.0,0.16666666666666666
+LOO,>=90,Naive,forecast,2478,54,2,not interpretable,0.6876513317191283,0.0,0.31234866828087166
+LOO,>=90,Production,run,54,54,2,not interpretable,0.7592592592592593,0.2222222222222222,0.018518518518518517
+LOO,>=90,Production,forecast,2478,54,2,not interpretable,0.6053268765133172,0.2271993543179984,0.16747376916868442
+LOO,>=90,Re-anchor,run,54,54,2,not interpretable,0.7777777777777778,0.2037037037037037,0.018518518518518517
+LOO,>=90,Re-anchor,forecast,2478,54,2,not interpretable,0.6057304277643261,0.22679580306698952,0.16747376916868442
+LOO,>=90,Table,run,54,54,2,not interpretable,0.2037037037037037,0.7592592592592593,0.037037037037037035
+LOO,>=90,Table,forecast,2478,54,2,not interpretable,0.11864406779661017,0.7320419693301049,0.1493139628732849
+LOO,>=90,Table + re-anchor,run,54,54,2,not interpretable,0.2037037037037037,0.7962962962962963,0.0
+LOO,>=90,Table + re-anchor,forecast,2478,54,2,not interpretable,0.11864406779661017,0.7332526230831315,0.14810330912025826
+LOO,AGC,Naive,run,17,17,1,not interpretable,0.8823529411764706,0.0,0.11764705882352941
+LOO,AGC,Naive,forecast,988,17,1,not interpretable,0.6255060728744939,0.0,0.37449392712550605
+LOO,AGC,Production,run,17,17,1,not interpretable,0.8235294117647058,0.17647058823529413,0.0
+LOO,AGC,Production,forecast,988,17,1,not interpretable,0.5738866396761133,0.17307692307692307,0.25303643724696356
+LOO,AGC,Re-anchor,run,17,17,1,not interpretable,0.8235294117647058,0.17647058823529413,0.0
+LOO,AGC,Re-anchor,forecast,988,17,1,not interpretable,0.5738866396761133,0.17307692307692307,0.25303643724696356
+LOO,AGC,Table,run,17,17,1,not interpretable,0.29411764705882354,0.5882352941176471,0.11764705882352941
+LOO,AGC,Table,forecast,988,17,1,not interpretable,0.13360323886639677,0.6882591093117408,0.17813765182186234
+LOO,AGC,Table + re-anchor,run,17,17,1,not interpretable,0.29411764705882354,0.7058823529411765,0.0
+LOO,AGC,Table + re-anchor,forecast,988,17,1,not interpretable,0.13360323886639677,0.6912955465587044,0.17510121457489877
+LOO,AGC <90,Naive,run,13,13,0,not interpretable,0.8461538461538461,0.0,0.15384615384615385
+LOO,AGC <90,Naive,forecast,163,13,0,not interpretable,0.7730061349693251,0.0,0.22699386503067484
+LOO,AGC <90,Production,run,13,13,0,not interpretable,0.7692307692307693,0.23076923076923078,0.0
+LOO,AGC <90,Production,forecast,163,13,0,not interpretable,0.6748466257668712,0.32515337423312884,0.0
+LOO,AGC <90,Re-anchor,run,13,13,0,not interpretable,0.7692307692307693,0.23076923076923078,0.0
+LOO,AGC <90,Re-anchor,forecast,163,13,0,not interpretable,0.6748466257668712,0.32515337423312884,0.0
+LOO,AGC <90,Table,run,13,13,0,not interpretable,0.15384615384615385,0.6923076923076923,0.15384615384615385
+LOO,AGC <90,Table,forecast,163,13,0,not interpretable,0.09815950920245399,0.6748466257668712,0.22699386503067484
+LOO,AGC <90,Table + re-anchor,run,13,13,0,not interpretable,0.15384615384615385,0.8461538461538461,0.0
+LOO,AGC <90,Table + re-anchor,forecast,163,13,0,not interpretable,0.09815950920245399,0.6932515337423313,0.2085889570552147
+LOO,AGC >=90,Naive,run,17,17,1,not interpretable,0.8235294117647058,0.0,0.17647058823529413
+LOO,AGC >=90,Naive,forecast,825,17,1,not interpretable,0.5963636363636363,0.0,0.4036363636363636
+LOO,AGC >=90,Production,run,17,17,1,not interpretable,0.8235294117647058,0.17647058823529413,0.0
+LOO,AGC >=90,Production,forecast,825,17,1,not interpretable,0.553939393939394,0.14303030303030304,0.30303030303030304
+LOO,AGC >=90,Re-anchor,run,17,17,1,not interpretable,0.8235294117647058,0.17647058823529413,0.0
+LOO,AGC >=90,Re-anchor,forecast,825,17,1,not interpretable,0.553939393939394,0.14303030303030304,0.30303030303030304
+LOO,AGC >=90,Table,run,17,17,1,not interpretable,0.23529411764705882,0.7647058823529411,0.0
+LOO,AGC >=90,Table,forecast,825,17,1,not interpretable,0.1406060606060606,0.6909090909090909,0.1684848484848485
+LOO,AGC >=90,Table + re-anchor,run,17,17,1,not interpretable,0.23529411764705882,0.7647058823529411,0.0
+LOO,AGC >=90,Table + re-anchor,forecast,825,17,1,not interpretable,0.1406060606060606,0.6909090909090909,0.1684848484848485
+LOO,All,Naive,run,54,54,2,not interpretable,0.7037037037037037,0.0,0.2962962962962963
+LOO,All,Naive,forecast,2954,54,2,not interpretable,0.6553825321597834,0.0,0.34461746784021663
+LOO,All,Production,run,54,54,2,not interpretable,0.6296296296296297,0.2962962962962963,0.07407407407407407
+LOO,All,Production,forecast,2954,54,2,not interpretable,0.5748138117806364,0.25660121868652674,0.16858496953283683
+LOO,All,Re-anchor,run,54,54,2,not interpretable,0.6666666666666666,0.3333333333333333,0.0
+LOO,All,Re-anchor,forecast,2954,54,2,not interpretable,0.5754908598510494,0.26066350710900477,0.16384563303994584
+LOO,All,Table,run,54,54,2,not interpretable,0.16666666666666666,0.7407407407407407,0.09259259259259259
+LOO,All,Table,forecast,2954,54,2,not interpretable,0.10731211916046039,0.7410291130670278,0.15165876777251186
+LOO,All,Table + re-anchor,run,54,54,2,not interpretable,0.18518518518518517,0.8148148148148148,0.0
+LOO,All,Table + re-anchor,forecast,2954,54,2,not interpretable,0.10765064319566689,0.7447528774542993,0.14759647935003387
+LOO,CNB,Naive,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB,Naive,forecast,335,6,0,not interpretable,0.8746268656716418,0.0,0.1253731343283582
+LOO,CNB,Production,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB,Production,forecast,335,6,0,not interpretable,0.7910447761194029,0.14626865671641792,0.0626865671641791
+LOO,CNB,Re-anchor,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB,Re-anchor,forecast,335,6,0,not interpretable,0.7910447761194029,0.14626865671641792,0.0626865671641791
+LOO,CNB,Table,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB,Table,forecast,335,6,0,not interpretable,0.0,0.9373134328358209,0.0626865671641791
+LOO,CNB,Table + re-anchor,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB,Table + re-anchor,forecast,335,6,0,not interpretable,0.0,0.9373134328358209,0.0626865671641791
+LOO,CNB <90,Naive,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB <90,Naive,forecast,74,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB <90,Production,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB <90,Production,forecast,74,6,0,not interpretable,0.9864864864864865,0.013513513513513514,0.0
+LOO,CNB <90,Re-anchor,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB <90,Re-anchor,forecast,74,6,0,not interpretable,0.9864864864864865,0.013513513513513514,0.0
+LOO,CNB <90,Table,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB <90,Table,forecast,74,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB <90,Table + re-anchor,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB <90,Table + re-anchor,forecast,74,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB >=90,Naive,run,6,6,0,not interpretable,1.0,0.0,0.0
+LOO,CNB >=90,Naive,forecast,261,6,0,not interpretable,0.8390804597701149,0.0,0.16091954022988506
+LOO,CNB >=90,Production,run,6,6,0,not interpretable,0.8333333333333334,0.16666666666666666,0.0
+LOO,CNB >=90,Production,forecast,261,6,0,not interpretable,0.735632183908046,0.1839080459770115,0.08045977011494253
+LOO,CNB >=90,Re-anchor,run,6,6,0,not interpretable,0.8333333333333334,0.16666666666666666,0.0
+LOO,CNB >=90,Re-anchor,forecast,261,6,0,not interpretable,0.735632183908046,0.1839080459770115,0.08045977011494253
+LOO,CNB >=90,Table,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB >=90,Table,forecast,261,6,0,not interpretable,0.0,0.9195402298850575,0.08045977011494253
+LOO,CNB >=90,Table + re-anchor,run,6,6,0,not interpretable,0.0,1.0,0.0
+LOO,CNB >=90,Table + re-anchor,forecast,261,6,0,not interpretable,0.0,0.9195402298850575,0.08045977011494253
+LOO,NDLS,Naive,run,11,11,1,not interpretable,0.2727272727272727,0.0,0.7272727272727273
+LOO,NDLS,Naive,forecast,738,11,1,not interpretable,0.5691056910569106,0.0,0.43089430894308944
+LOO,NDLS,Production,run,11,11,1,not interpretable,0.2727272727272727,0.36363636363636365,0.36363636363636365
+LOO,NDLS,Production,forecast,738,11,1,not interpretable,0.5338753387533876,0.17073170731707318,0.2953929539295393
+LOO,NDLS,Re-anchor,run,11,11,1,not interpretable,0.2727272727272727,0.7272727272727273,0.0
+LOO,NDLS,Re-anchor,forecast,738,11,1,not interpretable,0.5338753387533876,0.1897018970189702,0.2764227642276423
+LOO,NDLS,Table,run,11,11,1,not interpretable,0.18181818181818182,0.7272727272727273,0.09090909090909091
+LOO,NDLS,Table,forecast,738,11,1,not interpretable,0.15989159891598917,0.6151761517615176,0.22493224932249323
+LOO,NDLS,Table + re-anchor,run,11,11,1,not interpretable,0.18181818181818182,0.8181818181818182,0.0
+LOO,NDLS,Table + re-anchor,forecast,738,11,1,not interpretable,0.15989159891598917,0.6233062330623306,0.21680216802168023
+LOO,NDLS <90,Naive,run,10,10,1,not interpretable,0.2,0.0,0.8
+LOO,NDLS <90,Naive,forecast,141,10,1,not interpretable,0.12056737588652482,0.0,0.8794326241134752
+LOO,NDLS <90,Production,run,10,10,1,not interpretable,0.2,0.4,0.4
+LOO,NDLS <90,Production,forecast,141,10,1,not interpretable,0.10638297872340426,0.3617021276595745,0.5319148936170213
+LOO,NDLS <90,Re-anchor,run,10,10,1,not interpretable,0.2,0.8,0.0
+LOO,NDLS <90,Re-anchor,forecast,141,10,1,not interpretable,0.10638297872340426,0.46099290780141844,0.4326241134751773
+LOO,NDLS <90,Table,run,10,10,1,not interpretable,0.1,0.8,0.1
+LOO,NDLS <90,Table,forecast,141,10,1,not interpretable,0.04964539007092199,0.7163120567375887,0.23404255319148937
+LOO,NDLS <90,Table + re-anchor,run,10,10,1,not interpretable,0.1,0.9,0.0
+LOO,NDLS <90,Table + re-anchor,forecast,141,10,1,not interpretable,0.04964539007092199,0.7588652482269503,0.19148936170212766
+LOO,NDLS >=90,Naive,run,11,11,1,not interpretable,0.8181818181818182,0.0,0.18181818181818182
+LOO,NDLS >=90,Naive,forecast,597,11,1,not interpretable,0.6750418760469011,0.0,0.3249581239530988
+LOO,NDLS >=90,Production,run,11,11,1,not interpretable,0.8181818181818182,0.09090909090909091,0.09090909090909091
+LOO,NDLS >=90,Production,forecast,597,11,1,not interpretable,0.6348408710217756,0.12562814070351758,0.23953098827470687
+LOO,NDLS >=90,Re-anchor,run,11,11,1,not interpretable,0.8181818181818182,0.09090909090909091,0.09090909090909091
+LOO,NDLS >=90,Re-anchor,forecast,597,11,1,not interpretable,0.6348408710217756,0.12562814070351758,0.23953098827470687
+LOO,NDLS >=90,Table,run,11,11,1,not interpretable,0.45454545454545453,0.5454545454545454,0.0
+LOO,NDLS >=90,Table,forecast,597,11,1,not interpretable,0.18592964824120603,0.5912897822445561,0.22278056951423786
+LOO,NDLS >=90,Table + re-anchor,run,11,11,1,not interpretable,0.45454545454545453,0.5454545454545454,0.0
+LOO,NDLS >=90,Table + re-anchor,forecast,597,11,1,not interpretable,0.18592964824120603,0.5912897822445561,0.22278056951423786
+LOO,RN,Naive,run,5,5,0,not interpretable,0.2,0.0,0.8
+LOO,RN,Naive,forecast,297,5,0,not interpretable,0.43097643097643096,0.0,0.569023569023569
+LOO,RN,Production,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN,Production,forecast,297,5,0,not interpretable,0.23905723905723905,0.7306397306397306,0.030303030303030304
+LOO,RN,Re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+LOO,RN,Re-anchor,forecast,297,5,0,not interpretable,0.24242424242424243,0.7272727272727273,0.030303030303030304
+LOO,RN,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN,Table,forecast,297,5,0,not interpretable,0.0,0.9730639730639731,0.026936026936026935
+LOO,RN,Table + re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+LOO,RN,Table + re-anchor,forecast,297,5,0,not interpretable,0.003367003367003367,0.9696969696969697,0.026936026936026935
+LOO,RN <90,Naive,run,5,5,0,not interpretable,0.2,0.0,0.8
+LOO,RN <90,Naive,forecast,98,5,0,not interpretable,0.15306122448979592,0.0,0.8469387755102041
+LOO,RN <90,Production,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN <90,Production,forecast,98,5,0,not interpretable,0.0,0.9183673469387755,0.08163265306122448
+LOO,RN <90,Re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+LOO,RN <90,Re-anchor,forecast,98,5,0,not interpretable,0.01020408163265306,0.9081632653061225,0.08163265306122448
+LOO,RN <90,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN <90,Table,forecast,98,5,0,not interpretable,0.0,0.9183673469387755,0.08163265306122448
+LOO,RN <90,Table + re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+LOO,RN <90,Table + re-anchor,forecast,98,5,0,not interpretable,0.01020408163265306,0.9081632653061225,0.08163265306122448
+LOO,RN >=90,Naive,run,5,5,0,not interpretable,0.6,0.0,0.4
+LOO,RN >=90,Naive,forecast,199,5,0,not interpretable,0.5678391959798995,0.0,0.4321608040201005
+LOO,RN >=90,Production,run,5,5,0,not interpretable,0.4,0.6,0.0
+LOO,RN >=90,Production,forecast,199,5,0,not interpretable,0.35678391959798994,0.6381909547738693,0.005025125628140704
+LOO,RN >=90,Re-anchor,run,5,5,0,not interpretable,0.4,0.6,0.0
+LOO,RN >=90,Re-anchor,forecast,199,5,0,not interpretable,0.35678391959798994,0.6381909547738693,0.005025125628140704
+LOO,RN >=90,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN >=90,Table,forecast,199,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN >=90,Table + re-anchor,run,5,5,0,not interpretable,0.0,1.0,0.0
+LOO,RN >=90,Table + re-anchor,forecast,199,5,0,not interpretable,0.0,1.0,0.0
+LOO,SBC,Naive,run,15,15,0,not interpretable,0.8666666666666667,0.0,0.13333333333333333
+LOO,SBC,Naive,forecast,596,15,0,not interpretable,0.8003355704697986,0.0,0.19966442953020133
+LOO,SBC,Production,run,15,15,0,not interpretable,0.7333333333333333,0.26666666666666666,0.0
+LOO,SBC,Production,forecast,596,15,0,not interpretable,0.6728187919463087,0.3271812080536913,0.0
+LOO,SBC,Re-anchor,run,15,15,0,not interpretable,0.8,0.2,0.0
+LOO,SBC,Re-anchor,forecast,596,15,0,not interpretable,0.674496644295302,0.32550335570469796,0.0
+LOO,SBC,Table,run,15,15,0,not interpretable,0.13333333333333333,0.7333333333333333,0.13333333333333333
+LOO,SBC,Table,forecast,596,15,0,not interpretable,0.11241610738255034,0.7583892617449665,0.12919463087248323
+LOO,SBC,Table + re-anchor,run,15,15,0,not interpretable,0.13333333333333333,0.8666666666666667,0.0
+LOO,SBC,Table + re-anchor,forecast,596,15,0,not interpretable,0.11241610738255034,0.7634228187919463,0.12416107382550336
+LOO,SBC >=90,Naive,run,15,15,0,not interpretable,0.8666666666666667,0.0,0.13333333333333333
+LOO,SBC >=90,Naive,forecast,596,15,0,not interpretable,0.8003355704697986,0.0,0.19966442953020133
+LOO,SBC >=90,Production,run,15,15,0,not interpretable,0.7333333333333333,0.26666666666666666,0.0
+LOO,SBC >=90,Production,forecast,596,15,0,not interpretable,0.6728187919463087,0.3271812080536913,0.0
+LOO,SBC >=90,Re-anchor,run,15,15,0,not interpretable,0.8,0.2,0.0
+LOO,SBC >=90,Re-anchor,forecast,596,15,0,not interpretable,0.674496644295302,0.32550335570469796,0.0
+LOO,SBC >=90,Table,run,15,15,0,not interpretable,0.13333333333333333,0.7333333333333333,0.13333333333333333
+LOO,SBC >=90,Table,forecast,596,15,0,not interpretable,0.11241610738255034,0.7583892617449665,0.12919463087248323
+LOO,SBC >=90,Table + re-anchor,run,15,15,0,not interpretable,0.13333333333333333,0.8666666666666667,0.0
+LOO,SBC >=90,Table + re-anchor,forecast,596,15,0,not interpretable,0.11241610738255034,0.7634228187919463,0.12416107382550336
+Jan,<90,Naive,run,4,4,1,not interpretable,0.0,0.0,1.0
+Jan,<90,Naive,forecast,53,4,1,not interpretable,0.0,0.0,1.0
+Jan,<90,Production,run,4,4,1,not interpretable,0.0,0.75,0.25
+Jan,<90,Production,forecast,53,4,1,not interpretable,0.0,0.7358490566037735,0.2641509433962264
+Jan,<90,Re-anchor,run,4,4,1,not interpretable,0.0,1.0,0.0
+Jan,<90,Re-anchor,forecast,53,4,1,not interpretable,0.0,0.8113207547169812,0.18867924528301888
+Jan,<90,Table,run,4,4,1,not interpretable,0.0,1.0,0.0
+Jan,<90,Table,forecast,53,4,1,not interpretable,0.0,0.9811320754716981,0.018867924528301886
+Jan,<90,Table + re-anchor,run,4,4,1,not interpretable,0.0,1.0,0.0
+Jan,<90,Table + re-anchor,forecast,53,4,1,not interpretable,0.0,0.9811320754716981,0.018867924528301886
+Jan,>=90,Naive,run,13,13,1,not interpretable,0.8461538461538461,0.0,0.15384615384615385
+Jan,>=90,Naive,forecast,595,13,1,not interpretable,0.7663865546218488,0.0,0.23361344537815126
+Jan,>=90,Production,run,13,13,1,not interpretable,0.6923076923076923,0.3076923076923077,0.0
+Jan,>=90,Production,forecast,595,13,1,not interpretable,0.6302521008403361,0.24201680672268908,0.12773109243697478
+Jan,>=90,Re-anchor,run,13,13,1,not interpretable,0.7692307692307693,0.23076923076923078,0.0
+Jan,>=90,Re-anchor,forecast,595,13,1,not interpretable,0.6319327731092437,0.24033613445378152,0.12773109243697478
+Jan,>=90,Table,run,13,13,1,not interpretable,0.6153846153846154,0.38461538461538464,0.0
+Jan,>=90,Table,forecast,595,13,1,not interpretable,0.4789915966386555,0.44537815126050423,0.07563025210084033
+Jan,>=90,Table + re-anchor,run,13,13,1,not interpretable,0.6923076923076923,0.3076923076923077,0.0
+Jan,>=90,Table + re-anchor,forecast,595,13,1,not interpretable,0.48067226890756304,0.4436974789915966,0.07563025210084033
+Jan,AGC,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Jan,AGC,Naive,forecast,271,5,0,not interpretable,0.6346863468634686,0.0,0.36531365313653136
+Jan,AGC,Production,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC,Production,forecast,271,5,0,not interpretable,0.6346863468634686,0.08487084870848709,0.28044280442804426
+Jan,AGC,Re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC,Re-anchor,forecast,271,5,0,not interpretable,0.6346863468634686,0.08487084870848709,0.28044280442804426
+Jan,AGC,Table,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC,Table,forecast,271,5,0,not interpretable,0.6125461254612546,0.22140221402214022,0.16605166051660517
+Jan,AGC,Table + re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC,Table + re-anchor,forecast,271,5,0,not interpretable,0.6125461254612546,0.22140221402214022,0.16605166051660517
+Jan,AGC <90,Naive,run,1,1,0,not interpretable,0.0,0.0,1.0
+Jan,AGC <90,Naive,forecast,17,1,0,not interpretable,0.0,0.0,1.0
+Jan,AGC <90,Production,run,1,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Production,forecast,17,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Re-anchor,run,1,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Re-anchor,forecast,17,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Table,run,1,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Table,forecast,17,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Table + re-anchor,run,1,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC <90,Table + re-anchor,forecast,17,1,0,not interpretable,0.0,1.0,0.0
+Jan,AGC >=90,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Jan,AGC >=90,Naive,forecast,254,5,0,not interpretable,0.6771653543307087,0.0,0.3228346456692913
+Jan,AGC >=90,Production,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC >=90,Production,forecast,254,5,0,not interpretable,0.6771653543307087,0.023622047244094488,0.2992125984251969
+Jan,AGC >=90,Re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC >=90,Re-anchor,forecast,254,5,0,not interpretable,0.6771653543307087,0.023622047244094488,0.2992125984251969
+Jan,AGC >=90,Table,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC >=90,Table,forecast,254,5,0,not interpretable,0.6535433070866141,0.16929133858267717,0.17716535433070865
+Jan,AGC >=90,Table + re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Jan,AGC >=90,Table + re-anchor,forecast,254,5,0,not interpretable,0.6535433070866141,0.16929133858267717,0.17716535433070865
+Jan,All,Naive,run,13,13,1,not interpretable,0.6153846153846154,0.0,0.38461538461538464
+Jan,All,Naive,forecast,648,13,1,not interpretable,0.7037037037037037,0.0,0.2962962962962963
+Jan,All,Production,run,13,13,1,not interpretable,0.46153846153846156,0.46153846153846156,0.07692307692307693
+Jan,All,Production,forecast,648,13,1,not interpretable,0.5787037037037037,0.2824074074074074,0.1388888888888889
+Jan,All,Re-anchor,run,13,13,1,not interpretable,0.5384615384615384,0.46153846153846156,0.0
+Jan,All,Re-anchor,forecast,648,13,1,not interpretable,0.5802469135802469,0.28703703703703703,0.13271604938271606
+Jan,All,Table,run,13,13,1,not interpretable,0.38461538461538464,0.6153846153846154,0.0
+Jan,All,Table,forecast,648,13,1,not interpretable,0.4398148148148148,0.48919753086419754,0.07098765432098765
+Jan,All,Table + re-anchor,run,13,13,1,not interpretable,0.46153846153846156,0.5384615384615384,0.0
+Jan,All,Table + re-anchor,forecast,648,13,1,not interpretable,0.44135802469135804,0.4876543209876543,0.07098765432098765
+Jan,NDLS,Naive,run,3,3,1,not interpretable,0.0,0.0,1.0
+Jan,NDLS,Naive,forecast,195,3,1,not interpretable,0.7333333333333333,0.0,0.26666666666666666
+Jan,NDLS,Production,run,3,3,1,not interpretable,0.0,0.6666666666666666,0.3333333333333333
+Jan,NDLS,Production,forecast,195,3,1,not interpretable,0.6871794871794872,0.24102564102564103,0.07179487179487179
+Jan,NDLS,Re-anchor,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS,Re-anchor,forecast,195,3,1,not interpretable,0.6871794871794872,0.26153846153846155,0.05128205128205128
+Jan,NDLS,Table,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS,Table,forecast,195,3,1,not interpretable,0.441025641025641,0.5538461538461539,0.005128205128205128
+Jan,NDLS,Table + re-anchor,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS,Table + re-anchor,forecast,195,3,1,not interpretable,0.441025641025641,0.5538461538461539,0.005128205128205128
+Jan,NDLS <90,Naive,run,3,3,1,not interpretable,0.0,0.0,1.0
+Jan,NDLS <90,Naive,forecast,36,3,1,not interpretable,0.0,0.0,1.0
+Jan,NDLS <90,Production,run,3,3,1,not interpretable,0.0,0.6666666666666666,0.3333333333333333
+Jan,NDLS <90,Production,forecast,36,3,1,not interpretable,0.0,0.6111111111111112,0.3888888888888889
+Jan,NDLS <90,Re-anchor,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS <90,Re-anchor,forecast,36,3,1,not interpretable,0.0,0.7222222222222222,0.2777777777777778
+Jan,NDLS <90,Table,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS <90,Table,forecast,36,3,1,not interpretable,0.0,0.9722222222222222,0.027777777777777776
+Jan,NDLS <90,Table + re-anchor,run,3,3,1,not interpretable,0.0,1.0,0.0
+Jan,NDLS <90,Table + re-anchor,forecast,36,3,1,not interpretable,0.0,0.9722222222222222,0.027777777777777776
+Jan,NDLS >=90,Naive,run,3,3,1,not interpretable,1.0,0.0,0.0
+Jan,NDLS >=90,Naive,forecast,159,3,1,not interpretable,0.89937106918239,0.0,0.10062893081761007
+Jan,NDLS >=90,Production,run,3,3,1,not interpretable,1.0,0.0,0.0
+Jan,NDLS >=90,Production,forecast,159,3,1,not interpretable,0.8427672955974843,0.15723270440251572,0.0
+Jan,NDLS >=90,Re-anchor,run,3,3,1,not interpretable,1.0,0.0,0.0
+Jan,NDLS >=90,Re-anchor,forecast,159,3,1,not interpretable,0.8427672955974843,0.15723270440251572,0.0
+Jan,NDLS >=90,Table,run,3,3,1,not interpretable,1.0,0.0,0.0
+Jan,NDLS >=90,Table,forecast,159,3,1,not interpretable,0.5408805031446541,0.4591194968553459,0.0
+Jan,NDLS >=90,Table + re-anchor,run,3,3,1,not interpretable,1.0,0.0,0.0
+Jan,NDLS >=90,Table + re-anchor,forecast,159,3,1,not interpretable,0.5408805031446541,0.4591194968553459,0.0
+Jan,SBC,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Jan,SBC,Naive,forecast,182,5,0,not interpretable,0.7747252747252747,0.0,0.22527472527472528
+Jan,SBC,Production,run,5,5,0,not interpretable,0.4,0.6,0.0
+Jan,SBC,Production,forecast,182,5,0,not interpretable,0.3791208791208791,0.6208791208791209,0.0
+Jan,SBC,Re-anchor,run,5,5,0,not interpretable,0.6,0.4,0.0
+Jan,SBC,Re-anchor,forecast,182,5,0,not interpretable,0.38461538461538464,0.6153846153846154,0.0
+Jan,SBC,Table,run,5,5,0,not interpretable,0.2,0.8,0.0
+Jan,SBC,Table,forecast,182,5,0,not interpretable,0.1813186813186813,0.8186813186813187,0.0
+Jan,SBC,Table + re-anchor,run,5,5,0,not interpretable,0.4,0.6,0.0
+Jan,SBC,Table + re-anchor,forecast,182,5,0,not interpretable,0.18681318681318682,0.8131868131868132,0.0
+Jan,SBC >=90,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Jan,SBC >=90,Naive,forecast,182,5,0,not interpretable,0.7747252747252747,0.0,0.22527472527472528
+Jan,SBC >=90,Production,run,5,5,0,not interpretable,0.4,0.6,0.0
+Jan,SBC >=90,Production,forecast,182,5,0,not interpretable,0.3791208791208791,0.6208791208791209,0.0
+Jan,SBC >=90,Re-anchor,run,5,5,0,not interpretable,0.6,0.4,0.0
+Jan,SBC >=90,Re-anchor,forecast,182,5,0,not interpretable,0.38461538461538464,0.6153846153846154,0.0
+Jan,SBC >=90,Table,run,5,5,0,not interpretable,0.2,0.8,0.0
+Jan,SBC >=90,Table,forecast,182,5,0,not interpretable,0.1813186813186813,0.8186813186813187,0.0
+Jan,SBC >=90,Table + re-anchor,run,5,5,0,not interpretable,0.4,0.6,0.0
+Jan,SBC >=90,Table + re-anchor,forecast,182,5,0,not interpretable,0.18681318681318682,0.8131868131868132,0.0
+Apr,<90,Naive,run,9,9,0,not interpretable,0.6666666666666666,0.0,0.3333333333333333
+Apr,<90,Naive,forecast,128,9,0,not interpretable,0.5859375,0.0,0.4140625
+Apr,<90,Production,run,9,9,0,not interpretable,0.5555555555555556,0.4444444444444444,0.0
+Apr,<90,Production,forecast,128,9,0,not interpretable,0.4453125,0.5078125,0.046875
+Apr,<90,Re-anchor,run,9,9,0,not interpretable,0.5555555555555556,0.4444444444444444,0.0
+Apr,<90,Re-anchor,forecast,128,9,0,not interpretable,0.4453125,0.5078125,0.046875
+Apr,<90,Table,run,9,9,0,not interpretable,0.0,1.0,0.0
+Apr,<90,Table,forecast,128,9,0,not interpretable,0.0,0.953125,0.046875
+Apr,<90,Table + re-anchor,run,9,9,0,not interpretable,0.0,1.0,0.0
+Apr,<90,Table + re-anchor,forecast,128,9,0,not interpretable,0.0,0.953125,0.046875
+Apr,>=90,Naive,run,14,14,0,not interpretable,0.8571428571428571,0.0,0.14285714285714285
+Apr,>=90,Naive,forecast,560,14,0,not interpretable,0.7821428571428571,0.0,0.21785714285714286
+Apr,>=90,Production,run,14,14,0,not interpretable,0.8571428571428571,0.14285714285714285,0.0
+Apr,>=90,Production,forecast,560,14,0,not interpretable,0.7464285714285714,0.25357142857142856,0.0
+Apr,>=90,Re-anchor,run,14,14,0,not interpretable,0.8571428571428571,0.14285714285714285,0.0
+Apr,>=90,Re-anchor,forecast,560,14,0,not interpretable,0.7464285714285714,0.25357142857142856,0.0
+Apr,>=90,Table,run,14,14,0,not interpretable,0.42857142857142855,0.5714285714285714,0.0
+Apr,>=90,Table,forecast,560,14,0,not interpretable,0.2839285714285714,0.7160714285714286,0.0
+Apr,>=90,Table + re-anchor,run,14,14,0,not interpretable,0.5,0.5,0.0
+Apr,>=90,Table + re-anchor,forecast,560,14,0,not interpretable,0.2857142857142857,0.7142857142857143,0.0
+Apr,AGC,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Apr,AGC,Naive,forecast,268,5,0,not interpretable,0.75,0.0,0.25
+Apr,AGC,Production,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC,Production,forecast,268,5,0,not interpretable,0.6828358208955224,0.31716417910447764,0.0
+Apr,AGC,Re-anchor,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC,Re-anchor,forecast,268,5,0,not interpretable,0.6828358208955224,0.31716417910447764,0.0
+Apr,AGC,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC,Table,forecast,268,5,0,not interpretable,0.26865671641791045,0.7313432835820896,0.0
+Apr,AGC,Table + re-anchor,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC,Table + re-anchor,forecast,268,5,0,not interpretable,0.26865671641791045,0.7313432835820896,0.0
+Apr,AGC <90,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Apr,AGC <90,Naive,forecast,78,5,0,not interpretable,0.7435897435897436,0.0,0.2564102564102564
+Apr,AGC <90,Production,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC <90,Production,forecast,78,5,0,not interpretable,0.5384615384615384,0.46153846153846156,0.0
+Apr,AGC <90,Re-anchor,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC <90,Re-anchor,forecast,78,5,0,not interpretable,0.5384615384615384,0.46153846153846156,0.0
+Apr,AGC <90,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC <90,Table,forecast,78,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC <90,Table + re-anchor,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC <90,Table + re-anchor,forecast,78,5,0,not interpretable,0.0,1.0,0.0
+Apr,AGC >=90,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Apr,AGC >=90,Naive,forecast,190,5,0,not interpretable,0.7526315789473684,0.0,0.24736842105263157
+Apr,AGC >=90,Production,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,AGC >=90,Production,forecast,190,5,0,not interpretable,0.7421052631578947,0.2578947368421053,0.0
+Apr,AGC >=90,Re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,AGC >=90,Re-anchor,forecast,190,5,0,not interpretable,0.7421052631578947,0.2578947368421053,0.0
+Apr,AGC >=90,Table,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC >=90,Table,forecast,190,5,0,not interpretable,0.37894736842105264,0.6210526315789474,0.0
+Apr,AGC >=90,Table + re-anchor,run,5,5,0,not interpretable,0.6,0.4,0.0
+Apr,AGC >=90,Table + re-anchor,forecast,190,5,0,not interpretable,0.37894736842105264,0.6210526315789474,0.0
+Apr,All,Naive,run,14,14,0,not interpretable,0.7142857142857143,0.0,0.2857142857142857
+Apr,All,Naive,forecast,688,14,0,not interpretable,0.7456395348837209,0.0,0.2543604651162791
+Apr,All,Production,run,14,14,0,not interpretable,0.6428571428571429,0.35714285714285715,0.0
+Apr,All,Production,forecast,688,14,0,not interpretable,0.690406976744186,0.3008720930232558,0.00872093023255814
+Apr,All,Re-anchor,run,14,14,0,not interpretable,0.6428571428571429,0.35714285714285715,0.0
+Apr,All,Re-anchor,forecast,688,14,0,not interpretable,0.690406976744186,0.3008720930232558,0.00872093023255814
+Apr,All,Table,run,14,14,0,not interpretable,0.0,1.0,0.0
+Apr,All,Table,forecast,688,14,0,not interpretable,0.2311046511627907,0.7601744186046512,0.00872093023255814
+Apr,All,Table + re-anchor,run,14,14,0,not interpretable,0.07142857142857142,0.9285714285714286,0.0
+Apr,All,Table + re-anchor,forecast,688,14,0,not interpretable,0.23255813953488372,0.7587209302325582,0.00872093023255814
+Apr,NDLS,Naive,run,4,4,0,not interpretable,0.5,0.0,0.5
+Apr,NDLS,Naive,forecast,220,4,0,not interpretable,0.7727272727272727,0.0,0.22727272727272727
+Apr,NDLS,Production,run,4,4,0,not interpretable,0.5,0.5,0.0
+Apr,NDLS,Production,forecast,220,4,0,not interpretable,0.6954545454545454,0.2772727272727273,0.02727272727272727
+Apr,NDLS,Re-anchor,run,4,4,0,not interpretable,0.5,0.5,0.0
+Apr,NDLS,Re-anchor,forecast,220,4,0,not interpretable,0.6954545454545454,0.2772727272727273,0.02727272727272727
+Apr,NDLS,Table,run,4,4,0,not interpretable,0.0,1.0,0.0
+Apr,NDLS,Table,forecast,220,4,0,not interpretable,0.39545454545454545,0.5772727272727273,0.02727272727272727
+Apr,NDLS,Table + re-anchor,run,4,4,0,not interpretable,0.0,1.0,0.0
+Apr,NDLS,Table + re-anchor,forecast,220,4,0,not interpretable,0.39545454545454545,0.5772727272727273,0.02727272727272727
+Apr,NDLS <90,Naive,run,4,4,0,not interpretable,0.5,0.0,0.5
+Apr,NDLS <90,Naive,forecast,50,4,0,not interpretable,0.34,0.0,0.66
+Apr,NDLS <90,Production,run,4,4,0,not interpretable,0.5,0.5,0.0
+Apr,NDLS <90,Production,forecast,50,4,0,not interpretable,0.3,0.58,0.12
+Apr,NDLS <90,Re-anchor,run,4,4,0,not interpretable,0.5,0.5,0.0
+Apr,NDLS <90,Re-anchor,forecast,50,4,0,not interpretable,0.3,0.58,0.12
+Apr,NDLS <90,Table,run,4,4,0,not interpretable,0.0,1.0,0.0
+Apr,NDLS <90,Table,forecast,50,4,0,not interpretable,0.0,0.88,0.12
+Apr,NDLS <90,Table + re-anchor,run,4,4,0,not interpretable,0.0,1.0,0.0
+Apr,NDLS <90,Table + re-anchor,forecast,50,4,0,not interpretable,0.0,0.88,0.12
+Apr,NDLS >=90,Naive,run,4,4,0,not interpretable,1.0,0.0,0.0
+Apr,NDLS >=90,Naive,forecast,170,4,0,not interpretable,0.9,0.0,0.1
+Apr,NDLS >=90,Production,run,4,4,0,not interpretable,1.0,0.0,0.0
+Apr,NDLS >=90,Production,forecast,170,4,0,not interpretable,0.8117647058823529,0.18823529411764706,0.0
+Apr,NDLS >=90,Re-anchor,run,4,4,0,not interpretable,1.0,0.0,0.0
+Apr,NDLS >=90,Re-anchor,forecast,170,4,0,not interpretable,0.8117647058823529,0.18823529411764706,0.0
+Apr,NDLS >=90,Table,run,4,4,0,not interpretable,0.75,0.25,0.0
+Apr,NDLS >=90,Table,forecast,170,4,0,not interpretable,0.5117647058823529,0.48823529411764705,0.0
+Apr,NDLS >=90,Table + re-anchor,run,4,4,0,not interpretable,0.75,0.25,0.0
+Apr,NDLS >=90,Table + re-anchor,forecast,170,4,0,not interpretable,0.5117647058823529,0.48823529411764705,0.0
+Apr,SBC,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Apr,SBC,Naive,forecast,200,5,0,not interpretable,0.71,0.0,0.29
+Apr,SBC,Production,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,SBC,Production,forecast,200,5,0,not interpretable,0.695,0.305,0.0
+Apr,SBC,Re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,SBC,Re-anchor,forecast,200,5,0,not interpretable,0.695,0.305,0.0
+Apr,SBC,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,SBC,Table,forecast,200,5,0,not interpretable,0.0,1.0,0.0
+Apr,SBC,Table + re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+Apr,SBC,Table + re-anchor,forecast,200,5,0,not interpretable,0.005,0.995,0.0
+Apr,SBC >=90,Naive,run,5,5,0,not interpretable,0.8,0.0,0.2
+Apr,SBC >=90,Naive,forecast,200,5,0,not interpretable,0.71,0.0,0.29
+Apr,SBC >=90,Production,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,SBC >=90,Production,forecast,200,5,0,not interpretable,0.695,0.305,0.0
+Apr,SBC >=90,Re-anchor,run,5,5,0,not interpretable,0.8,0.2,0.0
+Apr,SBC >=90,Re-anchor,forecast,200,5,0,not interpretable,0.695,0.305,0.0
+Apr,SBC >=90,Table,run,5,5,0,not interpretable,0.0,1.0,0.0
+Apr,SBC >=90,Table,forecast,200,5,0,not interpretable,0.0,1.0,0.0
+Apr,SBC >=90,Table + re-anchor,run,5,5,0,not interpretable,0.2,0.8,0.0
+Apr,SBC >=90,Table + re-anchor,forecast,200,5,0,not interpretable,0.005,0.995,0.0
+Year,<90,Naive,run,14,14,1,not interpretable,0.5,0.0,0.5
+Year,<90,Naive,forecast,192,14,1,not interpretable,0.4479166666666667,0.0,0.5520833333333334
+Year,<90,Production,run,14,14,1,not interpretable,0.42857142857142855,0.5,0.07142857142857142
+Year,<90,Production,forecast,192,14,1,not interpretable,0.3541666666666667,0.5416666666666666,0.10416666666666667
+Year,<90,Re-anchor,run,14,14,1,not interpretable,0.42857142857142855,0.5714285714285714,0.0
+Year,<90,Re-anchor,forecast,192,14,1,not interpretable,0.3541666666666667,0.5625,0.08333333333333333
+Year,<90,Table,run,14,14,1,not interpretable,0.0,1.0,0.0
+Year,<90,Table,forecast,192,14,1,not interpretable,0.0,0.9635416666666666,0.036458333333333336
+Year,<90,Table + re-anchor,run,14,14,1,not interpretable,0.0,1.0,0.0
+Year,<90,Table + re-anchor,forecast,192,14,1,not interpretable,0.0,0.9635416666666666,0.036458333333333336
+Year,>=90,Naive,run,28,28,1,not interpretable,0.8571428571428571,0.0,0.14285714285714285
+Year,>=90,Naive,forecast,1194,28,1,not interpretable,0.7814070351758794,0.0,0.2185929648241206
+Year,>=90,Production,run,28,28,1,not interpretable,0.7857142857142857,0.21428571428571427,0.0
+Year,>=90,Production,forecast,1194,28,1,not interpretable,0.6968174204355109,0.23953098827470687,0.06365159128978225
+Year,>=90,Re-anchor,run,28,28,1,not interpretable,0.8214285714285714,0.17857142857142858,0.0
+Year,>=90,Re-anchor,forecast,1194,28,1,not interpretable,0.6976549413735343,0.23869346733668342,0.06365159128978225
+Year,>=90,Table,run,28,28,1,not interpretable,0.5357142857142857,0.4642857142857143,0.0
+Year,>=90,Table,forecast,1194,28,1,not interpretable,0.4045226130653266,0.5577889447236181,0.03768844221105527
+Year,>=90,Table + re-anchor,run,28,28,1,not interpretable,0.6071428571428571,0.39285714285714285,0.0
+Year,>=90,Table + re-anchor,forecast,1194,28,1,not interpretable,0.40619765494137355,0.5561139028475712,0.03768844221105527
+Year,AGC,Naive,run,11,11,0,not interpretable,0.8181818181818182,0.0,0.18181818181818182
+Year,AGC,Naive,forecast,589,11,0,not interpretable,0.7181663837011885,0.0,0.28183361629881154
+Year,AGC,Production,run,11,11,0,not interpretable,0.7272727272727273,0.2727272727272727,0.0
+Year,AGC,Production,forecast,589,11,0,not interpretable,0.6876061120543294,0.1833616298811545,0.12903225806451613
+Year,AGC,Re-anchor,run,11,11,0,not interpretable,0.7272727272727273,0.2727272727272727,0.0
+Year,AGC,Re-anchor,forecast,589,11,0,not interpretable,0.6876061120543294,0.1833616298811545,0.12903225806451613
+Year,AGC,Table,run,11,11,0,not interpretable,0.36363636363636365,0.6363636363636364,0.0
+Year,AGC,Table,forecast,589,11,0,not interpretable,0.4702886247877759,0.4533106960950764,0.07640067911714771
+Year,AGC,Table + re-anchor,run,11,11,0,not interpretable,0.36363636363636365,0.6363636363636364,0.0
+Year,AGC,Table + re-anchor,forecast,589,11,0,not interpretable,0.4702886247877759,0.4533106960950764,0.07640067911714771
+Year,AGC <90,Naive,run,7,7,0,not interpretable,0.7142857142857143,0.0,0.2857142857142857
+Year,AGC <90,Naive,forecast,106,7,0,not interpretable,0.6509433962264151,0.0,0.3490566037735849
+Year,AGC <90,Production,run,7,7,0,not interpretable,0.5714285714285714,0.42857142857142855,0.0
+Year,AGC <90,Production,forecast,106,7,0,not interpretable,0.5,0.5,0.0
+Year,AGC <90,Re-anchor,run,7,7,0,not interpretable,0.5714285714285714,0.42857142857142855,0.0
+Year,AGC <90,Re-anchor,forecast,106,7,0,not interpretable,0.5,0.5,0.0
+Year,AGC <90,Table,run,7,7,0,not interpretable,0.0,1.0,0.0
+Year,AGC <90,Table,forecast,106,7,0,not interpretable,0.0,1.0,0.0
+Year,AGC <90,Table + re-anchor,run,7,7,0,not interpretable,0.0,1.0,0.0
+Year,AGC <90,Table + re-anchor,forecast,106,7,0,not interpretable,0.0,1.0,0.0
+Year,AGC >=90,Naive,run,11,11,0,not interpretable,0.8181818181818182,0.0,0.18181818181818182
+Year,AGC >=90,Naive,forecast,483,11,0,not interpretable,0.7329192546583851,0.0,0.2670807453416149
+Year,AGC >=90,Production,run,11,11,0,not interpretable,0.8181818181818182,0.18181818181818182,0.0
+Year,AGC >=90,Production,forecast,483,11,0,not interpretable,0.7287784679089027,0.11387163561076605,0.15734989648033126
+Year,AGC >=90,Re-anchor,run,11,11,0,not interpretable,0.8181818181818182,0.18181818181818182,0.0
+Year,AGC >=90,Re-anchor,forecast,483,11,0,not interpretable,0.7287784679089027,0.11387163561076605,0.15734989648033126
+Year,AGC >=90,Table,run,11,11,0,not interpretable,0.7272727272727273,0.2727272727272727,0.0
+Year,AGC >=90,Table,forecast,483,11,0,not interpretable,0.5734989648033126,0.3333333333333333,0.09316770186335403
+Year,AGC >=90,Table + re-anchor,run,11,11,0,not interpretable,0.7272727272727273,0.2727272727272727,0.0
+Year,AGC >=90,Table + re-anchor,forecast,483,11,0,not interpretable,0.5734989648033126,0.3333333333333333,0.09316770186335403
+Year,All,Naive,run,28,28,1,not interpretable,0.6785714285714286,0.0,0.32142857142857145
+Year,All,Naive,forecast,1386,28,1,not interpretable,0.7352092352092352,0.0,0.2647907647907648
+Year,All,Production,run,28,28,1,not interpretable,0.5714285714285714,0.39285714285714285,0.03571428571428571
+Year,All,Production,forecast,1386,28,1,not interpretable,0.6493506493506493,0.2813852813852814,0.06926406926406926
+Year,All,Re-anchor,run,28,28,1,not interpretable,0.6071428571428571,0.39285714285714285,0.0
+Year,All,Re-anchor,forecast,1386,28,1,not interpretable,0.65007215007215,0.28354978354978355,0.06637806637806638
+Year,All,Table,run,28,28,1,not interpretable,0.17857142857142858,0.8214285714285714,0.0
+Year,All,Table,forecast,1386,28,1,not interpretable,0.3484848484848485,0.613997113997114,0.03751803751803752
+Year,All,Table + re-anchor,run,28,28,1,not interpretable,0.25,0.75,0.0
+Year,All,Table + re-anchor,forecast,1386,28,1,not interpretable,0.3499278499278499,0.6125541125541125,0.03751803751803752
+Year,NDLS,Naive,run,7,7,1,not interpretable,0.2857142857142857,0.0,0.7142857142857143
+Year,NDLS,Naive,forecast,415,7,1,not interpretable,0.7542168674698795,0.0,0.2457831325301205
+Year,NDLS,Production,run,7,7,1,not interpretable,0.2857142857142857,0.5714285714285714,0.14285714285714285
+Year,NDLS,Production,forecast,415,7,1,not interpretable,0.691566265060241,0.26024096385542167,0.04819277108433735
+Year,NDLS,Re-anchor,run,7,7,1,not interpretable,0.2857142857142857,0.7142857142857143,0.0
+Year,NDLS,Re-anchor,forecast,415,7,1,not interpretable,0.691566265060241,0.26987951807228916,0.03855421686746988
+Year,NDLS,Table,run,7,7,1,not interpretable,0.0,1.0,0.0
+Year,NDLS,Table,forecast,415,7,1,not interpretable,0.41686746987951806,0.5662650602409639,0.016867469879518072
+Year,NDLS,Table + re-anchor,run,7,7,1,not interpretable,0.0,1.0,0.0
+Year,NDLS,Table + re-anchor,forecast,415,7,1,not interpretable,0.41686746987951806,0.5662650602409639,0.016867469879518072
+Year,NDLS <90,Naive,run,7,7,1,not interpretable,0.2857142857142857,0.0,0.7142857142857143
+Year,NDLS <90,Naive,forecast,86,7,1,not interpretable,0.19767441860465115,0.0,0.8023255813953488
+Year,NDLS <90,Production,run,7,7,1,not interpretable,0.2857142857142857,0.5714285714285714,0.14285714285714285
+Year,NDLS <90,Production,forecast,86,7,1,not interpretable,0.1744186046511628,0.5930232558139535,0.23255813953488372
+Year,NDLS <90,Re-anchor,run,7,7,1,not interpretable,0.2857142857142857,0.7142857142857143,0.0
+Year,NDLS <90,Re-anchor,forecast,86,7,1,not interpretable,0.1744186046511628,0.6395348837209303,0.18604651162790697
+Year,NDLS <90,Table,run,7,7,1,not interpretable,0.0,1.0,0.0
+Year,NDLS <90,Table,forecast,86,7,1,not interpretable,0.0,0.9186046511627907,0.08139534883720931
+Year,NDLS <90,Table + re-anchor,run,7,7,1,not interpretable,0.0,1.0,0.0
+Year,NDLS <90,Table + re-anchor,forecast,86,7,1,not interpretable,0.0,0.9186046511627907,0.08139534883720931
+Year,NDLS >=90,Naive,run,7,7,1,not interpretable,1.0,0.0,0.0
+Year,NDLS >=90,Naive,forecast,329,7,1,not interpretable,0.8996960486322189,0.0,0.10030395136778116
+Year,NDLS >=90,Production,run,7,7,1,not interpretable,1.0,0.0,0.0
+Year,NDLS >=90,Production,forecast,329,7,1,not interpretable,0.8267477203647416,0.17325227963525835,0.0
+Year,NDLS >=90,Re-anchor,run,7,7,1,not interpretable,1.0,0.0,0.0
+Year,NDLS >=90,Re-anchor,forecast,329,7,1,not interpretable,0.8267477203647416,0.17325227963525835,0.0
+Year,NDLS >=90,Table,run,7,7,1,not interpretable,0.8571428571428571,0.14285714285714285,0.0
+Year,NDLS >=90,Table,forecast,329,7,1,not interpretable,0.5258358662613982,0.47416413373860183,0.0
+Year,NDLS >=90,Table + re-anchor,run,7,7,1,not interpretable,0.8571428571428571,0.14285714285714285,0.0
+Year,NDLS >=90,Table + re-anchor,forecast,329,7,1,not interpretable,0.5258358662613982,0.47416413373860183,0.0
+Year,SBC,Naive,run,10,10,0,not interpretable,0.8,0.0,0.2
+Year,SBC,Naive,forecast,382,10,0,not interpretable,0.7408376963350786,0.0,0.2591623036649215
+Year,SBC,Production,run,10,10,0,not interpretable,0.6,0.4,0.0
+Year,SBC,Production,forecast,382,10,0,not interpretable,0.5445026178010471,0.45549738219895286,0.0
+Year,SBC,Re-anchor,run,10,10,0,not interpretable,0.7,0.3,0.0
+Year,SBC,Re-anchor,forecast,382,10,0,not interpretable,0.5471204188481675,0.45287958115183247,0.0
+Year,SBC,Table,run,10,10,0,not interpretable,0.1,0.9,0.0
+Year,SBC,Table,forecast,382,10,0,not interpretable,0.08638743455497382,0.9136125654450262,0.0
+Year,SBC,Table + re-anchor,run,10,10,0,not interpretable,0.3,0.7,0.0
+Year,SBC,Table + re-anchor,forecast,382,10,0,not interpretable,0.09162303664921466,0.9083769633507853,0.0
+Year,SBC >=90,Naive,run,10,10,0,not interpretable,0.8,0.0,0.2
+Year,SBC >=90,Naive,forecast,382,10,0,not interpretable,0.7408376963350786,0.0,0.2591623036649215
+Year,SBC >=90,Production,run,10,10,0,not interpretable,0.6,0.4,0.0
+Year,SBC >=90,Production,forecast,382,10,0,not interpretable,0.5445026178010471,0.45549738219895286,0.0
+Year,SBC >=90,Re-anchor,run,10,10,0,not interpretable,0.7,0.3,0.0
+Year,SBC >=90,Re-anchor,forecast,382,10,0,not interpretable,0.5471204188481675,0.45287958115183247,0.0
+Year,SBC >=90,Table,run,10,10,0,not interpretable,0.1,0.9,0.0
+Year,SBC >=90,Table,forecast,382,10,0,not interpretable,0.08638743455497382,0.9136125654450262,0.0
+Year,SBC >=90,Table + re-anchor,run,10,10,0,not interpretable,0.3,0.7,0.0
+Year,SBC >=90,Table + re-anchor,forecast,382,10,0,not interpretable,0.09162303664921466,0.9083769633507853,0.0

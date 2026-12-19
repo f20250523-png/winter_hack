@@ -11,9 +11,9 @@ def slots(day):
 def latest(folder,n,d):
     files=sorted(folder.glob('*_'+n+'.json'))
     return read(files[-1]) if files else read(path(n,d)) if path(n,d).exists() else {}
-def snapshot(bodies,runs,clock):
+def snapshot(bodies,runs,clock,*,previous_state=None):
     t=clock.timestamp()/60
-    out=f.detect(bodies,runs,['JP','AGC','GWL'],t)
+    out=f.detect(bodies,runs,['JP','AGC','GWL'],t,previous_state=previous_state)
     a,b=[(x.get('data') or {}).get('stations',[]) for x in bodies]
     x={}
     if a and b and all(any(s['station_code']=='AGC' for s in st) for st in (a,b)):
@@ -42,7 +42,9 @@ def record(day):
         if usage(db(),j)[1]+2>58:break
         batch(runs,'live',j)
         bodies=[latest(folder,*r) for r in runs]
-        try:log=snapshot(bodies,runs,now())
+        older=sorted(p for p in folder.glob('tick-*.json') if p.name < event.name)
+        previous_state=read(older[-1]).get('output',{}).get('state') if older else None
+        try:log=snapshot(bodies,runs,now(),previous_state=previous_state)
         except (KeyError,ValueError,TypeError,IndexError,AttributeError,StopIteration):
             log=dict(at=now().isoformat(),inputs={},output={'state':'UNKNOWN'})
         save(event,log)

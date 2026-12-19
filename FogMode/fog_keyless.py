@@ -1,4 +1,4 @@
-"""Fog Mode v5.1. Connection detection only, Python 3.10+, standard library.
+"""Fog Mode v5.2. Connection detection only, Python 3.10+, standard library.
 
 python fog_keyless.py --loko --date 2026-12-18   # example only, use a recent valid date
 python fog_keyless.py                         # synthetic tests, no network
@@ -31,6 +31,7 @@ import re
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+MODEL_VERSION = '5.2'
 IST = timezone(timedelta(hours=5, minutes=30))
 BANDS = {'same': (4, 6, 10), 'different': (8, 13, 22), 'unknown': (8, 15, 28)}
 QUANTILES = (-4, 3, 16)  # illustrative minutes, not fitted to this route
@@ -100,9 +101,18 @@ def trend_minutes(points, scheduled_arrival):
     return (c-a)*min(1., max(0., scheduled_arrival-p[-1][0])/span)
 
 
+def preserve_warning(answer, previous_state, stale):
+    if previous_state == 'AT_RISK' and stale and answer['state'] in {'UNKNOWN', 'WATCH', 'LOW_RISK'}:
+        return dict(answer, state='AT_RISK', data_delayed=True,
+                    reason='Previous warning retained while live reports are stale')
+    return answer
+
+
 def classify(base, booked, forecast, now, platform='different', *, before=None,
-             arrived=None, departed=None, stale1=False, stale2=False, trend=0, extra=0):
+             arrived=None, departed=None, stale1=False, stale2=False, trend=0, extra=0, previous_state=None):
     """Separate evidence, counterfactuals and the decision. Never infer boarding."""
+    if arrived is not None and before is not None and before > arrived:
+        return dict(state='UNKNOWN', reason='Upstream event after interchange arrival')
     if departed is not None:
         if (arrived is not None and arrived >= departed) or (
                 arrived is None and before is not None and before >= departed):
@@ -112,13 +122,15 @@ def classify(base, booked, forecast, now, platform='different', *, before=None,
         return dict(state='DEPARTED', reason='Boarding unverified',
                     p_transfer_miss=risk(base, departed, platform, arrived=arrived, extra=extra))
     if arrived is None and base is None:
-        return dict(state='UNKNOWN', reason='No verified inbound anchor')
+        return preserve_warning(dict(state='UNKNOWN', reason='No verified inbound anchor'),
+                                previous_state, stale1 or stale2)
     if arrived is not None:
         stale1, trend = False, 0
     d = booked if forecast is None else forecast
     if d <= now:
-        return dict(state='UNKNOWN', reason='Departure time passed without an actual or newer forecast',
-                    refresh_train2=stale2)
+        return preserve_warning(
+            dict(state='UNKNOWN', reason='Departure time passed without an actual or newer forecast',
+                 refresh_train2=stale2), previous_state, stale1 or stale2)
     def score(leave, limit, shift=0):
         return risk(None if base is None else base+shift, leave, platform,
                     before=limit, arrived=arrived, extra=extra)
@@ -135,7 +147,7 @@ def classify(base, booked, forecast, now, platform='different', *, before=None,
                confidence='LOW' if unclear or stale2 or late else
                           ('MEDIUM' if platform=='unknown' else 'CURRENT'))
     def result(state, why):
-        return dict(out, state=state, reason=why)
+        return preserve_warning(dict(out, state=state, reason=why), previous_state, stale1 or stale2)
     if booked <= now and stale2:
         return result('UNKNOWN','Scheduled departure passed and delayed departure unverified')
     if p >= HIGH and (not stale2 or sched >= HIGH):
@@ -184,16 +196,30 @@ def platform_band(p1, p2):
     return 'same' if p==q else 'different'
 
 
-def detect(payloads, runs, route, now, extra=0, revised=None):
+def ordered_actual_events(rows):
+    previous = None
+    for row in rows:
+        for field in ('actual_arrival', 'actual_departure'):
+            actual = timestamp(row.get(field))
+            if actual is None:
+                continue
+            if previous is not None and actual < previous:
+                return False
+            previous = actual
+    return True
+
+
+def detect(payloads, runs, route, now, extra=0, revised=None, *, previous_state=None):
     """Validate both snapshots. revised is a verified replacement departure at B."""
     def stop(state, reason): return dict(state=state, reason=reason)
     segments = []
-    for body, (num, day), src, dest in zip(payloads, runs, route, route[1:]):
+    for leg, (body, (num, day), src, dest) in enumerate(zip(payloads, runs, route, route[1:]), 1):
         err = body.get('error') or {}
         if body.get('http')==404 or (isinstance(err,dict) and err.get('code')=='NOT_FOUND'):
             return stop('RUN_NOT_FOUND', f'{num} origin {day}')
         r = body.get('data') or {}
-        if not r: return stop('UNKNOWN',f'{num} feed unavailable')
+        if not r:
+            return preserve_warning(stop('UNKNOWN',f'{num} feed unavailable'), previous_state, True)
         if (str(r.get('train_number')),r.get('journey_date')) != (num,day):
             return stop('RUN_MISMATCH',f'Expected {num} origin {day}')
         cancel = r.get('cancellation') or {}
@@ -202,6 +228,15 @@ def detect(payloads, runs, route, now, extra=0, revised=None):
         rows = r.get('stations') or []
         codes = [s['station_code'] for s in rows]
         if not rows: return stop('UNKNOWN','No station data')
+        interchange = dest if leg == 1 else src
+        notice = r.get('official_notice') or {}
+        diverted = r.get('status') == 'DIVERTED' or notice.get('is_diverted') is True
+        partial = cancel.get('status') == 'PARTIALLY_CANCELLED'
+        if interchange not in codes:
+            if diverted:
+                return stop('DISRUPTED','Confirmed diversion omits the interchange')
+            if partial and interchange in (cancel.get('from_station_code'), cancel.get('to_station_code')):
+                return stop('DISRUPTED','Partial cancellation omits the interchange')
         if codes.count(src)!=1 or codes.count(dest)!=1:
             return stop('ROUTE_UNVERIFIED','Missing or ambiguous station')
         i, j = codes.index(src), codes.index(dest)
@@ -215,6 +250,8 @@ def detect(payloads, runs, route, now, extra=0, revised=None):
             if max(i,codes.index(x)) < min(j,codes.index(y)):
                 return stop('DISRUPTED','Cancelled section overlaps booked journey')
         segments.append((r,rows,i,j))
+    if any(not ordered_actual_events(rows) for _, rows, _, _ in segments):
+        return stop('UNKNOWN','Conflicting order of actual station timestamps')
     (r1,s1,_,j),(r2,s2,i,_) = segments
     b1,b2 = s1[j],s2[i]
     arr, dep = timestamp(b1.get('actual_arrival')), timestamp(b2.get('actual_departure'))
@@ -257,7 +294,7 @@ def detect(payloads, runs, route, now, extra=0, revised=None):
     band = platform_band(b1.get('platform_number'),b2.get('platform_number'))
     answer = classify(base,booked,forecast,now,band,before=before,arrived=arr,departed=dep,
                       stale1=age_bad(r1,now),stale2=stale2,trend=trend_minutes(points,planned),
-                      extra=extra)
+                      extra=extra,previous_state=previous_state)
     return dict(answer, platform=band, origin_dates=[x[1] for x in runs])
 
 
@@ -355,10 +392,10 @@ def loko_snapshot(body, run, now):
     return {'data':r}
 
 
-def check_loko(bodies,runs,route,clock,extra=0,revised=None):
+def check_loko(bodies,runs,route,clock,extra=0,revised=None,*,previous_state=None):
     now = clock.timestamp()/60
     snapshots = [loko_snapshot(body,run,now) for body,run in zip(bodies,runs)]
-    result = detect(snapshots,runs,route,now,extra,revised)
+    result = detect(snapshots,runs,route,now,extra,revised,previous_state=previous_state)
     result.pop('refresh_train2',None)  # one on-demand check only
     result['source']='Loko / WIMT (provider fallback possible)'
     result['checked_ist']=clock.astimezone(IST).isoformat(timespec='seconds')
@@ -385,7 +422,7 @@ def check_loko(bodies,runs,route,clock,extra=0,revised=None):
     return result
 
 
-def lookup_loko(runs,route,extra,revised):
+def lookup_loko(runs,route,extra,revised,*,previous_state=None):
     """Desktop user action only. No polling, no automated retries or raw exports."""
     if any(not re.fullmatch('[0-9A-Z]{4,6}',n) for n,_ in runs):
         raise ValueError('Check train numbers')
@@ -398,7 +435,7 @@ def lookup_loko(runs,route,extra,revised):
         return dict(state='UNKNOWN',reason=f'Loko HTTP {exc.code}. No automatic retries.')
     except (URLError, TimeoutError, ValueError, OSError):
         return dict(state='UNKNOWN',reason='Loko connection or response unavailable')
-    return check_loko([first,second],runs,route,datetime.now(IST),extra,revised)
+    return check_loko([first,second],runs,route,datetime.now(IST),extra,revised,previous_state=previous_state)
 
 
 def get_run(run, key, refresh=False):
@@ -416,14 +453,15 @@ def get_run(run, key, refresh=False):
         return {'http':503}
 
 
-def evaluate(pair, runs, route, now, extra=0, revised=None, refresh=None):
+def evaluate(pair, runs, route, now, extra=0, revised=None, refresh=None, *, previous_state=None):
     """One optional fresh read if the stale second train changes the decision."""
-    original = detect(pair, runs, route, now, extra, revised)
+    original = detect(pair, runs, route, now, extra, revised, previous_state=previous_state)
     if refresh is None or not original.get('refresh_train2'): return original
     new = refresh(runs[1])
     if not new.get('data') and new.get('http') != 404:
         return dict(original,refresh_train2=False,refresh_status='failed')
-    updated = detect([pair[0],new],runs,route,now,extra,revised)
+    prior = 'AT_RISK' if original['state']=='AT_RISK' else previous_state
+    updated = detect([pair[0],new],runs,route,now,extra,revised,previous_state=prior)
     if updated.get('stale2') or updated.get('refresh_train2'):
         return dict(original,refresh_train2=False,refresh_status='still stale')
     return dict(updated,refresh_train2=False,refresh_status='rechecked')
@@ -580,12 +618,14 @@ def main():
     parser.add_argument('--route',nargs=3,default=['JP','AGC','GWL'])
     parser.add_argument('--extra',type=float,default=0,help='Extra transfer minutes')
     parser.add_argument('--revised',help='Verified new departure at interchange, ISO with offset')
+    parser.add_argument('--previous-state', choices=['AT_RISK','WATCH','LOW_RISK','UNKNOWN','DEPARTED','MISSED','DISRUPTED'],
+                        help='Last result for the same journey, to retain warnings through stale reports')
     a = parser.parse_args()
     if a.loko:
         if not a.date or a.audit or a.live or a.now or a.files:
             parser.error('Use --loko with --date YYYY-MM-DD alone or with journey options')
         runs=[(n,origin(d,k)) for n,d,k in zip(a.train,[a.date,a.date2 or a.date],a.day)]
-        result=lookup_loko(runs,a.route,a.extra,timestamp(a.revised))
+        result=lookup_loko(runs,a.route,a.extra,timestamp(a.revised),previous_state=a.previous_state)
         print(json.dumps(result,indent=2,allow_nan=False))
         return
     if a.audit:
@@ -612,7 +652,8 @@ def main():
         clock = datetime.now(IST)
     else:
         pair = [json.loads(Path(f).read_text(encoding='utf-8-sig')) for f in a.files]
-    answer = evaluate(pair,runs,a.route,clock.timestamp()/60,a.extra,timestamp(a.revised),refresh)
+    answer = evaluate(pair,runs,a.route,clock.timestamp()/60,a.extra,timestamp(a.revised),refresh,
+                      previous_state=a.previous_state)
     print(json.dumps(answer,indent=2,allow_nan=False))
 
 

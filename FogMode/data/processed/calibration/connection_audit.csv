@@ -1,0 +1,60 @@
+day,site,train1,train2,before,after,gap,issues
+2025-01-02,AGC,12548/2025-01-01,12002/2025-01-02,True,True,-104.533333,
+2025-01-09,AGC,12548/2025-01-08,12002/2025-01-09,True,True,50.516667,
+2025-01-16,AGC,12548/2025-01-15,12002/2025-01-16,False,True,56.133333,
+2025-01-23,AGC,12548/2025-01-22,12002/2025-01-23,False,True,77.733333,
+2025-01-30,AGC,12548/2025-01-29,12002/2025-01-30,False,True,62.783333,
+2025-02-05,CNB,12004/2025-02-05,12308/2025-02-04,False,True,133.833333,
+2025-02-09,CNB,12004/2025-02-09,12308/2025-02-08,False,False,,departure · Missing or unidentified run | departure · Missing direct interchange departure
+2025-02-13,CNB,12004/2025-02-13,12308/2025-02-12,False,False,,departure · Missing or unidentified run | departure · Missing direct interchange departure
+2025-02-19,CNB,12004/2025-02-19,12308/2025-02-18,False,True,143.916667,
+2025-02-26,CNB,12004/2025-02-26,12308/2025-02-25,False,False,,departure · Missing direct interchange departure
+2025-03-03,SBC,12007/2025-03-03,20660/2025-03-03,False,True,65.833333,
+2025-03-10,SBC,12007/2025-03-10,20660/2025-03-10,True,False,,departure · Missing direct interchange departure
+2025-03-15,SBC,12007/2025-03-15,20660/2025-03-15,False,True,62.45,
+2025-03-21,SBC,12007/2025-03-21,20660/2025-03-21,True,True,63.466667,
+2025-03-29,SBC,12007/2025-03-29,20660/2025-03-29,False,False,,departure · Missing direct interchange departure
+2025-07-02,RN,12051/2025-07-02,12618/2025-07-01,False,True,92.916667,
+2025-07-08,RN,12051/2025-07-08,12618/2025-07-07,False,True,77.0,
+2025-07-15,RN,12051/2025-07-15,12618/2025-07-14,False,True,113.333333,
+2025-07-22,RN,12051/2025-07-22,12618/2025-07-21,False,True,109.783333,
+2025-07-29,RN,12051/2025-07-29,12618/2025-07-28,False,True,120.383333,
+2025-12-03,NDLS,12419/2025-12-03,12013/2025-12-03,True,False,,departure · Missing direct interchange departure
+2025-12-08,NDLS,12419/2025-12-08,12013/2025-12-08,False,False,,arrival · Missing direct interchange arrival | departure · Missing direct interchange departure
+2025-12-15,NDLS,12419/2025-12-15,12013/2025-12-15,True,False,,departure · Missing direct interchange departure
+2025-12-22,NDLS,12419/2025-12-22,12013/2025-12-22,False,False,,arrival · Missing upstream departure anchor | departure · Missing direct interchange departure
+2025-12-29,NDLS,12419/2025-12-29,12013/2025-12-29,False,False,,departure · Missing direct interchange departure
+2025-12-02,NDLS,12419/2025-12-02,12013/2025-12-02,False,False,,departure · Missing direct interchange departure
+2025-02-12,CNB,12004/2025-02-12,12308/2025-02-11,False,False,,arrival · Missing or unidentified run | arrival · Missing direct interchange arrival
+2026-01-02,AGC,12548/2026-01-01,12002/2026-01-02,False,True,86.116667,
+2026-01-09,AGC,12548/2026-01-08,12002/2026-01-09,False,True,83.466667,
+2026-01-16,AGC,12548/2026-01-15,12002/2026-01-16,False,True,103.7,
+2026-01-23,AGC,12548/2026-01-22,12002/2026-01-23,False,True,99.283333,
+2026-01-30,AGC,12548/2026-01-29,12002/2026-01-30,False,True,125.766667,
+2026-01-03,NDLS,12419/2026-01-03,12013/2026-01-03,False,False,,arrival · Missing direct interchange arrival
+2026-01-10,NDLS,12419/2026-01-10,12013/2026-01-10,False,False,,departure · Missing direct interchange departure
+2026-01-17,NDLS,12419/2026-01-17,12013/2026-01-17,False,False,,arrival · Missing direct interchange arrival
+2026-01-24,NDLS,12419/2026-01-24,12013/2026-01-24,False,True,-36.0,
+2026-01-28,NDLS,12419/2026-01-28,12013/2026-01-28,False,False,,departure · Missing direct interchange departure
+2026-01-05,SBC,12007/2026-01-05,20660/2026-01-05,False,True,52.483333,
+2026-01-12,SBC,12007/2026-01-12,20660/2026-01-12,False,False,,departure · Missing direct interchange departure
+2026-01-19,SBC,12007/2026-01-19,20660/2026-01-19,False,True,48.833333,
+2026-01-26,SBC,12007/2026-01-26,20660/2026-01-26,False,True,40.1,
+2026-01-31,SBC,12007/2026-01-31,20660/2026-01-31,False,False,,departure · Missing direct interchange departure
+2026-04-02,AGC,12548/2026-04-01,12002/2026-04-02,False,True,45.65,
+2026-04-09,AGC,12548/2026-04-08,12002/2026-04-09,False,True,70.683333,
+2026-04-16,AGC,12548/2026-04-15,12002/2026-04-16,False,True,92.283333,
+2026-04-23,AGC,12548/2026-04-22,12002/2026-04-23,False,True,77.866667,
+2026-04-30,AGC,12548/2026-04-29,12002/2026-04-30,False,True,65.233333,
+2026-04-03,NDLS,12419/2026-04-03,12013/2026-04-03,False,True,103.616667,
+2026-04-10,NDLS,12419/2026-04-10,12013/2026-04-10,False,False,,departure · Missing direct interchange departure
+2026-04-17,NDLS,12419/2026-04-17,12013/2026-04-17,False,False,,departure · Missing direct interchange departure
+2026-04-24,NDLS,12419/2026-04-24,12013/2026-04-24,False,True,83.5,
+2026-04-28,NDLS,12419/2026-04-28,12013/2026-04-28,False,False,,arrival · Missing direct interchange arrival
+2026-04-04,SBC,12007/2026-04-04,20660/2026-04-04,True,True,55.05,
+2026-04-11,SBC,12007/2026-04-11,20660/2026-04-11,False,False,,departure · Missing direct interchange departure
+2026-04-18,SBC,12007/2026-04-18,20660/2026-04-18,False,False,,departure · Missing direct interchange departure
+2026-04-25,SBC,12007/2026-04-25,20660/2026-04-25,False,True,58.966667,
+2026-04-29,SBC,12007/2026-04-29,20660/2026-04-29,False,False,,departure · Missing direct interchange departure
+2025-12-18,AGC,12548/2025-12-17,12280/2025-12-18,False,True,274.083333,
+2026-12-18,AGC,12548/2026-12-17,12280/2026-12-18,True,True,189.966667,

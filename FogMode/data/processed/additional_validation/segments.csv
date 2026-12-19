@@ -1,0 +1,40 @@
+day,train,from_station,to_station,departure,arrival,actual_runtime,scheduled_runtime,extra_delay,audit,source
+2023-06-15,12548,MSH,AGC,2023-06-14T18:33:57.000+05:30,2023-06-15T07:20:36.000+05:30,766.65,819.0,-52.35,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,PNU,AGC,2023-06-14T19:59:54.000+05:30,2023-06-15T07:20:36.000+05:30,680.7,715.0,-34.3,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,ABR,AGC,2023-06-14T21:08:34.000+05:30,2023-06-15T07:20:36.000+05:30,612.0333,670.0,-57.9667,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,JWB,AGC,2023-06-14T22:11:29.000+05:30,2023-06-15T07:20:36.000+05:30,549.1167,602.0,-52.8833,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,FA,AGC,2023-06-14T22:28:20.000+05:30,2023-06-15T07:20:36.000+05:30,532.2667,590.0,-57.7333,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,MJ,AGC,2023-06-14T23:34:33.000+05:30,2023-06-15T07:20:36.000+05:30,466.05,530.0,-63.95,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,BER,AGC,2023-06-15T00:36:18.000+05:30,2023-06-15T07:20:36.000+05:30,404.3,463.0,-58.7,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,AII,AGC,2023-06-15T01:29:25.000+05:30,2023-06-15T07:20:36.000+05:30,351.1833,385.0,-33.8167,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,JP,AGC,2023-06-15T03:30:41.000+05:30,2023-06-15T07:20:36.000+05:30,229.9167,245.0,-15.0833,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,BTE,AGC,2023-06-15T06:02:25.000+05:30,2023-06-15T07:20:36.000+05:30,78.1833,103.0,-24.8167,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-06-15,12548,AH,AGC,2023-06-15T06:24:49.000+05:30,2023-06-15T07:20:36.000+05:30,55.7833,75.0,-19.2167,2 NDLS departure delay 3.03 vs 0,historical cache
+2023-12-18,12548,AII,AGC,2023-12-18T00:52:55.000+05:30,2023-12-18T07:09:16.000+05:30,376.35,385.0,-8.65,1 SBIB departure delay 477.92 vs 0 | 1 AII arrival backwards by 37.42 min,historical cache
+2023-12-18,12548,JP,AGC,2023-12-18T03:21:37.000+05:30,2023-12-18T07:09:16.000+05:30,227.65,250.0,-22.35,1 SBIB departure delay 477.92 vs 0 | 1 AII arrival backwards by 37.42 min,historical cache
+2023-12-18,12548,BTE,AGC,2023-12-18T05:36:46.000+05:30,2023-12-18T07:09:16.000+05:30,92.5,103.0,-10.5,1 SBIB departure delay 477.92 vs 0 | 1 AII arrival backwards by 37.42 min,historical cache
+2023-12-18,12548,AH,AGC,2023-12-18T06:03:22.000+05:30,2023-12-18T07:09:16.000+05:30,65.9,75.0,-9.1,1 SBIB departure delay 477.92 vs 0 | 1 AII arrival backwards by 37.42 min,historical cache
+2024-12-19,12548,MSH,AGC,2024-12-18T18:07:05.000+05:30,2024-12-19T07:38:04.000+05:30,810.9833,811.0,-0.0167,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,PNU,AGC,2024-12-18T19:20:25.000+05:30,2024-12-19T07:38:04.000+05:30,737.65,715.0,22.65,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,ABR,AGC,2024-12-18T20:07:16.000+05:30,2024-12-19T07:38:04.000+05:30,690.8,670.0,20.8,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,JWB,AGC,2024-12-18T21:13:40.000+05:30,2024-12-19T07:38:04.000+05:30,624.4,601.0,23.4,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,FA,AGC,2024-12-18T21:29:54.000+05:30,2024-12-19T07:38:04.000+05:30,608.1667,585.0,23.1667,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,RANI,AGC,2024-12-18T21:48:22.000+05:30,2024-12-19T07:38:04.000+05:30,589.7,571.0,18.7,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,MJ,AGC,2024-12-18T22:32:11.000+05:30,2024-12-19T07:38:04.000+05:30,545.8833,525.0,20.8833,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,BER,AGC,2024-12-18T23:37:29.000+05:30,2024-12-19T07:38:04.000+05:30,480.5833,458.0,22.5833,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,AII,AGC,2024-12-19T00:52:56.000+05:30,2024-12-19T07:38:04.000+05:30,405.1333,385.0,20.1333,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,JP,AGC,2024-12-19T03:15:16.000+05:30,2024-12-19T07:38:04.000+05:30,262.8,250.0,12.8,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,BTE,AGC,2024-12-19T06:09:47.000+05:30,2024-12-19T07:38:04.000+05:30,88.2833,103.0,-14.7167,2 NDLS departure delay 1.70 vs 0,historical cache
+2024-12-19,12548,AH,AGC,2024-12-19T06:59:16.000+05:30,2024-12-19T07:38:04.000+05:30,38.8,75.0,-36.2,2 NDLS departure delay 1.70 vs 0,historical cache
+2025-12-18,12548,MSH,AGC,2025-12-17T17:47:45.000+05:30,2025-12-18T07:47:52.000+05:30,840.1167,813.0,27.1167,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,PNU,AGC,2025-12-17T19:22:40.000+05:30,2025-12-18T07:47:52.000+05:30,745.2,720.0,25.2,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,ABR,AGC,2025-12-17T20:07:15.000+05:30,2025-12-18T07:47:52.000+05:30,700.6167,670.0,30.6167,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,JWB,AGC,2025-12-17T21:19:54.000+05:30,2025-12-18T07:47:52.000+05:30,627.9667,601.0,26.9667,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,FA,AGC,2025-12-17T21:39:30.000+05:30,2025-12-18T07:47:52.000+05:30,608.3667,583.0,25.3667,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,RANI,AGC,2025-12-17T21:52:24.000+05:30,2025-12-18T07:47:52.000+05:30,595.4667,568.0,27.4667,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,MJ,AGC,2025-12-17T22:39:10.000+05:30,2025-12-18T07:47:52.000+05:30,548.7,520.0,28.7,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,BER,AGC,2025-12-17T23:44:53.000+05:30,2025-12-18T07:47:52.000+05:30,482.9833,453.0,29.9833,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,AII,AGC,2025-12-18T00:54:07.000+05:30,2025-12-18T07:47:52.000+05:30,413.75,385.0,28.75,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,JP,AGC,2025-12-18T03:04:08.000+05:30,2025-12-18T07:47:52.000+05:30,283.7333,255.0,28.7333,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,BTE,AGC,2025-12-18T06:17:09.000+05:30,2025-12-18T07:47:52.000+05:30,90.7167,100.0,-9.2833,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache
+2025-12-18,12548,AH,AGC,2025-12-18T07:02:40.000+05:30,2025-12-18T07:47:52.000+05:30,45.2,75.0,-29.8,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min,historical cache

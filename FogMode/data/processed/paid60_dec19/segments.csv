@@ -1,0 +1,228 @@
+day,train,station,destination,scheduled_minutes,actual_minutes,extra_delay_minutes,pair_audit
+2026-01-02,12548,MSH,AGC,813.0,803.1167,-9.8833,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,ABR,AGC,670.0,686.1,16.1,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,JWB,AGC,601.0,620.0333,19.0333,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,FA,AGC,583.0,598.1833,15.1833,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,RANI,AGC,568.0,582.0167,14.0167,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,BER,AGC,453.0,469.1667,16.1667,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,AII,AGC,385.0,393.1167,8.1167,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,JP,AGC,255.0,278.35,23.35,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,BTE,AGC,100.0,102.5833,2.5833,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-02,12548,AH,AGC,75.0,79.9833,4.9833,2 NDLS departure delay 114.65 vs 30 | 2 MTJ arrival backwards by 6.05 min
+2026-01-05,12007,KPD,SBC,180.0,176.7,-3.3,1 MAS departure delay 108.15 vs 0 | 1 KPD arrival backwards by 6.78 min
+2026-01-09,12548,MSH,AGC,813.0,864.6833,51.6833,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,PNU,AGC,736.0,794.15,58.15,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,ABR,AGC,690.0,745.6,55.6,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,JWB,AGC,621.0,679.7,58.7,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,FA,AGC,603.0,660.9333,57.9333,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,RANI,AGC,588.0,644.7167,56.7167,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,MJ,AGC,540.0,597.2667,57.2667,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,BER,AGC,473.0,536.55,63.55,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,AII,AGC,405.0,460.5833,55.5833,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,JP,AGC,285.0,335.75,50.75,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,BTE,AGC,120.0,97.4833,-22.5167,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-09,12548,AH,AGC,95.0,51.9333,-43.0667,2 NDLS departure delay 150.28 vs 66 | 2 MTJ arrival backwards by 4.83 min
+2026-01-10,12419,ON,NDLS,493.0,503.4667,10.4667,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,PNKD,NDLS,424.0,434.5667,10.5667,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,RURA,NDLS,400.0,406.4167,6.4167,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,JJK,NDLS,385.0,386.9,1.9,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,PHD,NDLS,370.0,366.0833,-3.9167,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,BNT,NDLS,345.0,341.35,-3.65,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,ETW,NDLS,325.0,320.2833,-4.7167,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,SKB,NDLS,292.0,271.1833,-20.8167,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,FZD,NDLS,273.0,239.1167,-33.8833,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,TDL,NDLS,235.0,213.4333,-21.5667,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,HRS,NDLS,195.0,169.0167,-25.9833,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,ALJN,NDLS,170.0,140.9667,-29.0333,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,KRJ,NDLS,140.0,108.85,-31.15,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-10,12419,GZB,NDLS,45.0,46.9833,1.9833,2 NDLS departure delay 152.77 vs 3 | 2 UMB arrival backwards by 8.30 min
+2026-01-12,12007,KPD,SBC,180.0,179.1833,-0.8167,2 SBC departure delay 29.73 vs -8 | 2 KGI arrival backwards by 19.23 min
+2026-01-16,12548,MSH,AGC,813.0,775.5,-37.5,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,PNU,AGC,736.0,714.5167,-21.4833,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,ABR,AGC,690.0,667.5667,-22.4333,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,JWB,AGC,621.0,599.15,-21.85,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,FA,AGC,603.0,580.45,-22.55,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,RANI,AGC,588.0,565.0,-23.0,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,MJ,AGC,540.0,515.8,-24.2,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,BER,AGC,473.0,449.45,-23.55,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,AII,AGC,405.0,380.0667,-24.9333,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,JP,AGC,285.0,260.6833,-24.3167,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,BTE,AGC,120.0,93.4,-26.6,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-16,12548,AH,AGC,95.0,69.4167,-25.5833,2 NDLS departure delay 105.43 vs 22 | 2 MTJ arrival backwards by 4.53 min
+2026-01-19,12007,KPD,SBC,180.0,173.75,-6.25,1 MAS departure delay 2.85 vs 0
+2026-01-23,12548,MSH,AGC,813.0,782.8833,-30.1167,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,PNU,AGC,736.0,713.0167,-22.9833,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,ABR,AGC,690.0,661.8667,-28.1333,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,JWB,AGC,621.0,595.2,-25.8,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,FA,AGC,603.0,577.7667,-25.2333,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,RANI,AGC,588.0,561.3333,-26.6667,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,MJ,AGC,540.0,495.45,-44.55,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,BER,AGC,473.0,437.6667,-35.3333,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,AII,AGC,405.0,372.8,-32.2,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,JP,AGC,285.0,238.1833,-46.8167,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,BTE,AGC,120.0,82.9167,-37.0833,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-23,12548,AH,AGC,95.0,59.1,-35.9,2 NDLS departure delay 105.55 vs 22 | 2 MTJ arrival backwards by 4.42 min
+2026-01-24,12419,ON,NDLS,493.0,495.8,2.8,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,PNKD,NDLS,424.0,434.0167,10.0167,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,RURA,NDLS,400.0,412.55,12.55,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,JJK,NDLS,385.0,393.6333,8.6333,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,PHD,NDLS,370.0,374.4333,4.4333,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,BNT,NDLS,345.0,346.25,1.25,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,ETW,NDLS,325.0,316.25,-8.75,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,SKB,NDLS,292.0,282.25,-9.75,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,FZD,NDLS,273.0,244.7667,-28.2333,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,TDL,NDLS,235.0,225.9,-9.1,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,HRS,NDLS,195.0,193.0667,-1.9333,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,ALJN,NDLS,170.0,163.2167,-6.7833,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,KRJ,NDLS,140.0,117.5667,-22.4333,1 LKO departure delay 105.05 vs 0
+2026-01-24,12419,GZB,NDLS,45.0,62.9667,17.9667,1 LKO departure delay 105.05 vs 0
+2026-01-26,12007,KPD,SBC,180.0,186.8333,6.8333,1 MAS departure delay 8.93 vs 0
+2026-01-28,12419,ON,NDLS,493.0,482.8333,-10.1667,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,PNKD,NDLS,424.0,427.7833,3.7833,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,RURA,NDLS,400.0,401.5333,1.5333,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,JJK,NDLS,385.0,386.6667,1.6667,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,PHD,NDLS,370.0,368.7333,-1.2667,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,BNT,NDLS,345.0,337.2,-7.8,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,ETW,NDLS,325.0,305.05,-19.95,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,SKB,NDLS,292.0,267.6167,-24.3833,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,FZD,NDLS,273.0,242.15,-30.85,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,TDL,NDLS,235.0,223.8167,-11.1833,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,HRS,NDLS,195.0,189.4667,-5.5333,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,ALJN,NDLS,170.0,141.7167,-28.2833,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,KRJ,NDLS,140.0,112.2167,-27.7833,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-28,12419,GZB,NDLS,45.0,45.5667,0.5667,1 LKO departure delay 9.78 vs 0 | 2 NDLS departure delay 203.37 vs 18 | 2 UMB arrival backwards by 44.32 min
+2026-01-30,12548,MSH,AGC,813.0,778.3333,-34.6667,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,PNU,AGC,736.0,715.2,-20.8,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,ABR,AGC,690.0,669.25,-20.75,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,JWB,AGC,621.0,600.6833,-20.3167,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,FA,AGC,603.0,582.1167,-20.8833,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,RANI,AGC,588.0,565.7667,-22.2333,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,MJ,AGC,540.0,517.75,-22.25,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,BER,AGC,473.0,449.5167,-23.4833,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,AII,AGC,405.0,381.6333,-23.3667,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,JP,AGC,285.0,263.8833,-21.1167,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,BTE,AGC,120.0,75.6167,-44.3833,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-30,12548,AH,AGC,95.0,39.5167,-55.4833,2 NDLS departure delay 118.75 vs 35 | 2 MTJ arrival backwards by 5.02 min
+2026-01-31,12007,KPD,SBC,180.0,167.4167,-12.5833,1 MAS departure delay 106.77 vs 0 | 1 KPD arrival backwards by 4.13 min | 2 SBC departure delay 24.37 vs -5 | 2 KGI arrival backwards by 10.87 min
+2026-04-02,12548,MSH,AGC,806.0,810.4,4.4,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,PNU,AGC,736.0,749.2167,13.2167,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,ABR,AGC,690.0,697.6167,7.6167,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,JWB,AGC,621.0,632.0667,11.0667,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,FA,AGC,603.0,609.3667,6.3667,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,RANI,AGC,588.0,594.3333,6.3333,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,MJ,AGC,540.0,550.1667,10.1667,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,BER,AGC,473.0,485.3833,12.3833,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,AII,AGC,405.0,415.6167,10.6167,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,JP,AGC,285.0,294.75,9.75,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,BTE,AGC,120.0,123.7167,3.7167,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-02,12548,AH,AGC,87.0,98.2,11.2,1 SBIB departure delay 5.95 vs 0 | 2 NDLS departure delay 90.68 vs 7 | 2 MTJ arrival backwards by 4.98 min
+2026-04-03,12419,ON,NDLS,493.0,475.4667,-17.5333,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,PNKD,NDLS,424.0,417.0667,-6.9333,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,RURA,NDLS,400.0,387.25,-12.75,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,JJK,NDLS,385.0,373.4167,-11.5833,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,PHD,NDLS,370.0,352.5,-17.5,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,BNT,NDLS,345.0,321.6,-23.4,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,ETW,NDLS,325.0,298.7167,-26.2833,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,SKB,NDLS,292.0,258.3667,-33.6333,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,FZD,NDLS,273.0,234.3833,-38.6167,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,TDL,NDLS,235.0,214.7333,-20.2667,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,HRS,NDLS,195.0,177.5333,-17.4667,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,ALJN,NDLS,170.0,145.35,-24.65,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,KRJ,NDLS,140.0,111.4167,-28.5833,1 LKO departure delay 6.52 vs 0
+2026-04-03,12419,GZB,NDLS,45.0,38.15,-6.85,1 LKO departure delay 6.52 vs 0
+2026-04-04,12007,MAS,SBC,270.0,273.15,3.15,pass
+2026-04-04,12007,KPD,SBC,180.0,168.75,-11.25,pass
+2026-04-09,12548,MSH,AGC,806.0,774.5,-31.5,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,PNU,AGC,736.0,724.3667,-11.6333,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,ABR,AGC,690.0,674.8667,-15.1333,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,JWB,AGC,621.0,602.1667,-18.8333,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,FA,AGC,603.0,584.6,-18.4,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,RANI,AGC,588.0,568.85,-19.15,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,MJ,AGC,540.0,504.1333,-35.8667,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,BER,AGC,473.0,441.2333,-31.7667,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,AII,AGC,405.0,389.6,-15.4,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,JP,AGC,285.0,269.9333,-15.0667,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,BTE,AGC,120.0,95.45,-24.55,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-09,12548,AH,AGC,87.0,73.0667,-13.9333,1 SBIB departure delay 68.77 vs 0 | 1 MSH arrival backwards by 4.92 min | 2 NDLS departure delay 91.18 vs 9 | 2 MTJ arrival backwards by 3.63 min
+2026-04-10,12419,ON,NDLS,493.0,481.9667,-11.0333,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,PNKD,NDLS,424.0,423.85,-0.15,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,RURA,NDLS,400.0,400.9333,0.9333,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,JJK,NDLS,385.0,384.3,-0.7,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,PHD,NDLS,370.0,362.6833,-7.3167,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,BNT,NDLS,345.0,339.0333,-5.9667,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,ETW,NDLS,325.0,316.85,-8.15,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,SKB,NDLS,292.0,279.95,-12.05,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,FZD,NDLS,273.0,244.3,-28.7,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,TDL,NDLS,235.0,225.6833,-9.3167,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,HRS,NDLS,195.0,189.2,-5.8,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,ALJN,NDLS,170.0,159.25,-10.75,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,KRJ,NDLS,140.0,111.7333,-28.2667,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-10,12419,GZB,NDLS,45.0,45.7833,0.7833,2 NDLS departure delay 190.82 vs 7 | 2 UMB arrival backwards by 43.28 min
+2026-04-11,12007,KPD,SBC,180.0,168.3833,-11.6167,1 MAS departure delay 109.23 vs 0 | 1 KPD arrival backwards by 5.83 min | 2 SBC departure delay 21.82 vs -12 | 2 KGI arrival backwards by 14.97 min
+2026-04-16,12548,MSH,AGC,796.0,770.2333,-25.7667,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,PNU,AGC,726.0,708.5167,-17.4833,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,ABR,AGC,680.0,662.1333,-17.8667,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,JWB,AGC,611.0,589.1333,-21.8667,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,FA,AGC,593.0,568.65,-24.35,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,RANI,AGC,578.0,551.5167,-26.4833,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,MJ,AGC,530.0,507.2167,-22.7833,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,BER,AGC,463.0,445.55,-17.45,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,AII,AGC,395.0,376.65,-18.35,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,JP,AGC,275.0,254.6833,-20.3167,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,BTE,AGC,110.0,82.0333,-27.9667,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-16,12548,AH,AGC,77.0,58.95,-18.05,1 SBIB departure delay 58.20 vs 0 | 1 MSH arrival backwards by 4.58 min | 2 NDLS departure delay 98.72 vs 11 | 2 MTJ arrival backwards by 8.90 min
+2026-04-17,12419,ON,NDLS,493.0,479.2833,-13.7167,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,CPB,NDLS,458.0,455.9333,-2.0667,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,PNKD,NDLS,423.0,418.9667,-4.0333,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,RURA,NDLS,399.0,394.1,-4.9,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,JJK,NDLS,384.0,375.3167,-8.6833,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,PHD,NDLS,369.0,354.6667,-14.3333,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,BNT,NDLS,344.0,330.1833,-13.8167,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,ETW,NDLS,324.0,310.95,-13.05,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,SKB,NDLS,291.0,273.3,-17.7,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,FZD,NDLS,272.0,248.0833,-23.9167,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,TDL,NDLS,234.0,228.15,-5.85,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,HRS,NDLS,194.0,192.4,-1.6,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,ALJN,NDLS,169.0,135.6833,-33.3167,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,KRJ,NDLS,139.0,106.3333,-32.6667,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-17,12419,GZB,NDLS,45.0,36.65,-8.35,2 NDLS departure delay 160.68 vs 10 | 2 UMB arrival backwards by 9.52 min
+2026-04-18,12007,KPD,SBC,180.0,186.0333,6.0333,2 SBC departure delay 27.30 vs -6 | 2 KGI arrival backwards by 14.33 min
+2026-04-23,12548,MSH,AGC,796.0,781.5667,-14.4333,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,PNU,AGC,726.0,715.1833,-10.8167,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,ABR,AGC,680.0,669.2,-10.8,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,FA,AGC,593.0,582.0833,-10.9167,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,RANI,AGC,578.0,568.7667,-9.2333,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,MJ,AGC,530.0,518.2333,-11.7667,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,BER,AGC,463.0,454.2,-8.8,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,AII,AGC,395.0,382.95,-12.05,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,JP,AGC,275.0,263.4,-11.6,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,BTE,AGC,110.0,90.6167,-19.3833,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-23,12548,AH,AGC,77.0,64.9833,-12.0167,2 NDLS departure delay 93.43 vs 8 | 2 MTJ arrival backwards by 6.22 min
+2026-04-24,12419,ON,NDLS,493.0,492.4333,-0.5667,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,CPB,NDLS,458.0,469.75,11.75,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,PNKD,NDLS,423.0,428.35,5.35,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,RURA,NDLS,399.0,403.5833,4.5833,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,JJK,NDLS,384.0,384.1167,0.1167,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,PHD,NDLS,369.0,360.9,-8.1,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,BNT,NDLS,344.0,337.8833,-6.1167,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,ETW,NDLS,324.0,314.9167,-9.0833,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,SKB,NDLS,291.0,280.2333,-10.7667,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,FZD,NDLS,272.0,254.4333,-17.5667,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,TDL,NDLS,234.0,236.0833,2.0833,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,HRS,NDLS,194.0,194.2833,0.2833,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,ALJN,NDLS,169.0,160.8833,-8.1167,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,KRJ,NDLS,139.0,128.3667,-10.6333,1 LKO departure delay 3.18 vs 0
+2026-04-24,12419,GZB,NDLS,45.0,56.65,11.65,1 LKO departure delay 3.18 vs 0
+2026-04-25,12007,KPD,SBC,180.0,174.1167,-5.8833,1 MAS departure delay 104.20 vs 0 | 1 KPD arrival backwards by 5.38 min
+2026-04-29,12007,KPD,SBC,180.0,174.0167,-5.9833,1 MAS departure delay 1.73 vs 0 | 2 SBC departure delay 29.00 vs -11 | 2 KGI arrival backwards by 21.45 min
+2026-04-30,12548,MSH,AGC,796.0,790.3167,-5.6833,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,PNU,AGC,726.0,725.4,-0.6,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,ABR,AGC,680.0,676.0167,-3.9833,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,FA,AGC,593.0,579.8667,-13.1333,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,RANI,AGC,578.0,563.0667,-14.9333,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,MJ,AGC,530.0,515.5833,-14.4167,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,BER,AGC,463.0,450.2333,-12.7667,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,AII,AGC,395.0,388.95,-6.05,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,JP,AGC,275.0,267.9833,-7.0167,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,BTE,AGC,110.0,101.7667,-8.2333,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min
+2026-04-30,12548,AH,AGC,77.0,73.7667,-3.2333,1 SBIB departure delay 55.80 vs 0 | 1 MSH arrival backwards by 4.88 min | 2 NDLS departure delay 90.72 vs 6 | 2 MTJ arrival backwards by 5.35 min

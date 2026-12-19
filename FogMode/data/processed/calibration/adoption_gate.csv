@@ -1,0 +1,13 @@
+check,variant,coverage,brier,false_alarms,no_later_warning
+LOO,Table,True,True,True,True
+LOO,Re-anchor,False,False,True,True
+LOO,Table + re-anchor,True,True,True,True
+Jan,Table,False,True,True,True
+Jan,Re-anchor,False,False,True,True
+Jan,Table + re-anchor,False,True,False,True
+Apr,Table,False,True,True,True
+Apr,Re-anchor,False,False,True,True
+Apr,Table + re-anchor,False,True,True,True
+Year,Table,False,True,True,True
+Year,Re-anchor,False,False,True,True
+Year,Table + re-anchor,False,True,False,True

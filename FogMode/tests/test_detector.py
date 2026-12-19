@@ -54,13 +54,18 @@ def test_p3_feed():
     assert f.age_bad({},10)
     assert f.classify(545,570,570,550,before=515,stale1=True)['state']=='WATCH'
     assert f.classify(545,570,570,550,before=550)['state']=='AT_RISK'
-@pytest.mark.xfail(strict=True,reason='P2: v5.1 is stateless, no downgrade hysteresis or stale state memory')
+@pytest.mark.xfail(strict=True,reason='P2: threshold hysteresis for fresh reports remains outside the stale-warning fix')
 @pytest.mark.parametrize('gaps,stale,expected',[
     ([18,20],[False,False],['AT_RISK','AT_RISK']),
-    ([25,27,29],[False,False,False],['WATCH','WATCH','WATCH']),
-    ([18,40],[False,True],['AT_RISK','AT_RISK'])])
+    ([25,27,29],[False,False,False],['WATCH','WATCH','WATCH'])])
 def test_hysteresis(gaps,stale,expected):
     assert [f.classify(0,g,g,-10+i,before=-20,stale2=s)['state'] for i,(g,s) in enumerate(zip(gaps,stale))]==expected
+def test_stale_downgrade_holds_existing_warning():
+    initial = f.classify(0,18,18,-10,before=-20)
+    assert initial['state']=='AT_RISK'
+    held = f.classify(0,40,40,-9,before=-20,stale2=True,previous_state=initial['state'])
+    assert held['state']=='AT_RISK' and held['data_delayed']
+
 def test_p4_p5_real():
     a,b=fixtures()
     ah,ag=a['data']['stations'][-2:]
@@ -104,8 +109,6 @@ def test_budget(tmp_path,monkeypatch):
 def test_out_of_order_events():
     a,b=fixtures()
     a['data']['stations'][0]['actual_departure']='2026-12-18T08:00:00+05:30'
-    # P3: chronology is not cross-checked. Document observed behavior.
-    assert f.detect([a,b],pair(date(2026,12,18)),['JP','AGC','GWL'],f.timestamp('2026-12-18T14:00:00+05:30'))['state']=='DEPARTED'
+    assert f.detect([a,b],pair(date(2026,12,18)),['JP','AGC','GWL'],f.timestamp('2026-12-18T14:00:00+05:30'))['state']=='UNKNOWN'
 def test_p2_refresh_gap():
     assert not f.classify(600,625,650,570,before=565,stale2=True)['refresh_train2']
-

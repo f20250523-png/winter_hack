@@ -1,0 +1,10 @@
+site,day,train1,train2,source,leg1,leg2,audit
+AGC,2018-12-20,12548,12280,historical cache,Unverified station or run,Missing actual departure,
+AGC,2019-12-12,12548,12280,historical cache,Missing actual arrival,Unverified station or run,
+AGC,2019-12-19,12548,12280,historical cache,Missing actual arrival,ok,
+AGC,2022-12-15,12548,12280,historical cache,ok,Missing actual departure,
+AGC,2023-01-05,12548,12280,historical cache,ok,Missing actual departure,
+AGC,2023-06-15,12548,12280,historical cache,ok,ok,2 NDLS departure delay 3.03 vs 0
+AGC,2023-12-18,12548,12280,historical cache,ok,ok,1 SBIB departure delay 477.92 vs 0 | 1 AII arrival backwards by 37.42 min
+AGC,2024-12-19,12548,12280,historical cache,ok,ok,2 NDLS departure delay 1.70 vs 0
+AGC,2025-12-18,12548,12280,historical cache,ok,ok,1 SBIB departure delay 3.28 vs 0 | 2 NDLS departure delay 23.68 vs 0 | 2 NZM arrival backwards by 8.22 min

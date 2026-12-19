@@ -1,0 +1,158 @@
+{
+  "metadata": {
+    "version": "candidate-1",
+    "production_version": "5.2",
+    "adopted": false,
+    "date_range": [
+      "2025-01-02",
+      "2026-12-18"
+    ],
+    "runs": 54,
+    "fit_date": "2026-12-19",
+    "weighting": "Equal total weight per run in each fitted pool. Left-continuous inverse weighted empirical CDF."
+  },
+  "all": {
+    "quantiles": [
+      -24.2,
+      -6.25,
+      23.35
+    ],
+    "runs": 54,
+    "source": "all data",
+    "fitted": true
+  },
+  "pooled": {
+    "<90": {
+      "quantiles": [
+        -29.8,
+        -6.85,
+        17.966667
+      ],
+      "runs": 34,
+      "source": "pooled <90",
+      "fitted": true
+    },
+    ">=90": {
+      "quantiles": [
+        -23.566667,
+        -6.25,
+        25.366667
+      ],
+      "runs": 54,
+      "source": "pooled >=90",
+      "fitted": true
+    }
+  },
+  "approaches": {
+    "AGC": {
+      "<90": {
+        "quantiles": [
+          -39.0,
+          -25.9,
+          4.983333
+        ],
+        "runs": 13,
+        "source": "AGC <90",
+        "fitted": true
+      },
+      ">=90": {
+        "quantiles": [
+          -27.966667,
+          -10.283333,
+          50.75
+        ],
+        "runs": 17,
+        "source": "AGC >=90",
+        "fitted": true
+      }
+    },
+    "CNB": {
+      "<90": {
+        "quantiles": [
+          -29.8,
+          -6.85,
+          17.966667
+        ],
+        "runs": 6,
+        "source": "pooled <90",
+        "fitted": false
+      },
+      ">=90": {
+        "quantiles": [
+          -23.566667,
+          -6.25,
+          25.366667
+        ],
+        "runs": 6,
+        "source": "pooled >=90",
+        "fitted": false
+      }
+    },
+    "NDLS": {
+      "<90": {
+        "quantiles": [
+          -8.35,
+          1.983333,
+          26.116667
+        ],
+        "runs": 10,
+        "source": "NDLS <90",
+        "fitted": true
+      },
+      ">=90": {
+        "quantiles": [
+          -28.266667,
+          -5.8,
+          142.433333
+        ],
+        "runs": 11,
+        "source": "NDLS >=90",
+        "fitted": true
+      }
+    },
+    "RN": {
+      "<90": {
+        "quantiles": [
+          -29.8,
+          -6.85,
+          17.966667
+        ],
+        "runs": 5,
+        "source": "pooled <90",
+        "fitted": false
+      },
+      ">=90": {
+        "quantiles": [
+          -23.566667,
+          -6.25,
+          25.366667
+        ],
+        "runs": 5,
+        "source": "pooled >=90",
+        "fitted": false
+      }
+    },
+    "SBC": {
+      "<90": {
+        "quantiles": [
+          -29.8,
+          -6.85,
+          17.966667
+        ],
+        "runs": 0,
+        "source": "pooled <90",
+        "fitted": false
+      },
+      ">=90": {
+        "quantiles": [
+          -12.45,
+          -6.25,
+          6.033333
+        ],
+        "runs": 15,
+        "source": "SBC >=90",
+        "fitted": true
+      }
+    }
+  }
+}
