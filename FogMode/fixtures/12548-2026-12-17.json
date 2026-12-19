@@ -1,0 +1,46 @@
+{
+  "data": {
+    "train_number": "12548",
+    "journey_date": "2026-12-17",
+    "status": "COMPLETED",
+    "last_reported_at": "2026-12-18T06:50:49.000+05:30",
+    "current_station_code": "AGC",
+    "confidence": "high",
+    "stations": [
+      {
+        "station_code": "JP",
+        "scheduled_arrival": "2026-12-18T02:20:00.000+05:30",
+        "scheduled_departure": "2026-12-18T02:30:00.000+05:30",
+        "platform_number": "1",
+        "has_arrived": true,
+        "has_departed": true,
+        "is_stopping": true,
+        "actual_arrival": "2026-12-18T02:31:29.000+05:30",
+        "actual_departure": "2026-12-18T02:40:47.000+05:30",
+        "timing_basis": "reported"
+      },
+      {
+        "station_code": "AH",
+        "scheduled_arrival": "2026-12-18T05:46:00.000+05:30",
+        "scheduled_departure": "2026-12-18T05:48:00.000+05:30",
+        "platform_number": "1",
+        "has_arrived": true,
+        "has_departed": true,
+        "is_stopping": true,
+        "actual_arrival": "2026-12-18T05:47:23.000+05:30",
+        "actual_departure": "2026-12-18T05:54:09.000+05:30",
+        "timing_basis": "reported"
+      },
+      {
+        "station_code": "AGC",
+        "scheduled_arrival": "2026-12-18T07:05:00.000+05:30",
+        "platform_number": "5",
+        "has_arrived": true,
+        "has_departed": false,
+        "is_stopping": true,
+        "actual_arrival": "2026-12-18T06:43:43.000+05:30",
+        "timing_basis": "reported"
+      }
+    ]
+  }
+}

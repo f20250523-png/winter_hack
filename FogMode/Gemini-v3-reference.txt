@@ -1,0 +1,163 @@
+Fog Mode: Solution Guide for the New Ideator
+Handoff guide for the Amazon hackathon project. Covers the problem, the reasoning behind our design, the current solution (v3), and what is still open. Prepared December 18, 2026.
+1. The short version
+The challenge: a passenger takes two trains home, the first is running late, and we must warn them if the connection is at risk. We have designed Part 1 only: a risk engine that answers “will the passenger miss Train 2, and when should we alert them?”
+Our approach is a Monte Carlo simulation that turns three uncertain quantities (when Train 1 arrives, when Train 2 leaves, how long the transfer takes) into a single number, P(miss). That number maps to three states: Safe, Watch, At Risk. A separate confidence tag says how much to trust the data. Alerts are gated by distance from the station and by hysteresis so users are not spammed.
+We started with a simple rule-based formula, had it heavily critiqued, and rebuilt it into the probabilistic design below. A few known issues remain (section 9).
+2. The problem statement
+The Amazon hackathon prompt, “Fog Mode”:
+You’re taking two trains home and your first train is running late. Enter both legs of the trip and get a heads-up if your connection is at risk, with the next service you could take.
+The hard part, as stated: deciding when to send an alert when train updates are patchy and the time it takes to change platforms varies.
+Suggested AWS services: EventBridge, Lambda, DynamoDB, SNS.
+The prompt has two halves:
+• Part 1: risk detection. Is the connection at risk, and when do we say so? This is what we have built.
+• Part 2: recovery. What is the next service the passenger could take? Not yet started.
+The “hard part” the organizers named is entirely about Part 1, which is why we put all our effort there first.
+3. Why this is hard
+The connection succeeds if the passenger gets from Train 1 to Train 2 before Train 2 leaves. Define the margin:
+M = D2 - (A1 + T)
+
+A1 = time Train 1 actually arrives at Station B
+D2 = time Train 2 actually departs Station B
+T  = time to get off, walk, and board (the transfer)
+
+Missed if M < 0
+Every one of these three is uncertain:
+1.  A1 is uncertain. The API gives an ETA, but Indian Railways ETAs are often just the last known delay carried forward. Trains can recover delay or slip further, especially in fog.
+2.  D2 is uncertain. Train 2 may be late, may leave on time, or may be cancelled. Its current delay is not necessarily its delay at B.
+3.  T is uncertain. It depends on platforms (often unknown until shortly before arrival), station size, coach position, crowds and luggage.
+4.  The data itself is patchy. Updates can be minutes or tens of minutes old. In fog, long gaps between reports are normal, so silence is not evidence of safety.
+So the problem is not “subtract two times.” It is reasoning under uncertainty and deciding when the evidence is strong enough to interrupt someone.
+4. Data sources (India)
+All are free-tier, unofficial APIs. Quotas are tight, which shapes the design.
+Source	What it gives us	Limits
+RailCore Live Train Status API	Delay, ETA/ETD per station, platform number, official notices, and age_seconds (how old the update is)	500 requests/month, 100/day
+RailRadar API	Live tracking, trains between stations, per-station delay history, cancellations/diversions	500 requests/month
+Loko Public API	Live status with delay history, station boards, direct trains	Free, no key, 4 req/sec
+Best fit for the hackathon: RailCore for live status and staleness, RailRadar or Loko for history and exceptions.
+Important caveat: the delay-history endpoints return past delays per station. They do not return what the API predicted earlier, so we cannot directly measure ETA error. This forced a design choice (section 7, Step 3).
+Reference projects: a GitHub ETA project using P10/P50/P90 quantile bands and a “missed connection risk index” inspired our probabilistic approach.
+5. Architecture on AWS
+• EventBridge Scheduler: triggers polling per trip, at an adaptive rate (section 7, Step 1).
+• Lambda: fetches train status, runs the Monte Carlo risk calculation, decides whether to alert.
+• DynamoDB: stores trips, the last alert state (for hysteresis and de-duplication), and a per-train cache so many users on the same train share one API call.
+• SNS: sends the push notification.
+The per-train cache matters: our API quotas are far too small to poll per user.
+6. How the design evolved
+v1: deterministic rules. We built an arrival window with a staleness penalty and a “delay creep” term, estimated transfer time from platform numbers, computed an expected and a worst-case margin, and mapped them to Safe / Slight Chance / Heavy Chance with a 2-poll anti-flicker gate.
+The critique of v1 was harsh and mostly right:
+• Every constant (0.3, 0.5, 25%, thresholds) was invented.
+• “Chance” labels were not probabilities. A +10 min expected margin could be labelled “Heavy Chance” because of a stacked worst case.
+• With platforms unknown, “Safe” needed a gap of ~35+ minutes, so most users would sit in “Slight” forever (alert fatigue).
+• Staleness was misread: long non-stop stretches look stale but are normal.
+• Train 2 was modelled by its current delay, not its delay at B.
+• The 2-poll gate burned the buffer we were trying to protect, and there was no “unknown data” state, so silence looked like Safe.
+v2: probabilistic. We replaced the hand-built formulas with distributions and a Monte Carlo P(miss), added a hard-state precheck, relative staleness, a separate confidence tag, and hysteresis.
+v3: current. A second critique found more problems. We accepted most, rebutted two points, and ran the benchmark in code to fix our own arithmetic (section 8).
+7. The current design (Fog Mode v3), step by step
+Step 1: Normalize inputs and poll adaptively
+Convert all API times to absolute timestamps with explicit origin dates for both legs. No HH:MM arithmetic, so midnight crossings and multi-day delays do not break.
+Poll based on time left until Train 1 reaches B, and cache per train:
+• More than 3 hours out: every 30 min
+• 1 to 3 hours out: every 15 min
+• Under 1 hour: every 5 min
+Relative staleness measures whether the data is old relative to how often updates are expected:
+dt_hop  = scheduled time between Train 1's last and next station (default 10 min)
+r_stale = age1 / max(10, dt_hop)
+A 25-minute-old update on a 45-minute non-stop stretch is normal (r = 0.56). The same age on a 10-minute hop is truly stale (r = 2.5).
+Step 2: Hard-state precheck (strict order)
+Before any simulation, check these in order:
+1.  DISRUPTED: Train 1 cancelled, diverted past B, or short-terminated before B; or Train 2 cancelled/diverted past B.
+2.  ALREADY_MISSED: Train 2’s actual departure is recorded while Train 1 has not arrived. P(miss) = 1.
+3.  UNKNOWN: the API call failed, or the last update is more than 60 minutes old. Show “Live feed unavailable.” Never default to Safe.
+4.  ARRIVED_AT_B: Train 1’s actual arrival is recorded. Lock A1 to it (zero uncertainty) and simulate only T and D2.
+Stale readings between 20 and 60 minutes still run the simulation with wider uncertainty, so Fog Mode never goes blind.
+Step 3: Build the three probability distributions
+A. Error table (offline). We cannot get ETA errors from the history API, so we measure the delay change between an earlier station and B (delay at B minus delay at the earlier station). From a few dozen historical runs we store a small lookup of (P10, P50, P90) by distance-to-B bucket (<50, 50 to 150, 150 to 300, >300 km) and weather mode (normal, fog). These are labelled as empirical estimates.
+The P10/P50/P90 are converted to an asymmetric split-normal, so recovery (left tail) and fog slowdowns (right tail) can differ:
+sigma_L = (P50 - P10) / 1.2816
+sigma_R = (P90 - P50) / 1.2816
+Train 1’s spread is widened when data is stale: w_stale = sqrt(1 + max(0, r_stale - 1)).
+B. Correlated sampling. Two trains in the same fog-hit corridor slow down together. We sample two standard normals and couple them:
+Z2 = rho * Z1 + sqrt(1 - rho^2) * Z_indep
+rho = 0.3 to 0.5 if same fog corridor, otherwise 0
+Each Z maps to an error using the split-normal with the mean set to P50:
+eps = P50 + sigma_R * Z   if Z >= 0
+eps = P50 + sigma_L * Z   if Z <  0
+C. Arrival and departure.
+Train 1 arrival:  A1 = eta1 + eps1
+
+Train 2 (through-train passing B):
+  D2 = max(std2, eta2 + h_min + eps2)
+
+Train 2 (originates at B):
+  D2 = max(std2, etd2 + clip(eps2_origin, 0, P50_origin))
+Both Train 2 formulas floor the result at the scheduled departure (a train never leaves early) while still allowing a late Train 2 to recover down to schedule.
+D. Transfer time T. Triangular distributions (min, most likely, max) in minutes, covering deboarding, walking and the door-closing cutoff, plus an optional luggage/mobility offset u:
+Situation	Distribution
+Same platform	Triangular(4, 6, 10)
+Different known platforms	Triangular(8, 13, 22)
+Platform unknown	Triangular(8, 15, 28)
+Different terminals at the same city	Road-transfer band
+Platform strings such as “1A” or “2/3” are parsed safely, and null is treated as unknown.
+Step 4: Monte Carlo
+Run 2,000 trials. In each, sample A1, D2 and T and compute M = D2 - (A1 + T).
+P(miss) = (number of trials with M < 0) / 2000
+From the same samples we also report the median margin (M50) and the pessimistic 10th-percentile margin (M10) for the UI. This takes about a millisecond, so it fits easily in a Lambda.
+Step 5: Confidence (kept separate from risk)
+Data quality is its own tag so stale data never looks like a confident “Safe”:
+• High: r_stale <= 1.0, both platforms known, Train 1 within 150 km of B.
+• Medium: platform unknown, or 1.0 < r_stale <= 1.5, or more than 150 km away.
+• Low: r_stale > 1.5, or several missing fields.
+Step 6: Classification, hysteresis, and push gating
+The UI always shows the live state, P(miss) and confidence. Push notifications are stricter.
+Escalation (immediate on a fresh update, no extra poll lag):
+• At Risk: P(miss) >= 0.45
+• Watch: 0.15 <= P(miss) < 0.45, or P(miss) < 0.15 with Low confidence
+• Safe: P(miss) < 0.15 and confidence not Low
+De-escalation (0.10 hysteresis band so a value hovering at a boundary does not flip-flop):
+• At Risk to Watch only when P(miss) <= 0.35
+• Watch to Safe only when P(miss) <= 0.10 and confidence not Low
+Push rules:
+• Push At Risk at any distance, regardless of staleness.
+• Push Watch only when Train 1 is within 150 km (or about 2 hours) of B, to avoid noise hours before anything is knowable.
+• Push All Clear when downgrading.
+• If the update’s payload timestamp has not changed since the last poll, do not re-alert. Only re-check staleness and the 60-minute UNKNOWN timeout.
+This directly answers the “when to alert” hard part: alert on probability, not on a raw time gap, and only when the evidence is fresh and the passenger is close enough to act.
+8. Worked example and benchmark
+Inputs: eta1 = 18:10, std2 = 18:35 (25-minute raw gap), 50 to 150 km fog bucket with P10 = -4, P50 = +3, P90 = +16, and T ~ Triangular(8, 13, 22).
+A naive subtraction says “25 minutes, Safe.” The simulation (200,000 trials) gives:
+• Mean margin: +5.81 min
+• Median margin (M50): +7.01 min
+• 10th-percentile margin (M10): -5.87 min
+• P(miss): about 23.3%, so Watch
+This is the intended behaviour: neither a falsely confident “Safe” nor a panicky “At Risk.” Our first mental-math version of this example (a +9 mean margin and 28%) was wrong, which is why we now insist on running examples in code. Treat these numbers as a unit-test fixture.
+9. Known open issues and proposed fixes
+The most recent review raised the points below. We have not yet applied them.
+1.  Train 2 can rescue the passenger, biasing P(miss) low. The through-train right tail is uncapped, so a bad draw for Train 2 can cancel Train 1’s slip. Also, eps2_origin and P50_origin are never defined, and there is no data source for deciding “same corridor” for rho. Proposed fix: cap eps2 at P50 for through-trains; make an originating train’s departure deterministic (max(std2, etd2)); drop rho and the Cholesky step.
+2.  The error table is too thin and ignores context. Eight cells from a few dozen runs is roughly five runs per cell, so P10 and P90 are noise. The fog trigger is undefined. One distribution mixes on-time trains (which can only get later) with very late ones (which can recover), and A1 has no floor at its scheduled arrival. Proposed fix: two distance buckets (up to 150 km, over 150 km); fog flag from a fixed date window plus a manual toggle; hand-set conservative values where data is thin, labelled as assumptions; A1 = max(sched_arr1, eta1 + eps1); round displayed P(miss) to the nearest 5%.
+3.  State-logic gaps.
+    ◦ UNKNOWN can fire after Train 1 has already arrived (no more reports come, so age passes 60 minutes). Fix: check ARRIVED_AT_B first and never expire a stored actual arrival.
+    ◦ All Clear can be sent for an alert that was never pushed. Fix: send it only if the matching alert was actually pushed.
+    ◦ Stale-only Watch (P below 0.15 with Low confidence) can be pushed near B in fog. Fix: keep it as a UI badge and push Watch only when P(miss) >= 0.15.
+    ◦ Chained de-escalation in one evaluation is undefined. Fix: apply the two rules in sequence.
+4.  Polling budget is miscounted. The schedule is about 26 polls for a 6-hour trip, each hitting two trains, so about 50 calls, not 25. Against a 100/day quota that is roughly two trips a day. Fix: poll Train 2 less often (for example every 30 minutes until the last hour) and run the live demo on recorded or simulated fog data so quotas never gate it.
+5.  Test coverage gap. The benchmark only exercises Train 1 and T. Fix: add a second fixture with a through-train Train 2 and a tight, on-time connection.
+10. What is out of scope
+We have deliberately not designed any of the following, and they are the natural next stage:
+• Part 2: the next service the passenger could take (fallback trains, split journeys, getting off at an earlier junction).
+• Ticket type effects (single PNR for a connection vs two separate tickets).
+• Alert delivery channels (SMS in India needs sender and template registration; SNS sandbox limits; spotty connectivity on trains).
+• UI wording and explanations of why an alert fired.
+11. Suggested demo approach
+• Run the demo from recorded or simulated fog data so free-tier quotas and unofficial-API downtime cannot break it.
+• Show the same trip evolving over time: P(miss) rising as Train 1’s delay grows, the confidence tag dropping when updates go stale, the push firing at the right moment, and the All Clear after recovery.
+• Show the naive-gap vs P(miss) comparison from section 8 as the headline: this is why a probability beats simple subtraction.
+• Be upfront that the error table is a small empirical estimate and thresholds (0.15, 0.45) are tunable by backtesting. Judges will ask where numbers came from, and a clear answer beats a confident bluff.
+12. Glossary
+• P10 / P50 / P90: the 10th, 50th and 90th percentile of a distribution.
+• Split-normal: a bell curve with different spreads on each side of its centre, used for asymmetric delay behaviour.
+• Monte Carlo: estimating a probability by simulating many random trials and counting outcomes.
+• Hysteresis: requiring a value to move further back before downgrading a state, so noise does not cause flicker.
+• Staleness: how old the latest data is, measured relative to how often updates are normally expected.
+• Margin (M): spare time between Train 2’s departure and the passenger’s arrival at the platform.

@@ -1,0 +1,35 @@
+{
+  "data": {
+    "train_number": "12280",
+    "journey_date": "2026-12-18",
+    "status": "COMPLETED",
+    "last_reported_at": "2026-12-18T12:29:55.000+05:30",
+    "current_station_code": "VGLJ",
+    "confidence": "low",
+    "stations": [
+      {
+        "station_code": "AGC",
+        "scheduled_arrival": "2026-12-18T09:25:00.000+05:30",
+        "scheduled_departure": "2026-12-18T09:30:00.000+05:30",
+        "platform_number": "1",
+        "has_arrived": true,
+        "has_departed": true,
+        "is_stopping": true,
+        "actual_arrival": "2026-12-18T09:41:24.000+05:30",
+        "actual_departure": "2026-12-18T09:53:41.000+05:30",
+        "timing_basis": "reported"
+      },
+      {
+        "station_code": "GWL",
+        "scheduled_arrival": "2026-12-18T11:50:00.000+05:30",
+        "scheduled_departure": "2026-12-18T11:55:00.000+05:30",
+        "platform_number": "3",
+        "has_arrived": true,
+        "has_departed": true,
+        "is_stopping": true,
+        "actual_arrival": "2026-12-18T12:20:02.000+05:30",
+        "timing_basis": "estimated"
+      }
+    ]
+  }
+}
