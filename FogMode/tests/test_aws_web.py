@@ -25,7 +25,7 @@ class Site:
     def __init__(self, cap=20, monthly=100, key=KEY, db=None):
         self.db = db or FakeDynamo()
         self.store = DynamoStore(self.db, 'table', cap, monthly, day_prefix='SITEDAY#', month_prefix='SITEMONTH#')
-        self.params = {'KEY_PARAM': key}
+        self.params = {'/k1': key}
         self.urls = []
         serve.CACHE = Path(tempfile.mkdtemp()) / 'lookups.json'
 
@@ -46,7 +46,7 @@ class Site:
     def get(self, path, query='', method='GET'):
         event = {'rawPath': path, 'rawQueryString': query,
                  'requestContext': {'http': {'method': method}}, 'headers': {}}
-        out = web.run(event, self.store, self.params.get, self.opener)
+        out = web.run(event, self.store, self.params.get, self.opener, key_names=['/k1'])
         body = out['body']
         return out['statusCode'], (json.loads(body) if out['headers']['Content-Type'].startswith('application/json') else body), out
 

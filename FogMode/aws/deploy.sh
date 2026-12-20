@@ -30,7 +30,7 @@ trip_id() { echo "$(param Train1)-$(param Train2)-$(param Route | cut -d, -f2)-$
 set_state() {
   # Redeploy with every parameter as it is now, except the schedule state.
   local name k v; name="$(out ScheduleName)"; KEEP=()
-  for k in NotifyEmail Train1 Train2 Route TravelDate DayOfRun ExtraMinutes ScheduleExpression DailyCallCap MonthlyCallCap KeyParameterName SiteDailyCallCap SiteMonthlyCallCap; do
+  for k in NotifyEmail Train1 Train2 Route TravelDate DayOfRun ExtraMinutes ScheduleExpression DailyCallCap MonthlyCallCap KeyParameterName SecondKeyParameterName SiteDailyCallCap SiteMonthlyCallCap; do
     v="$(param "$k")"; [ "$v" = "None" ] && v=""; KEEP+=("$k=$v")
   done
   aws cloudformation deploy --stack-name "$STACK" --template-file "$HERE/template.yaml" \
@@ -66,10 +66,10 @@ case "$cmd" in
     fi
 
     BUILD="$(mktemp -d)"; trap 'rm -rf "$BUILD"' EXIT
-    cp "$HERE/handler.py" "$BUILD/index.py"; cp "$HERE/store.py" "$HERE/web.py" "$ROOT/fog_keyless.py" "$ROOT/serve.py" "$ROOT/page.html" "$BUILD/"
+    cp "$HERE/handler.py" "$BUILD/index.py"; cp "$HERE/store.py" "$HERE/web.py" "$HERE/keys.py" "$ROOT/fog_keyless.py" "$ROOT/serve.py" "$ROOT/page.html" "$BUILD/"
     mkdir -p "$BUILD/tests/fixtures/real"   # the "departed" sample answer replays the real 17-18 Dec run
     cp "$ROOT"/tests/fixtures/real/12548_2026-12-17.json "$ROOT"/tests/fixtures/real/12280_2026-12-18.json "$BUILD/tests/fixtures/real/"
-    (cd "$BUILD" && python3 -I -m zipfile -c code.zip index.py store.py web.py fog_keyless.py serve.py page.html tests)
+    (cd "$BUILD" && python3 -I -m zipfile -c code.zip index.py store.py web.py keys.py fog_keyless.py serve.py page.html tests)
 
     aws cloudformation validate-template --template-body "file://$HERE/template.yaml" >/dev/null
     aws cloudformation deploy --stack-name "$STACK" --template-file "$HERE/template.yaml" \

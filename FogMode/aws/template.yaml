@@ -59,6 +59,11 @@ Parameters:
     Default: /fogmode/railcore-key
     AllowedPattern: '/[A-Za-z0-9_./-]+'
     Description: SSM SecureString holding the RailCore key. You create it yourself.
+  SecondKeyParameterName:
+    Type: String
+    Default: /fogmode/railcore-key-2
+    AllowedPattern: '/[A-Za-z0-9_./-]+'
+    Description: Optional second RailCore key, used when the first is used up. You create it yourself.
   SiteDailyCallCap:
     Type: Number
     Default: 20
@@ -131,7 +136,9 @@ Resources:
                 Resource: !Ref Topic
               - Effect: Allow
                 Action: ssm:GetParameter
-                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SecondKeyParameterName}'
 
   CheckFunction:
     Type: AWS::Lambda::Function
@@ -148,7 +155,7 @@ Resources:
         Variables:
           TABLE: !Ref Table
           TOPIC: !Ref Topic
-          KEY_PARAM: !Ref KeyParameterName
+          KEY_PARAMS: !Sub '${KeyParameterName},${SecondKeyParameterName}'
           DAILY_CAP: !Ref DailyCallCap
           MONTHLY_CAP: !Ref MonthlyCallCap
       Code:
@@ -224,11 +231,13 @@ Resources:
                 Action: [logs:CreateLogStream, logs:PutLogEvents]
                 Resource: !Sub '${SiteLogs.Arn}'
               - Effect: Allow
-                Action: [dynamodb:UpdateItem]
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem]
                 Resource: !GetAtt Table.Arn
               - Effect: Allow
                 Action: ssm:GetParameter
-                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SecondKeyParameterName}'
 
   SiteFunction:
     Type: AWS::Lambda::Function
@@ -244,7 +253,7 @@ Resources:
       Environment:
         Variables:
           TABLE: !Ref Table
-          KEY_PARAM: !Ref KeyParameterName
+          KEY_PARAMS: !Sub '${KeyParameterName},${SecondKeyParameterName}'
           SITE_DAILY_CAP: !Ref SiteDailyCallCap
           SITE_MONTHLY_CAP: !Ref SiteMonthlyCallCap
       Code:

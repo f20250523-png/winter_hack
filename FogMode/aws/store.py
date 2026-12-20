@@ -13,6 +13,7 @@ class DynamoStore:
     BUDGET / SITEDAY#<date> RailCore calls the web page reserved that IST day
     BUDGET / MONTH#<yyyy-mm> RailCore calls the schedule reserved that month
     BUDGET / SITEMONTH#<yyyy-mm> RailCore calls the web page reserved that month
+    KEY / <ssm name>        a RailCore key parked until a time (no key values)
     """
 
     def __init__(self, client, table, daily_cap, monthly_cap, day_prefix='DAY#', month_prefix='MONTH#'):
@@ -89,3 +90,12 @@ class DynamoStore:
         if stopped:
             item['stopped'] = {'S': stopped}
         self.c.put_item(TableName=self.t, Item=item)
+
+    def parked_until(self, name):
+        item = self.c.get_item(TableName=self.t, Key=self._key('KEY', name), ConsistentRead=True).get('Item')
+        return int(item['until']['N']) if item else 0
+
+    def park(self, name, until, code):
+        self.c.put_item(TableName=self.t, Item=dict(
+            self._key('KEY', name), until={'N': str(int(until))}, code={'N': str(int(code))},
+            expires={'N': str(int(until) + 7 * 86400)}))

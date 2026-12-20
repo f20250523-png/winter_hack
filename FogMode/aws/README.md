@@ -30,6 +30,24 @@ aws ssm put-parameter --profile aws-agent --region ap-south-1 \
   && echo stored; unset K
 ```
 
+## A second RailCore key (optional)
+
+Store it the same way under `/fogmode/railcore-key-2`. Both Lambdas try the
+first key and switch to the second when RailCore turns the first away. A key
+that hit its daily limit (HTTP 429) is set aside until midnight India time, or
+for as long as RailCore's Retry-After says. One that hit its monthly limit (402)
+is set aside until the 1st of next month, and one that is refused (401 or 403)
+for a day. A refused request isn't counted by RailCore, so switching costs
+nothing extra. DynamoDB records which key is set aside, by its SSM name only.
+The site and schedule caps above still apply.
+
+```sh
+read -s "K?Second RailCore key: "; echo
+aws ssm put-parameter --profile aws-agent --region ap-south-1 \
+  --name /fogmode/railcore-key-2 --type SecureString --value "$K" --overwrite >/dev/null \
+  && echo stored; unset K
+```
+
 ## The web page
 
 `aws/deploy.sh site` prints its address, a Lambda Function URL in ap-south-1.

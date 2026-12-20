@@ -21,6 +21,8 @@ from datetime import datetime, timedelta
 import fog_keyless as f
 import serve
 from store import DynamoStore
+import keys
+from urllib.request import urlopen as real_urlopen
 
 TERMINAL = ('DEPARTED', 'MISSED')        # the 12280 has left: nothing more to detect
 ACCESS_STOP = (401, 402, 403)            # AGENTS.md: 401/403 access stop, 402 monthly stop
@@ -133,7 +135,7 @@ def run(event, store, notify, get_key, get_run=f.get_run, now=None):
         try:
             key = get_key()
             pair = []
-            for r in trip['runs']:
+            for r in (trip['runs'] if key else []):
                 used += 1  # counted before the call, so an error mid-read is not refunded
                 pair.append(get_run(r, key))
             latest = []
@@ -146,7 +148,10 @@ def run(event, store, notify, get_key, get_run=f.get_run, now=None):
 
             codes = [b.get('http') for b in pair if isinstance(b, dict) and b.get('http')]
             prev = state.get('state') if state.get('state') in ('LOW_RISK', 'WATCH', 'AT_RISK', 'UNKNOWN') else None
-            if any(c in ACCESS_STOP for c in codes):
+            if not key:
+                res = dict(state='UNKNOWN', reason='No RailCore key is free right now: none is stored, '
+                                                   'or every key is used up. Nothing was requested.')
+            elif any(c in ACCESS_STOP for c in codes):
                 res = dict(state='STOPPED', reason=f'RailCore refused access (HTTP {codes[0]}). '
                                                    'Check the key and plan, then reset this trip.')
             elif 429 in codes:
@@ -184,14 +189,21 @@ def handler(event, context):
                         os.environ.get('DAILY_CAP', '30'), os.environ.get('MONTHLY_CAP', '150'))
     sns = boto3.client('sns', region_name=region)
 
-    def get_key():
-        # Read every run, never cached, so a rotated key takes effect at once.
-        ssm = boto3.client('ssm', region_name=region)
-        return ssm.get_parameter(Name=os.environ['KEY_PARAM'], WithDecryption=True)['Parameter']['Value']
+    ssm = boto3.client('ssm', region_name=region)
+
+    def get_param(name):
+        # Read every run, never cached, so a replaced key takes effect at once.
+        try:
+            return ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']
+        except ssm.exceptions.ParameterNotFound:
+            return None
 
     def notify(subject, body):
         sns.publish(TopicArn=os.environ['TOPIC'], Subject=subject, Message=body)
 
-    out = run(event, store, notify, get_key)
+    names = [n for n in os.environ.get('KEY_PARAMS', '').split(',') if n]
+    ring = keys.KeyRing([(n, get_param(n)) for n in names], store, datetime.now(f.IST))
+    with keys.routed(ring, real_urlopen):  # every RailCore request picks the first free key
+        out = run(event, store, notify, ring.first)
     print(json.dumps(out, default=str))  # trip, state and call count only; never the key
     return out

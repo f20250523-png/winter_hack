@@ -6,7 +6,8 @@ two differences:
     and monthly caps (separate from the scheduled check's); unused reservations are
     refunded, and a route can never make more requests than it reserved,
   - Loko is off: AGENTS.md does not allow server-side Loko requests.
-The RailCore key is read from SSM on each request and is never logged or returned.
+RailCore keys are read from SSM on each request, tried in order (keys.py), and are
+never logged or returned.
 """
 import os
 os.environ.setdefault('FOGMODE_CACHE', '/tmp/fogmode-lookups.json')  # the package folder is read-only
@@ -21,6 +22,7 @@ from urllib.request import urlopen as real_urlopen
 import fog_keyless as f
 import serve
 from store import DynamoStore
+from keys import KeyRing, NoKey
 
 HERE = Path(__file__).resolve().parent
 PAGE = next((p for p in (HERE / 'page.html', HERE.parent / 'page.html') if p.exists()), HERE / 'page.html')
@@ -35,7 +37,7 @@ def reply(code, body, kind='application/json'):
     return {'statusCode': code, 'headers': dict(HEADERS, **{'Content-Type': kind}), 'body': body}
 
 
-def run(event, store, get_param, opener=real_urlopen, now=None):
+def run(event, store, get_param, opener=real_urlopen, now=None, key_names=None):
     """One request. store, get_param and opener are injected so tests need no AWS."""
     http = (event.get('requestContext') or {}).get('http') or {}
     if http.get('method', 'GET') != 'GET':
@@ -55,6 +57,14 @@ def run(event, store, get_param, opener=real_urlopen, now=None):
         return reply(200, {'state': 'LOKO_OFF', 'reason': 'Loko is not available on the hosted site'})
 
     clock = now or datetime.now(f.IST)
+    names = key_names if key_names is not None else [n for n in os.environ.get('KEY_PARAMS', '').split(',') if n]
+    ring = KeyRing([(n, get_param(n)) for n in names], store, clock)
+    if ring.status() == 'used':  # keys stored but all used up: say so, spend nothing
+        why = 'Every RailCore key this site has is used up for now'
+        if path == '/api/check':
+            return reply(200, {'state': 'BUDGET', 'reason': why})
+        empty = {'/api/stations': 'results', '/api/trains': 'trains'}.get(path)
+        return reply(200, dict({empty: []} if empty else {}, note={'error': 'BUDGET'}))
     most = MOST[path]
     ok, why = store.reserve(clock, most)
     if not ok:
@@ -65,14 +75,20 @@ def run(event, store, get_param, opener=real_urlopen, now=None):
 
     used = 0
 
+    send = ring.opener(opener)
+
     def counted(req, timeout=None):
         nonlocal used
         if used >= most:  # never more requests than were reserved
             raise HTTPError(getattr(req, 'full_url', ''), 429, 'Fog Mode site cap', {}, None)
-        used += 1
-        return opener(req, timeout=timeout)
+        used += 1  # one per request, even if it switches keys: RailCore does not count refusals
+        try:
+            return send(req, timeout=timeout)
+        except NoKey:
+            used -= 1  # nothing was sent
+            raise
 
-    key = get_param('KEY_PARAM')
+    key = ring.first()
     saved = serve.urlopen, f.urlopen
     serve.urlopen = f.urlopen = counted
     if key:
@@ -106,9 +122,9 @@ def handler(event, context):
                         day_prefix='SITEDAY#', month_prefix='SITEMONTH#')
     ssm = boto3.client('ssm', region_name=region)
 
-    def get_param(env_name):
+    def get_param(name):
         try:
-            return ssm.get_parameter(Name=os.environ[env_name], WithDecryption=True)['Parameter']['Value']
+            return ssm.get_parameter(Name=name, WithDecryption=True)['Parameter']['Value']
         except ssm.exceptions.ParameterNotFound:
             return None
 
