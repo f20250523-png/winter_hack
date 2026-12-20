@@ -291,7 +291,7 @@ let trip=null,shown=null,demo=false;
 /* ---------- trip screen ---------- */
 const STN=(()=>{try{return JSON.parse(localStorage.getItem('fogmode-stn'))||{}}catch(e){return{}}})();
 function noteText(n,what){if(!n||!n.error)return'';const c=n.code;
-  return n.error==='SETUP'?`Lists need a RailCore key on this computer. Type the ${what} instead.`:
+  return n.error==='SETUP'?`Searching all stations needs a RailCore key where Fog Mode runs. Type the ${what} instead.`:
     n.error==='BUDGET'?`Today’s list lookups are used up, to keep requests for live checks. Type the ${what} instead.`:
     n.error==='NETWORK'?`Couldn’t reach RailCore. Type the ${what} instead.`:
     c===401||c===403?`Your RailCore key isn’t allowed to look this up. Add the stations:read, journeys:read and schedule:read scopes, or type the ${what}.`:
