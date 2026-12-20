@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en" data-state="NONE">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fog Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14181f; --soft:#4a5260; --line:rgba(20,24,31,.14);
+  --field:#eef0f3; --tube:#c9ccd4; --tube-deep:#a9aebb; --sky:#d9dde4;
+  --wide:125%;
+}
+[data-state=LOW_RISK]{--field:#e1f3e8;--tube:#86d1a8;--tube-deep:#4fae80;--sky:#bfe6cf}
+[data-state=WATCH]{--field:#fbf0c6;--tube:#f4cd52;--tube-deep:#d8a92a;--sky:#f5df8f}
+[data-state=AT_RISK],[data-state=MISSED]{--field:#fbe0e2;--tube:#ee95a0;--tube-deep:#d0606f;--sky:#f4bcc3}
+[data-state=UNKNOWN]{--field:#ebe8f3;--tube:#c6bfdb;--tube-deep:#a39bc0;--sky:#d3cde6}
+*{box-sizing:border-box}
+html{color:var(--ink);font:400 1.0625rem/1.5 Archivo,system-ui,sans-serif;background:var(--field);transition:background-color .6s ease}
+body{margin:0;min-height:100svh}
+
+/* background: tracks running into fog, in 3D perspective */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden;perspective:420px;perspective-origin:50% 46%;pointer-events:none}
+.sky{position:absolute;inset:0;transition:background .6s ease;background:
+  radial-gradient(90% 26% at 50% var(--vy,42%),rgba(255,244,214,.95),rgba(255,244,214,0) 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--tube) 38%,var(--sky)) 0%,var(--sky) 20%,color-mix(in srgb,var(--sky) 45%,#fff) calc(var(--vy,42%) - 6%),#fffaf0 var(--vy,42%),var(--field) calc(var(--vy,42%) + 4%),color-mix(in srgb,var(--field) 86%,#5b6270) 100%)}
+.grain{position:absolute;inset:-50%;opacity:.09;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.tracks{position:absolute;inset:0;width:100%;height:100%}
+.tracks .bal{fill:rgba(60,58,54,.10)}
+.tracks .sl{fill:rgba(54,52,50,.22)}
+.tracks .slt{fill:rgba(255,255,255,.28)}
+.tracks .rsh{fill:rgba(20,24,31,.12)}
+.tracks .rl{fill:rgba(28,32,40,.55)}
+.tracks .rs{fill:rgba(255,255,255,.85)}
+.tracks .ms{fill:rgba(28,32,40,.26)}
+.tracks .wire{stroke:rgba(28,32,40,.28);fill:none}
+.lamp{position:absolute;left:50%;top:var(--vy,42%);width:46vmin;height:22vmin;transform:translate(-50%,-55%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,250,225,.95),rgba(255,248,214,.35) 45%,rgba(255,255,255,0));filter:blur(2px)}
+.fog{position:absolute;inset:0;background:
+  linear-gradient(180deg,transparent calc(var(--vy,42%) - 12%),color-mix(in srgb,var(--field) 92%,#fff) var(--vy,42%),color-mix(in srgb,var(--field) 60%,transparent) calc(var(--vy,42%) + 7%),transparent calc(var(--vy,42%) + 20%)),
+  radial-gradient(120% 60% at 50% 26%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%),
+  linear-gradient(180deg,transparent 70%,color-mix(in srgb,var(--field) 55%,transparent) 100%)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:58rem;margin:0 auto;padding:0 1.5rem}
+
+/* top line */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.trip{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:.45rem .5rem .45rem 1rem;cursor:pointer;text-align:left;max-width:100%}
+.trip:hover{background:#fff}
+.trip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip b{font-weight:600}
+.trip i{font-style:normal;font-weight:600;font-size:.9rem;background:var(--ink);color:#fff;border-radius:999px;padding:.15rem .7rem;flex:none}
+.brand{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-stretch:var(--wide);font-size:.95rem;letter-spacing:.01em;white-space:nowrap}
+.logo{width:20px;height:20px}
+.sample{position:sticky;top:0;z-index:9;background:rgba(20,24,31,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;text-align:center;padding:.35rem 1rem;font-size:.85rem;margin:0;letter-spacing:.01em}
+
+/* answer */
+.answer{padding:clamp(1rem,7vh,5rem) 0 1.5rem}
+h1{font-weight:800;font-stretch:var(--wide);font-size:clamp(2.5rem,7.5vw,5.4rem);line-height:.98;letter-spacing:-.015em;margin:0 0 1.1rem;max-width:14ch}
+h1:focus{outline:0}
+.lede{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.45;margin:0;max-width:36ch;color:#1f2530}
+.lede b{font-weight:700}
+
+/* the wait tube */
+.tubebox{margin:clamp(2rem,6vh,3.5rem) 0 0;position:relative}
+.tubewrap{position:relative}
+.tubewrap::after{content:'';position:absolute;left:4%;right:4%;bottom:-22px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,24,31,.28),rgba(20,24,31,0));z-index:-1}
+.ends{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
+.ends div:last-child{text-align:right}
+.time{display:block;font-weight:800;font-stretch:var(--wide);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;color:var(--soft);margin-top:.45rem}
+.ends div:last-child .where{justify-content:flex-end}
+.pf{white-space:nowrap;display:inline-block;color:var(--ink);font-weight:700;font-size:.85rem;line-height:1;padding:.32rem .55rem .28rem;border:1.5px solid var(--ink);border-radius:7px;background:rgba(255,255,255,.7);box-shadow:0 2px 0 rgba(20,24,31,.18)}
+.tube{position:relative;height:64px;border-radius:999px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,var(--tube) 34%,var(--tube) 62%,var(--tube-deep) 100%);
+  box-shadow:inset 0 -12px 18px rgba(20,24,31,.18),inset 0 4px 8px rgba(255,255,255,.95),inset 18px 0 22px -12px rgba(20,24,31,.18),inset -18px 0 22px -12px rgba(20,24,31,.18),0 18px 30px -16px rgba(20,24,31,.5);
+  transform-origin:left center}
+.tube::before{content:'';position:absolute;left:1.8%;width:min(24%,13rem);top:6px;height:16px;border-radius:50%;background:radial-gradient(60% 55% at 45% 40%,rgba(255,255,255,.95),rgba(255,255,255,0) 72%);z-index:2}
+.tube::after{content:'';position:absolute;right:1.6%;width:3.2rem;top:9px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));z-index:2}
+.walk{position:absolute;left:0;top:0;bottom:0;border-right:2px solid rgba(255,255,255,.75);box-shadow:1px 0 0 rgba(20,24,31,.18);background:repeating-linear-gradient(115deg,rgba(20,24,31,.17) 0 7px,rgba(20,24,31,.08) 7px 14px)}
+.walk.full{border-right:0}
+.inlab{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;font-size:.95rem;white-space:nowrap;z-index:3}
+.tube.flat{height:26px;background:repeating-linear-gradient(100deg,var(--tube) 0 18px,var(--tube-deep) 18px 20px);box-shadow:inset 0 -3px 5px rgba(20,24,31,.15)}
+.tube.flat::before,.tube.flat::after{display:none}
+.tube.flat .walk{display:none}
+.tube.flat .inlab{font-size:.85rem}
+.tube.unsure{background:rgba(255,255,255,.35);border:2px dashed var(--tube-deep);box-shadow:none}
+.tube.unsure::before,.tube.unsure::after{display:none}
+.scale{display:flex;justify-content:space-between;color:var(--soft);font-size:.95rem;margin-top:.55rem}
+.inflate{animation:inflate .7s cubic-bezier(.2,.8,.25,1.15) both}
+@keyframes inflate{from{transform:scaleY(.12) scaleX(.96);opacity:.4}to{transform:none;opacity:1}}
+
+/* action */
+.act{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;margin:clamp(2rem,6vh,3rem) 0 0}
+.go{border:0;cursor:pointer;border-radius:999px;padding:1rem 2.2rem;font-weight:700;font-stretch:var(--wide);font-size:1.05rem;color:#fff;
+  background:linear-gradient(180deg,#3a4250 0%,var(--ink) 55%,#05070a 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.25),0 10px 20px -10px rgba(20,24,31,.6)}
+.go{transition:transform .08s ease,box-shadow .08s ease}
+.go:active{transform:translateY(3px);box-shadow:inset 0 2px 3px rgba(255,255,255,.2),0 3px 8px -4px rgba(20,24,31,.6)}
+.go:hover{background:#000}.go:disabled{opacity:.6;cursor:progress}
+.next{margin:0;color:var(--soft);max-width:34ch}
+.next b{color:var(--ink);font-weight:600}
+#status{margin:.6rem 0 0;color:var(--soft);min-height:1.5em}
+
+/* more */
+.more{margin:3rem 0 0;border-top:1px solid var(--line)}
+.more summary{cursor:pointer;padding:1.1rem 0;font-weight:700;font-stretch:var(--wide);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:'';width:.6rem;height:.6rem;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.more[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.more>div,.more>h3,.more>ul,.more>ol,.more>pre{background:rgba(255,255,255,.0)}
+.more h3{font-size:1rem;margin:1.25rem 0 .4rem}
+.more ul,.more ol{margin:0;padding-left:1.2rem}
+.more li{margin:.25rem 0}
+.hist{list-style:none;padding:0!important}
+.hist li{display:grid;grid-template-columns:3.6rem 1fr;gap:.75rem;border-bottom:1px solid var(--line);padding:.35rem 0}
+.hist time{font-variant-numeric:tabular-nums;font-weight:600}
+pre{white-space:pre-wrap;font:.8rem/1.5 ui-monospace,Menlo,monospace;background:rgba(255,255,255,.6);padding:1rem;border-radius:12px;max-height:20rem;overflow:auto}
+footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
+
+/* setup */
+.setup{padding:clamp(1.5rem,6vh,3.5rem) 0 2rem}
+.setup h1{font-size:clamp(2.2rem,6vw,4rem)}
+.setup .lede{margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem 1rem;max-width:44rem}
+.f{display:flex;flex-direction:column;gap:.35rem;grid-column:span 2}
+.f.s3{grid-column:span 3}
+.f label{font-weight:600}
+.f small{color:var(--soft)}
+.f input,.f select{height:3.2rem;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 1.1rem;
+  box-shadow:inset 0 2px 4px rgba(20,24,31,.06),0 6px 14px -10px rgba(20,24,31,.35);font-size:1.1rem;width:100%}
+.f input.code{text-transform:uppercase}
+.f input[aria-invalid=true]{border:2px solid #b0233a;color:#b0233a}
+.leg{grid-column:1/-1;font-weight:700;font-stretch:var(--wide);margin:.6rem 0 -.3rem;font-size:1.05rem}
+.adv{grid-column:1/-1}
+.adv summary{cursor:pointer;font-weight:600;padding:.4rem 0}
+.adv .grid{margin-top:.75rem}
+.radio{display:flex;gap:.6rem;align-items:flex-start;grid-column:1/-1}
+.radio input{margin-top:.3rem;width:1.1rem;height:1.1rem;accent-color:var(--ink)}
+.radio span{color:var(--soft)}.radio b{color:var(--ink);display:block}
+.err{color:#b0233a;font-weight:600;min-height:1.5em;margin:1rem 0 0}
+.row{display:flex;gap:1.25rem;align-items:center;margin-top:1.25rem;flex-wrap:wrap}
+.plain{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;padding:0}
+
+.stack{display:grid;gap:1.6rem;max-width:52rem}
+.lab{font-weight:600}
+.stations{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.4rem .9rem;align-items:start}
+.arrow{margin-top:2.55rem;font-weight:700;font-size:1.2rem;color:var(--soft)}
+.stations .f,.stack>.f{grid-column:auto}
+.cwrap{position:relative}
+.cwrap input{width:100%}
+.combo ul{position:absolute;left:0;right:0;top:calc(100% + .35rem);z-index:20;list-style:none;margin:0;padding:.35rem;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 22px 44px -16px rgba(20,24,31,.45);max-height:19rem;overflow:auto}
+.combo li{display:flex;flex-direction:column;padding:.55rem .8rem;border-radius:10px;cursor:pointer;line-height:1.3}
+.combo li b{font-weight:600}.combo li span{color:var(--soft);font-size:.9rem}
+.combo li[aria-selected=true],.combo li:hover{background:var(--field)}
+.note{color:var(--soft);min-height:1.2em}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:999px;padding:.6rem 1.05rem;font-weight:600;cursor:pointer;box-shadow:0 4px 10px -8px rgba(20,24,31,.4)}
+.chip:hover{background:#fff}
+.chip[aria-checked=true],.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f select{appearance:none;-webkit-appearance:none;height:3.2rem;border-radius:999px;border:1px solid var(--line);padding:0 2.8rem 0 1.1rem;font-size:1.05rem;width:100%;max-width:40rem;
+  background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%2314181f' stroke-width='2' fill='none'/></svg>") no-repeat right 1.1rem center;box-shadow:inset 0 2px 4px rgba(20,24,31,.06),0 6px 14px -10px rgba(20,24,31,.35);text-overflow:ellipsis}
+.f select:disabled{color:var(--soft);background-color:rgba(255,255,255,.6)}
+.f select[aria-invalid=true]{border:2px solid #b0233a}
+.f input[hidden]{display:none}
+#t1,#t2{max-width:22rem;margin-top:.5rem}
+.advin{display:grid;gap:1rem;padding:.75rem 0 .25rem;max-width:44rem}
+.days{display:flex;gap:1rem;flex-wrap:wrap}.days .f{flex:1 1 12rem}
+@media (prefers-reduced-motion:reduce){html,.sky{transition:none}.inflate{animation:none}}
+@media (max-width:640px){
+  .wrap{padding:0 1.1rem}
+  .brand{display:none}
+  .trip{width:100%}
+  .act{position:sticky;bottom:0;margin-left:-1.1rem;margin-right:-1.1rem;padding:.8rem 1.1rem calc(.8rem + env(safe-area-inset-bottom));background:var(--field);border-top:1px solid var(--line)}
+  .go{width:100%}
+  .tube{height:52px}
+  .stations{grid-template-columns:1fr}
+  .arrow{display:none}
+}
+</style>
+
+<div class="scene" id="scene" aria-hidden="true"><div class="sky"></div><svg class="tracks" id="tracks"></svg><div class="lamp"></div><div class="fog"></div><div class="grain"></div></div>
+<p class="sample" id="sample" hidden>Sample answer for checking the design. Not live data.</p>
+<div class="wrap">
+  <header class="top">
+    <button class="trip" id="tripbtn" type="button" hidden onclick="openSetup()"><span id="tripline"></span><i>Change</i></button>
+    <span class="brand"><svg class="logo" viewBox="0 0 22 22" aria-hidden="true"><path d="M1.5 21 8.5 3M20.5 21 13.5 3M3.6 16h14.8M5.5 11.2h11M7.1 7h7.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>Fog Mode</span>
+  </header>
+
+  <!-- answer screen -->
+  <main id="home" hidden>
+    <section class="answer" aria-live="polite">
+      <h1 id="head" tabindex="-1"></h1>
+      <p class="lede" id="lede"></p>
+
+      <div class="tubebox" id="tubebox" hidden>
+        <div class="ends">
+          <div><span class="time" id="t-arr"></span><span class="where" id="w-arr"></span></div>
+          <div><span class="time" id="t-dep"></span><span class="where" id="w-dep"></span></div>
+        </div>
+        <div class="tubewrap"><div class="tube" id="tube" role="img"><div class="walk" id="walk"></div><span class="inlab" id="inlab"></span></div></div>
+        <div class="scale"><span id="s-left"></span><span id="s-right"></span></div>
+      </div>
+    </section>
+
+    <div class="act">
+      <button class="go" id="go" type="button" onclick="check()">Check now</button>
+      <p class="next" id="next"></p>
+    </div>
+    <p id="status" role="status"></p>
+
+    <details class="more" id="more">
+      <summary>More about this answer</summary>
+      <div id="others-wrap"><h3>Other ways it could go</h3><ul id="others"></ul></div>
+      <h3>Why Fog Mode says this</h3><ul id="why"></ul>
+      <h3>Earlier checks today</h3><ol class="hist" id="hist"></ol>
+      <h3>Technical details</h3><pre id="raw">No check yet.</pre>
+    </details>
+    <footer>Fog Mode works from train position reports. It can’t see whether you boarded, and walking times are general estimates for changing platforms, not measured at this station.</footer>
+  </main>
+
+  <!-- trip screen -->
+  <main id="setup" hidden>
+    <form class="setup" id="form" novalidate onsubmit="save(event)" autocomplete="off">
+      <h1>Your two trains</h1>
+      <p class="lede">Pick your stations and date, then choose each train from the list.</p>
+      <div class="stack">
+        <div class="stations">
+   <div class="f combo"><label for="r0-in">Starting from</label>
+    <div class="cwrap"><input id="r0-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="r0-list" placeholder="Type a station name" autocomplete="off" spellcheck="false"><ul id="r0-list" role="listbox" hidden></ul></div>
+    <input id="r0" type="hidden"><small class="note" id="r0-note"></small></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+   <div class="f combo"><label for="ic-in">Changing trains at</label>
+    <div class="cwrap"><input id="ic-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ic-list" placeholder="Type a station name" autocomplete="off" spellcheck="false"><ul id="ic-list" role="listbox" hidden></ul></div>
+    <input id="ic" type="hidden"><small class="note" id="ic-note"></small></div>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+   <div class="f combo"><label for="r2-in">Going to</label>
+    <div class="cwrap"><input id="r2-in" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="r2-list" placeholder="Type a station name" autocomplete="off" spellcheck="false"><ul id="r2-list" role="listbox" hidden></ul></div>
+    <input id="r2" type="hidden"><small class="note" id="r2-note"></small></div>
+        </div>
+        <div class="f"><span class="lab" id="dl">Travel date</span>
+          <div class="chips" id="dates" role="radiogroup" aria-labelledby="dl"></div>
+          <input type="date" id="date" hidden aria-label="Travel date"></div>
+        <div class="f"><label for="t1sel" id="l1">First train</label>
+          <select id="t1sel"></select><input id="t1" hidden inputmode="numeric" maxlength="6" placeholder="Train number, like 12548" aria-labelledby="l1"><small class="note" id="h1"></small></div>
+        <div class="f"><label for="t2sel" id="l2">Second train</label>
+          <select id="t2sel"></select><input id="t2" hidden inputmode="numeric" maxlength="6" placeholder="Train number, like 12280" aria-labelledby="l2"><small class="note" id="h2"></small></div>
+        <div class="f"><span class="lab" id="xl">Extra time to change platforms</span>
+          <div class="chips" id="xchips" role="group" aria-labelledby="xl"></div><input id="extra" type="hidden" value="0">
+          <small class="note">For luggage, children or a slow walk.</small></div>
+        <details class="adv" id="adv"><summary>Live times and day of run</summary>
+          <div class="advin">
+            <label class="radio"><input type="radio" name="src" value="railcore" checked><span><b>RailCore</b>Needs the key set up on this computer. Each check uses about two of the 100 daily lookups.</span></label>
+            <label class="radio"><input type="radio" name="src" value="loko"><span><b>Loko</b>No key needed. One lookup each time you press the button.</span></label>
+            <div class="days"><label class="f"><span>Day of run, first train</span><input id="d1" inputmode="numeric" maxlength="1" value="2"></label>
+              <label class="f"><span>Day of run, second train</span><input id="d2" inputmode="numeric" maxlength="1" value="1"></label></div>
+            <small class="note" id="dnote">Filled in from each train&rsquo;s timetable when you choose it.</small>
+          </div>
+        </details>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <div class="row"><button class="go" type="submit">Save and check</button><button class="plain" type="button" id="cancel" hidden onclick="showHome()">Cancel</button></div>
+    </form>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const NAMES={JP:'Jaipur Junction',AGC:'Agra Cantt',GWL:'Gwalior Junction'};
+const DAYS={'12548':2,'12280':1};
+const FIELDS=['t1','r0','date','ic','extra','t2','r2','d1','d2'];
+const IST={timeZone:'Asia/Kolkata'};
+const hm=d=>new Intl.DateTimeFormat('en-GB',{...IST,hour:'2-digit',minute:'2-digit'}).format(d);
+const today=()=>new Intl.DateTimeFormat('en-CA',IST).format(new Date());
+const up=v=>String(v||'').trim().toUpperCase();
+const place=c=>(typeof STN!=='undefined'&&STN[up(c)])||NAMES[up(c)]||up(c);
+const T=v=>v?new Date(v):null;
+const mins=m=>{m=Math.round(Math.abs(m));return m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
+let trip=null,shown=null,demo=false;
+
+/* ---------- trip screen ---------- */
+const STN=(()=>{try{return JSON.parse(localStorage.getItem('fogmode-stn'))||{}}catch(e){return{}}})();
+function noteText(n,what){if(!n||!n.error)return'';const c=n.code;
+  return n.error==='SETUP'?`Lists need a RailCore key on this computer. Type the ${what} instead.`:
+    n.error==='BUDGET'?`Today’s 30 list lookups are used up, to keep requests for live checks. Type the ${what} instead.`:
+    n.error==='NETWORK'?`Couldn’t reach RailCore. Type the ${what} instead.`:
+    c===401||c===403?`Your RailCore key isn’t allowed to look this up. Add the stations:read, journeys:read and schedule:read scopes, or type the ${what}.`:
+    c===404?(what==='train number'?'No direct trains found between these stations on this date.':'No station found with that name.'):
+    c===429?'RailCore says too many requests. Wait a minute, or type it in.':`That lookup didn’t work. Type the ${what} instead.`}
+function label(code){code=up(code);const n=STN[code]||NAMES[code];return code?(n?`${n} (${code})`:code):''}
+function comboInit(id){const inp=$(id+'-in'),list=$(id+'-list'),note=$(id+'-note');let tm,items=[],act=-1,last='';
+  function draw(){list.replaceChildren(...items.map((s,i)=>{const li=document.createElement('li');li.setAttribute('role','option');li.id=id+'-o'+i;li.setAttribute('aria-selected',i===act?'true':'false');
+      const b=document.createElement('b');b.textContent=s.name;const c=document.createElement('span');c.textContent=s.code+(s.city&&!s.name.toLowerCase().startsWith(s.city.toLowerCase())?', '+s.city:'');
+      li.append(b,c);li.addEventListener('mousedown',e=>{e.preventDefault();pick(s)});return li}));
+    list.hidden=!items.length;inp.setAttribute('aria-expanded',items.length?'true':'false');
+    if(act>=0)inp.setAttribute('aria-activedescendant',id+'-o'+act);else inp.removeAttribute('aria-activedescendant')}
+  const close=()=>{items=[];act=-1;draw()};
+  function pick(s){STN[s.code]=s.name;localStorage.setItem('fogmode-stn',JSON.stringify(STN));$(id).value=s.code;inp.value=label(s.code);
+    inp.removeAttribute('aria-invalid');note.textContent='';close();routeChanged()}
+  async function search(q){last=q;let d;try{d=await (await fetch('/api/stations?q='+encodeURIComponent(q))).json()}catch(e){d={results:[],note:{error:'NETWORK'}}}
+    if(last!==q||inp.value.trim()!==q)return;items=d.results||[];act=items.length?0:-1;
+    note.textContent=!items.length?noteText(d.note,'station code, like AGC'):'';draw()}
+  inp.addEventListener('input',()=>{$(id).value='';clearTimeout(tm);const q=inp.value.trim();if(q.length<2){close();note.textContent='';return}tm=setTimeout(()=>search(q),300)});
+  inp.addEventListener('keydown',e=>{if(e.key==='Escape'){close();return}if(list.hidden)return;
+    if(e.key==='ArrowDown'){act=Math.min(items.length-1,act+1);draw();e.preventDefault()}
+    else if(e.key==='ArrowUp'){act=Math.max(0,act-1);draw();e.preventDefault()}
+    else if(e.key==='Enter'&&act>=0){pick(items[act]);e.preventDefault()}});
+  inp.addEventListener('blur',()=>{setTimeout(close,150);if(!$(id).value){const v=up(inp.value);if(/^[A-Z]{2,5}$/.test(v)){$(id).value=v;inp.value=label(v);routeChanged()}}});
+  inp.addEventListener('focus',()=>{if($(id).value)inp.select()});
+  return{set(c){$(id).value=up(c);inp.value=label(c)}}}
+const combos={r0:comboInit('r0'),ic:comboInit('ic'),r2:comboInit('r2')};
+function iso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function dateChips(){const box=$('dates'),cur=$('date').value,base=new Date(today()+'T00:00:00'),fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const days=[...Array(5)].map((_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i);return[iso(d),i===0?'Today':i===1?'Tomorrow':fmt.format(d)]});
+  const inList=days.some(([v])=>v===cur);
+  box.replaceChildren(...days.map(([v,t])=>chip(t,v===cur,()=>{$('date').value=v;$('date').hidden=true;dateChanged()})),
+    chip(inList||!cur?'Other date':fmt.format(new Date(cur+'T00:00:00')),!inList&&!!cur,()=>{$('date').hidden=false;$('date').focus();try{$('date').showPicker()}catch(e){}}));
+  box.querySelectorAll('.chip').forEach(c=>c.setAttribute('role','radio'))}
+function chip(t,on,fn,pressed){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute(pressed?'aria-pressed':'aria-checked',on?'true':'false');b.onclick=fn;return b}
+$('date').addEventListener('change',()=>{if($('date').value)dateChanged()});
+function extraChips(){const v=+$('extra').value||0;$('xchips').replaceChildren(...[[0,'None'],[5,'+5 min'],[10,'+10 min'],[15,'+15 min']].map(([m,t])=>chip(t,m===v,()=>{$('extra').value=m;extraChips()},true)))}
+const seqs={1:0,2:0};let first=null,firstList=[];
+function opt(v,t){const o=document.createElement('option');o.value=v;o.textContent=t;return o}
+const WORD={EXP:'EXPRESS',EX:'EXPRESS',EXPRES:'EXPRESS',SPL:'SPECIAL',Exp:'Express',Ex:'Express',Spl:'Special'};
+const tidy=s=>String(s||'').trim().split(/\s+/).map(w=>WORD[w]||w).join(' ');
+const hhmm=t=>/^\d\d:\d\d$/.test(t||'')?t:'';
+const WD=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+async function loadTrains(n){const a=$(n===1?'r0':'ic').value,b=$(n===1?'ic':'r2').value,day=$('date').value,sel=$('t'+n+'sel'),txt=$('t'+n),hint=$('h'+n);
+  $('l'+n).textContent=(n===1?'First train':'Second train')+(a&&b?`, ${place(a)} to ${place(b)}`:'');
+  if(!a||!b||!day){sel.disabled=true;sel.replaceChildren(opt('','Choose the stations first'));return}
+  const my=++seqs[n];sel.disabled=true;sel.replaceChildren(opt('','Finding trains…'));hint.textContent='';
+  let d;try{d=await (await fetch(`/api/trains?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}&date=${day}`)).json()}catch(e){d={trains:[],note:{error:'NETWORK'}}}
+  if(my!==seqs[n])return;const list=d.trains||[],cur=up(txt.value);if(n===1){firstList=list;first=list.find(t=>t.number===cur)||null}
+  const wd=WD[new Date(day+'T00:00:00').getDay()],runs=t=>!t.days.length||t.days.map(x=>String(x).slice(0,3).toUpperCase()).includes(wd);
+  const text=t=>`${t.number} ${tidy(t.name)}, leaves ${t.dep}, arrives ${t.arr}`;
+  const group=(label,items,off)=>{const g=document.createElement('optgroup');g.label=label;g.append(...items.map(t=>{const o=opt(t.number,text(t));o.disabled=!!off;return o}));return g};
+  const ok=list.filter(runs),notOn=list.filter(t=>!runs(t)),fmtDay=new Intl.DateTimeFormat('en-GB',{weekday:'long'}).format(new Date(day+'T00:00:00'));
+  let groups=[];
+  if(n===2&&first&&hhmm(first.arr)){const after=ok.filter(t=>t.dep>first.arr),before=ok.filter(t=>t.dep<=first.arr);
+    if(after.length)groups.push(group(`Leaving after your first train arrives (${first.arr})`,after));
+    if(before.length)groups.push(group('Leaving before it arrives',before))}
+  else if(ok.length)groups.push(group(n===1?`Running on ${fmtDay}`:'All trains',ok));
+  if(notOn.length)groups.push(group(`Not running from this station on ${fmtDay}`,notOn,true));
+  sel.replaceChildren(opt('',list.length?'Choose a train':'No list available'),...groups,opt('__other','Another train (type its number)'));
+  sel.disabled=false;
+  if(cur&&list.some(t=>t.number===cur)){sel.value=cur;txt.hidden=true}
+  else if(cur||!list.length){sel.value='__other';txt.hidden=false}
+  else{sel.value='';txt.hidden=true}
+  hint.textContent=list.length?`${ok.length} direct train${ok.length===1?'':'s'} on ${fmtDay}.`:noteText(d.note,'train number');
+  const pickedOff=cur&&notOn.find(t=>t.number===cur);
+  if(pickedOff){hint.textContent=`The ${cur} doesn’t leave ${place(a)} on a ${fmtDay}. Choose another date or train.`;sel.setAttribute('aria-invalid','true')}
+  if(n===1&&$('t2').value)loadTrains(2)}
+function trainPicked(n){const sel=$('t'+n+'sel'),txt=$('t'+n);sel.removeAttribute('aria-invalid');$('err').textContent='';
+  if(sel.value==='__other'){txt.hidden=false;txt.value='';txt.focus();return}
+  txt.hidden=true;txt.value=sel.value;if(sel.value)autoDay(n);
+  if(n===1){first=firstList.find(t=>t.number===sel.value)||null;loadTrains(2)}}
+['1','2'].forEach(n=>$('t'+n+'sel').addEventListener('change',()=>trainPicked(+n)));
+const touched={};['d1','d2'].forEach(k=>$(k).addEventListener('input',()=>touched[k]=1));
+async function autoDay(n){const k='d'+n,train=up($('t'+n).value),st=$(n===1?'r0':'ic').value;if(touched[k]||!train||!st)return;
+  let d={};try{d=await (await fetch(`/api/day?train=${train}&station=${st}`)).json()}catch(e){}
+  if(d.day&&!touched[k]){$(k).value=d.day;$('dnote').textContent=`From the timetables: you board the first train on day ${$('d1').value} of its run and the second on day ${$('d2').value}.`}
+  else if(DAYS[train]&&!touched[k])$(k).value=DAYS[train]}
+['t1','t2'].forEach((k,i)=>$(k).addEventListener('change',()=>autoDay(i+1)));
+function routeChanged(){first=null;loadTrains(1);loadTrains(2)}
+function dateChanged(){dateChips();routeChanged()}
+function fill(o){FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});['r0','ic','r2'].forEach(k=>combos[k].set(o[k]||''));
+  const r=document.querySelector(`input[name=src][value=${o.src==='loko'?'loko':'railcore'}]`);if(r)r.checked=true;
+  dateChips();extraChips();routeChanged()}
+function read(){const o={src:document.querySelector('input[name=src]:checked').value};FIELDS.forEach(k=>o[k]=$(k).value.trim());['t1','t2','r0','ic','r2'].forEach(k=>o[k]=up(o[k]));return o}
+function valid(){const bad=[],vis={r0:'r0-in',ic:'ic-in',r2:'r2-in',t1:$('t1').hidden?'t1sel':'t1',t2:$('t2').hidden?'t2sel':'t2',date:'dates',extra:'xchips',d1:'d1',d2:'d2'};
+  FIELDS.forEach(k=>$(vis[k]).removeAttribute('aria-invalid'));
+  const m=(k,ok)=>{if(!ok){bad.push(k);$(vis[k]).setAttribute('aria-invalid','true')}};
+  ['r0','ic','r2'].forEach(k=>m(k,/^[A-Z]{2,5}$/.test(up($(k).value))));
+  ['t1','t2'].forEach(k=>m(k,/^[0-9A-Z]{4,6}$/.test(up($(k).value))));
+  ['1','2'].forEach(n=>{const s=$('t'+n+'sel'),o=s.selectedOptions[0];if(o&&o.disabled&&!bad.includes('t'+n)){bad.push('t'+n);s.setAttribute('aria-invalid','true')}});
+  m('date',!!$('date').value);['d1','d2'].forEach(k=>m(k,/^[1-9]$/.test($(k).value.trim())));
+  $('err').textContent=bad.some(k=>['r0','ic','r2'].includes(k))?'Choose all three stations from the suggestions.':
+    bad.some(k=>k[0]==='t')?'Choose both trains from the lists, or type their numbers. A greyed-out train doesn’t run on this date.':
+    bad.includes('date')?'Choose your travel date.':bad.length?'Day of run is a number from 1 to 9.':'';
+  if(bad.some(k=>k[0]==='d'))$('adv').open=true;if(bad.length){const el=$(vis[bad[0]]);(el.querySelector('button')||el).focus()}return !bad.length}
+function tripLine(o){const d=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'}).format(new Date(o.date+'T00:00:00'));
+  const s=$('tripline');s.replaceChildren();const b=t=>{const e=document.createElement('b');e.textContent=t;return e};
+  s.append(b(o.t1),' then ',b(o.t2),` at ${place(o.ic)}, ${d}`)}
+function openSetup(){if(demo){location.href='/';return}$('home').hidden=true;$('setup').hidden=false;$('tripbtn').hidden=true;$('cancel').hidden=!trip;
+  document.documentElement.dataset.state='NONE';fill(trip||read());setTimeout(()=>$('r0-in').focus(),0)}
+function showHome(){$('setup').hidden=true;$('home').hidden=false;$('tripbtn').hidden=!trip;if(trip)tripLine(trip);
+  document.documentElement.dataset.state=shown?shown.d.state:'NONE'}
+function save(ev){ev.preventDefault();if(!valid())return;trip=read();localStorage.setItem('fogmode-trip',JSON.stringify(trip));
+  if(shown&&(shown.o.t1!==trip.t1||shown.o.t2!==trip.t2||shown.o.date!==trip.date))clearAnswer();showHome();check()}
+
+/* ---------- words ---------- */
+function words(d,o){const t2=o.t2,ic=place(o.ic);
+  return({LOW_RISK:['You’ll make it.',`Nothing to do for now. Check again about an hour before ${ic}.`],
+    WATCH:['Probably, but keep checking.','This could still go either way. Check again in about 10 minutes.'],
+    AT_RISK:[`You’ll probably miss the ${t2}.`,'Check again as you get closer, in case the trains make up time.'],
+    UNKNOWN:['Not sure yet.','The latest reports are too old or too thin. Check again in a few minutes.'],
+    MISSED:[`The ${t2} left before you got there.`,'Fog Mode is going by the reported departure time.'],
+    DEPARTED:[`The ${t2} has left ${ic}.`,'Fog Mode can’t tell whether you were on it.'],
+    RUN_NOT_FOUND:['That train isn’t running that day.','Check the train number and date in your trip.'],
+    RUN_MISMATCH:['That’s a different run of the train.','Check the date and the day of run in your trip.'],
+    ROUTE_UNVERIFIED:[`Those trains don’t both stop at ${ic}.`,'Check the station codes in your trip.'],
+    DISRUPTED:['A train on your trip is cancelled.','Check station announcements or your rail app for what is running.'],
+    SETUP:['Live times aren’t set up here.','Start Fog Mode with a RailCore key, or pick Loko under Change, then Live times.'],
+    OFFLINE:['Fog Mode isn’t running.','Start serve.py on this computer, then check again.'],
+    TIMEOUT:['No answer from the live times.','Check again in a minute.']})[d.state]||['Something went wrong.','Check again in a minute.']}
+
+/* ---------- answer ---------- */
+function clearAnswer(){shown=null;localStorage.removeItem('fogmode-last')}
+function render(d,o,at,animate){
+  shown={d,o,at};const[h,next]=words(d,o);const root=document.documentElement;root.dataset.state=d.state;
+  $('head').textContent=h;$('next').textContent=next;
+  const t=d.times||{},arr=T(t.arr_actual)||T(t.arr_expected)||T(t.arr_booked),dep=T(t.dep_actual)||T(t.dep_expected)||T(t.dep_booked);
+  const walk=(d.walk||[8,15,28]).map(x=>x+(+o.extra||0)),p=d.p_last,unsure=d.state==='UNKNOWN';
+  const past=['DEPARTED','MISSED'].includes(d.state)&&t.arr_actual&&t.dep_actual,timed=arr&&dep&&(past||['LOW_RISK','WATCH','AT_RISK','UNKNOWN'].includes(d.state));
+  const pm=d.p_last??d.p_transfer_miss;
+  let lede='';
+  if(timed){const gap=(dep-arr)/6e4;
+    lede=past?(gap>=0?`You got to ${place(o.ic)} <b>${mins(gap)}</b> before the ${o.t2} left.`:`Your train got to ${place(o.ic)} <b>${mins(gap)} after</b> the ${o.t2} left.`)
+      :gap>=0?`You get to ${place(o.ic)} <b>${mins(gap)}</b> before the ${o.t2} leaves.`
+      :`Your train gets to ${place(o.ic)} <b>${mins(gap)} after</b> the ${o.t2} is due to leave.`;
+    if(pm!=null&&!(past&&gap<0)){const n=Math.round(pm*100),c=n<1?'less than 1 in 100':n>99?'more than 99 in 100':`about ${n} in 100`;lede+=` ${past?'Modelled chance the change was too tight':unsure?'Rough guess from old reports':'Chance of missing it'}: ${c}.`}}
+  $('lede').innerHTML=lede;
+  $('tubebox').hidden=!timed;
+  if(timed){const gap=(dep-arr)/6e4,tube=$('tube');
+    $('t-arr').textContent=(t.arr_actual?'':'about ')+hm(arr);where('w-arr',t.arr_actual?'arrived':'arrive',t.plat1);
+    $('t-dep').textContent=hm(dep);where('w-dep',`${o.t2} ${t.dep_actual?'left':'leaves'}`,t.plat2);
+    tube.className='tube'+(gap<walk[1]?' flat':'')+(unsure?' unsure':'');
+    const w=$('walk');
+    if(gap>0){const typ=Math.min(1,walk[1]/gap),slow=Math.min(1,walk[2]/gap);
+      w.hidden=false;w.className='walk'+(typ>=1?' full':'');w.style.width=(typ*100)+'%';
+      $('inlab').style.left=typ<.82?`calc(${typ*100}% + 1rem)`:'1rem';
+      $('inlab').textContent=typ<.82?`${mins(gap-walk[1])} to spare`:'Not enough time for a typical walk';
+      $('s-left').textContent=`The walk to the other platform takes ${walk[0]} to ${walk[2]} min, usually about ${walk[1]}.`;$('s-right').textContent=''}
+    else{w.hidden=true;$('inlab').style.left='1rem';$('inlab').textContent='No time to change';$('s-left').textContent='';$('s-right').textContent=''}
+    tube.setAttribute('aria-label',$('lede').textContent);
+    if(animate){tube.classList.remove('inflate');void tube.offsetWidth;tube.classList.add('inflate')}}
+  if(d.data_delayed)$('next').textContent='Your earlier warning is kept because the latest reports are old. Check again in a few minutes.';
+  more(d,o);age()}
+function where(id,txt,pf){const el=$(id);el.replaceChildren(txt);if(pf){const s=document.createElement('span');s.className='pf';s.textContent='Platform '+pf;el.append(s)}}
+function li(x){const e=document.createElement('li');e.textContent=x;return e}
+function more(d,o){const keep=x=>100-Math.round(x*100),oth=[];
+  if(d.p_inbound!=null)oth.push(`If the ${o.t1} hasn’t really reached ${place(o.ic)} yet: ${keep(d.p_inbound)} in 100 make it.`);
+  if(d.p_schedule!=null)oth.push(`If the ${o.t2} leaves on its booked time: ${keep(d.p_schedule)} in 100 make it.`);
+  if(d.p_trend!=null)oth.push(`If the delay keeps growing: ${keep(d.p_trend)} in 100 make it.`);
+  $('others-wrap').hidden=!oth.length;$('others').replaceChildren(...oth.map(li));
+  const f=[];if(d.reason)f.push(d.reason+'.');
+  if(d.stale1)f.push(`The ${o.t1} hasn’t reported in the last 5 minutes.`);
+  if(d.stale2)f.push(`The ${o.t2} hasn’t reported in the last 5 minutes.`);
+  if(d.refresh_status==='rechecked')f.push(`Fog Mode looked up the ${o.t2} again for a fresher report.`);
+  if(d.beyond_p90)f.push(`The ${o.t1} is later than 9 in 10 of the delays Fog Mode allows for.`);
+  if(d.platform==='unknown')f.push('Platforms aren’t known yet, so the slowest change time is assumed.');
+  const t=d.times||{};if(t.report1)f.push(`The ${o.t1} last reported at ${hm(T(t.report1))}${t.where1?' near '+t.where1:''}.`);
+  $('why').replaceChildren(...(f.length?f:['No further detail.']).map(li));
+  $('raw').textContent=JSON.stringify(d,null,2);drawHist()}
+function age(){if(!shown)return;const m=Math.floor((Date.now()-shown.at)/6e4);
+  $('status').textContent=m<1?`Checked just now, at ${hm(new Date(shown.at))}.`:m>=10?`This answer is ${m} minutes old. Check again for a fresh one.`:`Checked ${m} min ago, at ${hm(new Date(shown.at))}.`}
+setInterval(age,30000);
+
+/* ---------- history ---------- */
+const KEY='fogmode-log-'+today();
+const logs=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function drawHist(){const L=logs();$('hist').replaceChildren(...(L.length?L:[null]).map(e=>{const x=document.createElement('li');
+  if(!e){x.textContent='None yet.';return x}const t=document.createElement('time');t.textContent=e.at;x.append(t,words({state:e.state},{t2:e.t2||'',ic:e.ic||''})[0]+(e.p!=null?` (${Math.round(e.p*100)} in 100 miss)`:''));return x}))}
+
+/* ---------- check ---------- */
+async function check(){if(demo){location.href='/';return}if(!trip){openSetup();return}
+  const o=trip,b=$('go'),who=o.src==='loko'?'Loko':'RailCore';b.disabled=true;b.textContent='Checking…';tracksRun(true);$('status').textContent=`Asking ${who} where both trains are.`;
+  const slow=setTimeout(()=>$('status').textContent=`Still waiting for ${who}.`,8000),ac=new AbortController(),kill=setTimeout(()=>ac.abort(),25000);
+  const q=new URLSearchParams({t1:o.t1,t2:o.t2,date:o.date,src:o.src,day:o.d1+','+o.d2,route:[o.r0,o.ic,o.r2].join(','),extra:o.extra||0});
+  if(shown&&!demo&&shown.o.t1===o.t1&&shown.o.t2===o.t2&&shown.o.date===o.date&&Date.now()-shown.at<3*36e5)q.set('prev',shown.d.state);
+  let d;try{d=await (await fetch('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
+  clearTimeout(slow);clearTimeout(kill);tracksRun(false);b.disabled=false;b.textContent='Check again';
+  if(['TIMEOUT','OFFLINE'].includes(d.state)&&shown){const w=words(d,o);$('status').textContent=w[0]+' '+w[1]+' Your last answer is still shown.';return}
+  const at=Date.now();render(d,o,at,true);$('head').focus();
+  if(!['TIMEOUT','OFFLINE'].includes(d.state))localStorage.setItem('fogmode-last',JSON.stringify({d,o,at}));
+  const L=logs();L.unshift({at:hm(new Date(at)),state:d.state,p:d.p_last??null,t2:o.t2,ic:o.ic});localStorage.setItem(KEY,JSON.stringify(L.slice(0,60)));drawHist()}
+
+/* ---------- background: track in perspective ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let phase=0,running=false;
+function drawTracks(){const svg=$('tracks'),w=innerWidth,h=innerHeight,narrow=w<640;
+  const vx=w/2,vy=h*(narrow?.40:.42);$('scene').style.setProperty('--vy',(vy/h*100)+'%');
+  const near=h*1.04,k=near-vy,g=narrow?w*.30:Math.min(w*.17,260);
+  const Y=z=>vy+k/z,X=(z,u)=>vx+u*g/z,poly=(pts,c,o)=>`<polygon class="${c}" points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" opacity="${o.toFixed(3)}"/>`;
+  const fade=z=>Math.max(0,Math.min(1,2.2/z-.05));let out='';
+  out+=poly([[X(1,-1.9),Y(1)],[X(1,1.9),Y(1)],[X(60,1.9),Y(60)],[X(60,-1.9),Y(60)]],'bal',1);
+  for(let i=60;i>=0;i--){const z=1+(i+phase)*.42,z2=z+.11;if(z<1)continue;
+    out+=poly([[X(z,-1.38),Y(z)],[X(z,1.38),Y(z)],[X(z2,1.38),Y(z2)],[X(z2,-1.38),Y(z2)]],'sl',fade(z));
+    const z3=z2-.03;out+=poly([[X(z2,-1.38),Y(z2)],[X(z2,1.38),Y(z2)],[X(z3,1.38),Y(z3)],[X(z3,-1.38),Y(z3)]],'slt',fade(z))}
+  for(const u of[-1,1]){const a=u-.05,b=u+.05;
+    out+=poly([[X(1,b),Y(1)],[X(1,b+.08),Y(1)],[X(40,b+.08),Y(40)],[X(40,b),Y(40)]],'rsh',1);
+    out+=poly([[X(1,a),Y(1)],[X(1,b),Y(1)],[X(40,b),Y(40)],[X(40,a),Y(40)]],'rl',1);
+    out+=poly([[X(1,b-.025),Y(1)],[X(1,b),Y(1)],[X(40,b),Y(40)],[X(40,b-.025),Y(40)]],'rs',1)}
+  const tops=[];
+  for(let i=12;i>=0;i--){const z=2.6+(i+phase/6)*2.8;if(z<2.4)continue;const o=fade(z)*.85;tops.push([z,vy-k*1.25/z+Math.max(1.2,9/z)*1.7,o]);
+    for(const u of[-2.6,2.6]){const x=X(z,u),yb=Y(z),top=vy-k*1.25/z,mw=Math.max(1.2,9/z);
+      out+=poly([[x-mw/2,yb],[x+mw/2,yb],[x+mw/2,top],[x-mw/2,top]],'ms',o);
+      const xi=X(z,u*.42);out+=poly([[x,top+mw*1.2],[xi,top+mw*1.2],[xi,top+mw*2.2],[x,top+mw*2.2]],'ms',o)}}
+  tops.sort((a,b)=>a[0]-b[0]);
+  for(const u of[-1,1])for(let i=0;i+1<tops.length;i++){const[z1,y1,o]=tops[i],[z2,y2]=tops[i+1],mx=(X(z1,u*.95)+X(z2,u*.95))/2,my=Math.max(y1,y2)+(y2-y1)*.1+Math.abs(X(z1,u)-X(z2,u))*.04;
+    out+=`<path class="wire" stroke-width="${Math.max(.6,2.2/z1).toFixed(2)}" opacity="${o.toFixed(3)}" d="M${X(z1,u*.95).toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${X(z2,u*.95).toFixed(1)},${y2.toFixed(1)}"/>`}
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=out}
+function tick(){if(!running)return;phase-=.035;if(phase<0)phase+=1;drawTracks();requestAnimationFrame(tick)}
+function tracksRun(on){running=on&&!still.matches;if(running)requestAnimationFrame(tick)}
+addEventListener('resize',drawTracks);drawTracks();
+
+/* ---------- start ---------- */
+$('date').value=today();['r0','ic','r2'].forEach((k,i)=>$(k).value=['JP','AGC','GWL'][i]);$('t1').value='12548';$('t2').value='12280';
+try{const s=JSON.parse(localStorage.getItem('fogmode-trip'));if(s){if(!s.date||s.date<today())s.date=today();trip=s;FIELDS.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}}catch(e){}
+const dm=location.hash.match(/^#demo-(low|watch|risk|unknown|error|departed)$/);
+if(dm){demo=true;$('sample').hidden=false;trip=trip||read();showHome();$('go').textContent='Back to my trip';
+  fetch('/api/demo?case='+dm[1]).then(r=>r.json()).then(d=>render(d,trip,Date.now(),true))}
+else if(trip){showHome();try{const l=JSON.parse(localStorage.getItem('fogmode-last'));
+  if(l&&l.o.t1===trip.t1&&l.o.t2===trip.t2&&l.o.date===trip.date){render(l.d,l.o,l.at,false);$('go').textContent='Check again'}
+  else{$('head').textContent='Ready when you are.';$('lede').textContent=`Press Check now to see whether the ${trip.t1} leaves you time for the ${trip.t2}.`;$('tubebox').hidden=true;$('next').textContent='Each check is one live lookup. Nothing runs in the background.';drawHist()}}catch(e){}}
+else openSetup();
+</script>
+</html>
