@@ -1,0 +1,287 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Fog Mode scheduled connection check. EventBridge Scheduler runs a Lambda on the
+  trip morning; it checks the connection with fog_keyless.py, keeps answers and a
+  RailCore call budget in DynamoDB, and emails state changes through SNS.
+
+Parameters:
+  NotifyEmail:
+    Type: String
+    Default: ''
+    Description: Email address for state-change messages. Leave empty for no email.
+  Train1:
+    Type: String
+    Default: '12548'
+    AllowedPattern: '[0-9A-Z]{4,6}'
+  Train2:
+    Type: String
+    Default: '12280'
+    AllowedPattern: '[0-9A-Z]{4,6}'
+  Route:
+    Type: String
+    Default: JP,AGC,GWL
+    AllowedPattern: '[A-Z]{2,5},[A-Z]{2,5},[A-Z]{2,5}'
+    Description: Boarding station, change station, destination.
+  TravelDate:
+    Type: String
+    AllowedPattern: '\d{4}-\d{2}-\d{2}'
+    Description: Date of the change at the change station (IST), YYYY-MM-DD.
+  DayOfRun:
+    Type: String
+    Default: '2,1'
+    AllowedPattern: '\d,\d'
+    Description: Day of each train's run on which it reaches the change station.
+  ExtraMinutes:
+    Type: Number
+    Default: 0
+    MinValue: 0
+    MaxValue: 60
+  ScheduleExpression:
+    Type: String
+    Description: Scheduler cron in Asia/Kolkata time, pinned to the trip date by deploy.sh.
+  ScheduleState:
+    Type: String
+    Default: DISABLED
+    AllowedValues: [ENABLED, DISABLED]
+  DailyCallCap:
+    Type: Number
+    Default: 30
+    MinValue: 3
+    MaxValue: 90
+    Description: RailCore calls this stack may use per IST day (shared plan is 100 a day).
+  MonthlyCallCap:
+    Type: Number
+    Default: 150
+    MinValue: 3
+    MaxValue: 500
+  KeyParameterName:
+    Type: String
+    Default: /fogmode/railcore-key
+    AllowedPattern: '/[A-Za-z0-9_./-]+'
+    Description: SSM SecureString holding the RailCore key. You create it yourself.
+  SiteDailyCallCap:
+    Type: Number
+    Default: 20
+    MinValue: 1
+    MaxValue: 90
+    Description: RailCore calls the web page may use per IST day, separate from DailyCallCap.
+  SiteCodeParameterName:
+    Type: String
+    Default: /fogmode/site-code
+    AllowedPattern: '/[A-Za-z0-9_./-]+'
+    Description: SSM SecureString holding the web page's access code. You create it yourself.
+
+Conditions:
+  HasEmail: !Not [!Equals [!Ref NotifyEmail, '']]
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: pk, AttributeType: S}
+        - {AttributeName: sk, AttributeType: S}
+      KeySchema:
+        - {AttributeName: pk, KeyType: HASH}
+        - {AttributeName: sk, KeyType: RANGE}
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Fog Mode
+
+  EmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasEmail
+    Properties:
+      TopicArn: !Ref Topic
+      Protocol: email
+      Endpoint: !Ref NotifyEmail
+
+  CheckLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  CheckRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: fogmode-check
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub '${CheckLogs.Arn}'
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:DeleteItem]
+                Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                Action: sns:Publish
+                Resource: !Ref Topic
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+
+  CheckFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Fog Mode connection check (code uploaded by deploy.sh)
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 512
+      Timeout: 60
+      Role: !GetAtt CheckRole.Arn
+      LoggingConfig: {LogGroup: !Ref CheckLogs}
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          TOPIC: !Ref Topic
+          KEY_PARAM: !Ref KeyParameterName
+          DAILY_CAP: !Ref DailyCallCap
+          MONTHLY_CAP: !Ref MonthlyCallCap
+      Code:
+        ZipFile: |
+          def handler(event, context):
+              raise RuntimeError('Fog Mode code not uploaded yet: run aws/deploy.sh')
+
+  # Scheduler calls Lambda asynchronously. No retries and a short event age, so a
+  # failed or throttled run never comes back later and spends RailCore calls.
+  CheckInvokeConfig:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      FunctionName: !Ref CheckFunction
+      Qualifier: $LATEST
+      MaximumRetryAttempts: 0
+      MaximumEventAgeInSeconds: 60
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: scheduler.amazonaws.com}
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals: {'aws:SourceAccount': !Ref AWS::AccountId}
+      Policies:
+        - PolicyName: fogmode-invoke
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: [!GetAtt CheckFunction.Arn, !Sub '${CheckFunction.Arn}:*']
+
+  TripSchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Description: !Sub 'Fog Mode ${Train1} then ${Train2} on ${TravelDate}'
+      ScheduleExpression: !Ref ScheduleExpression
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow: {Mode: 'OFF'}
+      State: !Ref ScheduleState
+      Target:
+        Arn: !GetAtt CheckFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        RetryPolicy: {MaximumRetryAttempts: 0, MaximumEventAgeInSeconds: 60}
+        Input: !Sub '{"t1":"${Train1}","t2":"${Train2}","route":"${Route}","date":"${TravelDate}","day":"${DayOfRun}","extra":${ExtraMinutes}}'
+
+  # ---------------------------------------------------------------- web page
+  SiteLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  SiteRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: fogmode-site
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub '${SiteLogs.Arn}'
+              - Effect: Allow
+                Action: [dynamodb:UpdateItem]
+                Resource: !GetAtt Table.Arn
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
+                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SiteCodeParameterName}'
+
+  SiteFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Description: Fog Mode web page (code uploaded by deploy.sh)
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: web.handler
+      MemorySize: 512
+      Timeout: 40
+      Role: !GetAtt SiteRole.Arn
+      LoggingConfig: {LogGroup: !Ref SiteLogs}
+      Environment:
+        Variables:
+          TABLE: !Ref Table
+          KEY_PARAM: !Ref KeyParameterName
+          CODE_PARAM: !Ref SiteCodeParameterName
+          SITE_DAILY_CAP: !Ref SiteDailyCallCap
+          MONTHLY_CAP: !Ref MonthlyCallCap
+      Code:
+        ZipFile: |
+          def handler(event, context):
+              raise RuntimeError('Fog Mode code not uploaded yet: run aws/deploy.sh')
+
+  # Public page: anyone can load it and the sample answers. Live checks and lookups
+  # are gated in web.py by the access code and the DynamoDB call caps.
+  SiteUrl:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !GetAtt SiteFunction.Arn
+      AuthType: NONE
+
+  SiteUrlPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SiteFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+
+  SiteInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref SiteFunction
+      Action: lambda:InvokeFunction
+      Principal: '*'
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  SiteUrl: {Value: !GetAtt SiteUrl.FunctionUrl}
+  SiteFunctionName: {Value: !Ref SiteFunction}
+  FunctionName: {Value: !Ref CheckFunction}
+  TableName: {Value: !Ref Table}
+  TopicArn: {Value: !Ref Topic}
+  ScheduleName: {Value: !Ref TripSchedule}

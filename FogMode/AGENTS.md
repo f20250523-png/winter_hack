@@ -6,6 +6,7 @@ Run python fog_keyless.py for offline regression tests. Never expose, hardcode, 
 
 ## Purpose and scope
 Assess missed connections only. Exclude alternatives, notifications, app, AWS and reply loops.
+20 Dec 2026: the user authorized an AWS scheduled check (aws/, see aws/README.md): EventBridge Scheduler, Lambda, DynamoDB, SNS email on state change, ap-south-1, profile aws-agent. The same stack hosts page.html through a public Lambda Function URL (aws/web.py). Live checks and lookups there need the access code in SSM /fogmode/site-code and have a cap of 20 calls a day; the samples are open. It reuses fog_keyless.py unchanged, uses RailCore only, makes no retries, has a cap of 30 calls a day and 150 a month in DynamoDB, keeps the key in SSM /fogmode/railcore-key (set by the user), and is deployed with the schedule disabled. Alternatives, reply loops and Loko polling stay excluded.
 
 ## Current production model
 fog_keyless.py v5.1 supersedes the v4 description. Base = scheduled arrival + last paired actual minus scheduled event. Signed extra delay quantiles (-4,3,16) give normal scales 7/1.2815515655 and 13/1.2815515655 around 3. For departure D and last proven upstream L, integrate S(max(D-T,L)-base)/S(L-base) in log space over 2000 triangular T midpoints (same 4/6/10, different 8/13/22, unknown 8/15/28 plus extra). Actual arrival locks T survival. Now is an inbound sensitivity only. Strictly rising three departures add bounded trend stress. TTL 5 min. Revised replaces booked, eligible ETD takes priority.

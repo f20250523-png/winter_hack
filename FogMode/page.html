@@ -40,7 +40,7 @@ body{margin:0;min-height:100svh}
 .fog{position:absolute;inset:0;background:
   linear-gradient(180deg,transparent calc(var(--vy,42%) - 12%),color-mix(in srgb,var(--field) 92%,#fff) var(--vy,42%),color-mix(in srgb,var(--field) 60%,transparent) calc(var(--vy,42%) + 7%),transparent calc(var(--vy,42%) + 20%)),
   radial-gradient(120% 60% at 50% 26%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%),
-  linear-gradient(180deg,transparent 70%,color-mix(in srgb,var(--field) 55%,transparent) 100%)}
+  linear-gradient(180deg,transparent 62%,color-mix(in srgb,var(--field) 80%,transparent) 100%)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
@@ -59,6 +59,11 @@ button,input,select{font:inherit;color:inherit}
 
 /* answer */
 .answer{padding:clamp(1rem,7vh,5rem) 0 1.5rem}
+.fresh{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1rem;padding:.3rem .8rem .3rem .65rem;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid var(--line);font-size:.92rem;font-weight:600;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.fresh i{width:.6rem;height:.6rem;border-radius:50%;background:#2f9e62;box-shadow:0 0 0 3px rgba(47,158,98,.2)}
+.fresh.aging i{background:#d39b12;box-shadow:0 0 0 3px rgba(211,155,18,.22)}
+.fresh.old i{background:#8a8f99;box-shadow:none}
+.fresh.is-sample i{background:var(--ink);box-shadow:none}
 h1{font-weight:800;font-stretch:var(--wide);font-size:clamp(2.5rem,7.5vw,5.4rem);line-height:.98;letter-spacing:-.015em;margin:0 0 1.1rem;max-width:14ch}
 h1:focus{outline:0}
 .lede{font-size:clamp(1.15rem,2.2vw,1.4rem);line-height:1.45;margin:0;max-width:36ch;color:#1f2530}
@@ -70,6 +75,7 @@ h1:focus{outline:0}
 .tubewrap::after{content:'';position:absolute;left:4%;right:4%;bottom:-22px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,24,31,.28),rgba(20,24,31,0));z-index:-1}
 .ends{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.7rem}
 .ends div:last-child{text-align:right}
+.time small{font-size:.42em;font-weight:600;font-stretch:100%;letter-spacing:0;margin-right:.35em;color:var(--soft);vertical-align:.35em}
 .time{display:block;font-weight:800;font-stretch:var(--wide);font-size:clamp(1.6rem,4vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .where{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .5rem;color:var(--soft);margin-top:.45rem}
 .ends div:last-child .where{justify-content:flex-end}
@@ -82,6 +88,7 @@ h1:focus{outline:0}
 .tube::after{content:'';position:absolute;right:1.6%;width:3.2rem;top:9px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));z-index:2}
 .walk{position:absolute;left:0;top:0;bottom:0;border-right:2px solid rgba(255,255,255,.75);box-shadow:1px 0 0 rgba(20,24,31,.18);background:repeating-linear-gradient(115deg,rgba(20,24,31,.17) 0 7px,rgba(20,24,31,.08) 7px 14px)}
 .walk.full{border-right:0}
+.wlab{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-weight:600;font-size:.9rem;white-space:nowrap;color:rgba(20,24,31,.78);z-index:3}
 .inlab{position:absolute;top:50%;transform:translateY(-50%);font-weight:600;font-size:.95rem;white-space:nowrap;z-index:3}
 .tube.flat{height:26px;background:repeating-linear-gradient(100deg,var(--tube) 0 18px,var(--tube-deep) 18px 20px);box-shadow:inset 0 -3px 5px rgba(20,24,31,.15)}
 .tube.flat::before,.tube.flat::after{display:none}
@@ -103,6 +110,9 @@ h1:focus{outline:0}
 .next{margin:0;color:var(--soft);max-width:34ch}
 .next b{color:var(--ink);font-weight:600}
 #status{margin:.6rem 0 0;color:var(--soft);min-height:1.5em}
+.access{margin:1rem 0 0;max-width:30rem}.access[hidden]{display:none}
+.access .row{display:flex;gap:.6rem}.access .row input{flex:1;min-width:0}
+.access .go{padding:.7rem 1.4rem;font-size:.95rem}.access p{margin:.4rem 0 0;color:var(--soft);font-size:.9rem}
 
 /* more */
 .more{margin:3rem 0 0;border-top:1px solid var(--line)}
@@ -192,6 +202,7 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
   <!-- answer screen -->
   <main id="home" hidden>
     <section class="answer" aria-live="polite">
+      <p class="fresh" id="fresh" hidden><i></i><span></span></p>
       <h1 id="head" tabindex="-1"></h1>
       <p class="lede" id="lede"></p>
 
@@ -200,7 +211,7 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
           <div><span class="time" id="t-arr"></span><span class="where" id="w-arr"></span></div>
           <div><span class="time" id="t-dep"></span><span class="where" id="w-dep"></span></div>
         </div>
-        <div class="tubewrap"><div class="tube" id="tube" role="img"><div class="walk" id="walk"></div><span class="inlab" id="inlab"></span></div></div>
+        <div class="tubewrap"><div class="tube" id="tube" role="img"><div class="walk" id="walk"><span class="wlab" id="wlab"></span></div><span class="inlab" id="inlab"></span></div></div>
         <div class="scale"><span id="s-left"></span><span id="s-right"></span></div>
       </div>
     </section>
@@ -210,6 +221,11 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
       <p class="next" id="next"></p>
     </div>
     <p id="status" role="status"></p>
+    <form class="access f" id="access" hidden onsubmit="saveCode(event)">
+      <label for="acode">Access code for live times</label>
+      <div class="row"><input id="acode" type="password" autocomplete="current-password" required><button class="go" type="submit">Use code</button></div>
+      <p>Whoever runs this site can give you the code. The sample answers work without it.</p>
+    </form>
 
     <details class="more" id="more">
       <summary>More about this answer</summary>
@@ -277,6 +293,9 @@ const today=()=>new Intl.DateTimeFormat('en-CA',IST).format(new Date());
 const up=v=>String(v||'').trim().toUpperCase();
 const place=c=>(typeof STN!=='undefined'&&STN[up(c)])||NAMES[up(c)]||up(c);
 const T=v=>v?new Date(v):null;
+const CODE='fogmode-code';
+const api=(u,o={})=>{const c=localStorage.getItem(CODE);return fetch(u,c?{...o,headers:{'X-FogMode-Code':c}}:o)};
+function saveCode(e){e.preventDefault();const v=$('acode').value.trim();if(!v)return;localStorage.setItem(CODE,v);$('acode').value='';$('access').hidden=true;check()}
 const mins=m=>{m=Math.round(Math.abs(m));return m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
 let trip=null,shown=null,demo=false;
 
@@ -284,7 +303,8 @@ let trip=null,shown=null,demo=false;
 const STN=(()=>{try{return JSON.parse(localStorage.getItem('fogmode-stn'))||{}}catch(e){return{}}})();
 function noteText(n,what){if(!n||!n.error)return'';const c=n.code;
   return n.error==='SETUP'?`Lists need a RailCore key on this computer. Type the ${what} instead.`:
-    n.error==='BUDGET'?`Today’s 30 list lookups are used up, to keep requests for live checks. Type the ${what} instead.`:
+    n.error==='BUDGET'?`Today’s list lookups are used up, to keep requests for live checks. Type the ${what} instead.`:
+    n.error==='LOCKED'?`Lists need this site’s access code. Type the ${what} instead.`:
     n.error==='NETWORK'?`Couldn’t reach RailCore. Type the ${what} instead.`:
     c===401||c===403?`Your RailCore key isn’t allowed to look this up. Add the stations:read, journeys:read and schedule:read scopes, or type the ${what}.`:
     c===404?(what==='train number'?'No direct trains found between these stations on this date.':'No station found with that name.'):
@@ -299,7 +319,7 @@ function comboInit(id){const inp=$(id+'-in'),list=$(id+'-list'),note=$(id+'-note
   const close=()=>{items=[];act=-1;draw()};
   function pick(s){STN[s.code]=s.name;localStorage.setItem('fogmode-stn',JSON.stringify(STN));$(id).value=s.code;inp.value=label(s.code);
     inp.removeAttribute('aria-invalid');note.textContent='';close();routeChanged()}
-  async function search(q){last=q;let d;try{d=await (await fetch('/api/stations?q='+encodeURIComponent(q))).json()}catch(e){d={results:[],note:{error:'NETWORK'}}}
+  async function search(q){last=q;let d;try{d=await (await api('/api/stations?q='+encodeURIComponent(q))).json()}catch(e){d={results:[],note:{error:'NETWORK'}}}
     if(last!==q||inp.value.trim()!==q)return;items=d.results||[];act=items.length?0:-1;
     note.textContent=!items.length?noteText(d.note,'station code, like AGC'):'';draw()}
   inp.addEventListener('input',()=>{$(id).value='';clearTimeout(tm);const q=inp.value.trim();if(q.length<2){close();note.textContent='';return}tm=setTimeout(()=>search(q),300)});
@@ -331,7 +351,7 @@ async function loadTrains(n){const a=$(n===1?'r0':'ic').value,b=$(n===1?'ic':'r2
   $('l'+n).textContent=(n===1?'First train':'Second train')+(a&&b?`, ${place(a)} to ${place(b)}`:'');
   if(!a||!b||!day){sel.disabled=true;sel.replaceChildren(opt('','Choose the stations first'));return}
   const my=++seqs[n];sel.disabled=true;sel.replaceChildren(opt('','Finding trains…'));hint.textContent='';
-  let d;try{d=await (await fetch(`/api/trains?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}&date=${day}`)).json()}catch(e){d={trains:[],note:{error:'NETWORK'}}}
+  let d;try{d=await (await api(`/api/trains?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}&date=${day}`)).json()}catch(e){d={trains:[],note:{error:'NETWORK'}}}
   if(my!==seqs[n])return;const list=d.trains||[],cur=up(txt.value);if(n===1){firstList=list;first=list.find(t=>t.number===cur)||null}
   const wd=WD[new Date(day+'T00:00:00').getDay()],runs=t=>!t.days.length||t.days.map(x=>String(x).slice(0,3).toUpperCase()).includes(wd);
   const text=t=>`${t.number} ${tidy(t.name)}, leaves ${t.dep}, arrives ${t.arr}`;
@@ -359,7 +379,7 @@ function trainPicked(n){const sel=$('t'+n+'sel'),txt=$('t'+n);sel.removeAttribut
 ['1','2'].forEach(n=>$('t'+n+'sel').addEventListener('change',()=>trainPicked(+n)));
 const touched={};['d1','d2'].forEach(k=>$(k).addEventListener('input',()=>touched[k]=1));
 async function autoDay(n){const k='d'+n,train=up($('t'+n).value),st=$(n===1?'r0':'ic').value;if(touched[k]||!train||!st)return;
-  let d={};try{d=await (await fetch(`/api/day?train=${train}&station=${st}`)).json()}catch(e){}
+  let d={};try{d=await (await api(`/api/day?train=${train}&station=${st}`)).json()}catch(e){}
   if(d.day&&!touched[k]){$(k).value=d.day;$('dnote').textContent=`From the timetables: you board the first train on day ${$('d1').value} of its run and the second on day ${$('d2').value}.`}
   else if(DAYS[train]&&!touched[k])$(k).value=DAYS[train]}
 ['t1','t2'].forEach((k,i)=>$(k).addEventListener('change',()=>autoDay(i+1)));
@@ -403,7 +423,9 @@ function words(d,o){const t2=o.t2,ic=place(o.ic);
     ROUTE_UNVERIFIED:[`Those trains don’t both stop at ${ic}.`,'Check the station codes in your trip.'],
     DISRUPTED:['A train on your trip is cancelled.','Check station announcements or your rail app for what is running.'],
     SETUP:['Live times aren’t set up here.','Start Fog Mode with a RailCore key, or pick Loko under Change, then Live times.'],
-    OFFLINE:['Fog Mode isn’t running.','Start serve.py on this computer, then check again.'],
+    OFFLINE:['Fog Mode isn’t responding.','Check your connection. If you run Fog Mode on this computer, start serve.py.'],
+    LOKO_OFF:['Loko isn’t available on this site.','Pick RailCore under Change, then Live times.'],
+    BUDGET:['This site has used today’s live checks.','It allows a set number of RailCore requests a day. Try again after midnight, India time.'],
     TIMEOUT:['No answer from the live times.','Check again in a minute.']})[d.state]||['Something went wrong.','Check again in a minute.']}
 
 /* ---------- answer ---------- */
@@ -424,7 +446,7 @@ function render(d,o,at,animate){
   $('lede').innerHTML=lede;
   $('tubebox').hidden=!timed;
   if(timed){const gap=(dep-arr)/6e4,tube=$('tube');
-    $('t-arr').textContent=(t.arr_actual?'':'about ')+hm(arr);where('w-arr',t.arr_actual?'arrived':'arrive',t.plat1);
+    $('t-arr').replaceChildren(...(t.arr_actual?[]:[Object.assign(document.createElement('small'),{textContent:'about'})]),hm(arr));where('w-arr',t.arr_actual?'arrived':'arrive',t.plat1);
     $('t-dep').textContent=hm(dep);where('w-dep',`${o.t2} ${t.dep_actual?'left':'leaves'}`,t.plat2);
     tube.className='tube'+(gap<walk[1]?' flat':'')+(unsure?' unsure':'');
     const w=$('walk');
@@ -432,12 +454,20 @@ function render(d,o,at,animate){
       w.hidden=false;w.className='walk'+(typ>=1?' full':'');w.style.width=(typ*100)+'%';
       $('inlab').style.left=typ<.82?`calc(${typ*100}% + 1rem)`:'1rem';
       $('inlab').textContent=typ<.82?`${mins(gap-walk[1])} to spare`:'Not enough time for a typical walk';
-      $('s-left').textContent=`The walk to the other platform takes ${walk[0]} to ${walk[2]} min, usually about ${walk[1]}.`;$('s-right').textContent=''}
+      $('wlab').textContent=typ>=.24&&typ<.82?`walk ~${walk[1]} min`:'';
+      $('s-left').textContent=`Changing platforms takes ${walk[0]} to ${walk[2]} min, usually about ${walk[1]}.`;$('s-right').textContent=''}
     else{w.hidden=true;$('inlab').style.left='1rem';$('inlab').textContent='No time to change';$('s-left').textContent='';$('s-right').textContent=''}
     tube.setAttribute('aria-label',$('lede').textContent);
     if(animate){tube.classList.remove('inflate');void tube.offsetWidth;tube.classList.add('inflate')}}
   if(d.data_delayed)$('next').textContent='Your earlier warning is kept because the latest reports are old. Check again in a few minutes.';
+  const nx=nextCheck(d,timed?arr:null);if(nx&&!d.data_delayed)$('next').textContent=nx;
   more(d,o);age()}
+function nextCheck(d,arr){if(demo&&false)return'';const now=Date.now(),at=m=>hm(new Date(now+m*6e4));
+  if(d.state==='WATCH')return`Could still go either way. Check again around ${at(10)}.`;
+  if(d.state==='AT_RISK')return`Check again around ${at(5)}, in case the trains make up time.`;
+  if(d.state==='UNKNOWN')return`The latest reports are too old or too thin. Check again around ${at(5)}.`;
+  if(d.state==='LOW_RISK'&&arr){const t=Math.max(+arr-36e5,now+15*6e4);return`Nothing to do for now. Check again around ${hm(new Date(t))}${+arr-36e5>now+15*6e4?', about an hour before you arrive':''}.`}
+  return''}
 function where(id,txt,pf){const el=$(id);el.replaceChildren(txt);if(pf){const s=document.createElement('span');s.className='pf';s.textContent='Platform '+pf;el.append(s)}}
 function li(x){const e=document.createElement('li');e.textContent=x;return e}
 function more(d,o){const keep=x=>100-Math.round(x*100),oth=[];
@@ -454,8 +484,9 @@ function more(d,o){const keep=x=>100-Math.round(x*100),oth=[];
   const t=d.times||{};if(t.report1)f.push(`The ${o.t1} last reported at ${hm(T(t.report1))}${t.where1?' near '+t.where1:''}.`);
   $('why').replaceChildren(...(f.length?f:['No further detail.']).map(li));
   $('raw').textContent=JSON.stringify(d,null,2);drawHist()}
-function age(){if(!shown)return;const m=Math.floor((Date.now()-shown.at)/6e4);
-  $('status').textContent=m<1?`Checked just now, at ${hm(new Date(shown.at))}.`:m>=10?`This answer is ${m} minutes old. Check again for a fresh one.`:`Checked ${m} min ago, at ${hm(new Date(shown.at))}.`}
+function age(){if(!shown)return;const m=Math.floor((Date.now()-shown.at)/6e4),f=$('fresh'),at=hm(new Date(shown.at));
+  f.hidden=false;f.className='fresh'+(demo?' is-sample':m>=10?' old':m>=5?' aging':'');
+  f.lastChild.textContent=demo?'Sample answer':m<1?`Checked just now, ${at}`:m>=10?`Checked ${m} min ago, ${at}. Check again`:`Checked ${m} min ago, ${at}`}
 setInterval(age,30000);
 
 /* ---------- history ---------- */
@@ -470,8 +501,9 @@ async function check(){if(demo){location.href='/';return}if(!trip){openSetup();r
   const slow=setTimeout(()=>$('status').textContent=`Still waiting for ${who}.`,8000),ac=new AbortController(),kill=setTimeout(()=>ac.abort(),25000);
   const q=new URLSearchParams({t1:o.t1,t2:o.t2,date:o.date,src:o.src,day:o.d1+','+o.d2,route:[o.r0,o.ic,o.r2].join(','),extra:o.extra||0});
   if(shown&&!demo&&shown.o.t1===o.t1&&shown.o.t2===o.t2&&shown.o.date===o.date&&Date.now()-shown.at<3*36e5)q.set('prev',shown.d.state);
-  let d;try{d=await (await fetch('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
-  clearTimeout(slow);clearTimeout(kill);tracksRun(false);b.disabled=false;b.textContent='Check again';
+  let d;try{d=await (await api('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
+  clearTimeout(slow);clearTimeout(kill);tracksRun(false);b.disabled=false;b.textContent=shown?'Check again':'Check now';
+  if(d.state==='LOCKED'){const had=localStorage.getItem(CODE);localStorage.removeItem(CODE);$('status').textContent=had?'That access code didn’t work. Try again.':'Live times on this site need an access code.';$('access').hidden=false;$('acode').focus();return}
   if(['TIMEOUT','OFFLINE'].includes(d.state)&&shown){const w=words(d,o);$('status').textContent=w[0]+' '+w[1]+' Your last answer is still shown.';return}
   const at=Date.now();render(d,o,at,true);$('head').focus();
   if(!['TIMEOUT','OFFLINE'].includes(d.state))localStorage.setItem('fogmode-last',JSON.stringify({d,o,at}));
@@ -501,7 +533,8 @@ function drawTracks(){const svg=$('tracks'),w=innerWidth,h=innerHeight,narrow=w<
   tops.sort((a,b)=>a[0]-b[0]);
   for(const u of[-1,1])for(let i=0;i+1<tops.length;i++){const[z1,y1,o]=tops[i],[z2,y2]=tops[i+1],mx=(X(z1,u*.95)+X(z2,u*.95))/2,my=Math.max(y1,y2)+(y2-y1)*.1+Math.abs(X(z1,u)-X(z2,u))*.04;
     out+=`<path class="wire" stroke-width="${Math.max(.6,2.2/z1).toFixed(2)}" opacity="${o.toFixed(3)}" d="M${X(z1,u*.95).toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${X(z2,u*.95).toFixed(1)},${y2.toFixed(1)}"/>`}
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=out}
+  const defs=`<defs><linearGradient id="nf" gradientUnits="userSpaceOnUse" x1="0" y1="${vy}" x2="0" y2="${h}"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset=".6" stop-color="#5a5a5a"/><stop offset="1" stop-color="#151515"/></linearGradient><mask id="nm"><rect width="${w}" height="${h}" fill="url(#nf)"/></mask></defs>`;
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=defs+'<g mask="url(#nm)">'+out+'</g>'}
 function tick(){if(!running)return;phase-=.035;if(phase<0)phase+=1;drawTracks();requestAnimationFrame(tick)}
 function tracksRun(on){running=on&&!still.matches;if(running)requestAnimationFrame(tick)}
 addEventListener('resize',drawTracks);drawTracks();
