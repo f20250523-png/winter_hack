@@ -5,6 +5,7 @@
 #
 #   aws/deploy.sh deploy --date 2026-12-22 [--email you@example.com] [--every 20]
 #                        [--from 5] [--to 9] [--cap 30] [--extra 0]
+#                        [--site-cap 60] [--site-month 250]
 #                        [--t1 12548 --t2 12280 --route JP,AGC,GWL --day 2,1]
 #   aws/deploy.sh test      one check now (spends 2-3 RailCore calls)
 #   aws/deploy.sh enable    turn the schedule on
@@ -43,13 +44,13 @@ set_state() {
 cmd="${1:-}"; shift || true
 case "$cmd" in
   deploy)
-    DATE=""; EMAIL=""; EVERY=20; FROM=5; TO=9; CAP=30; EXTRA=0
+    DATE=""; EMAIL=""; EVERY=20; FROM=5; TO=9; CAP=30; EXTRA=0; SITECAP=60; SITEMONTH=250
     T1=12548; T2=12280; ROUTE=JP,AGC,GWL; DAY=2,1
     while [ $# -gt 0 ]; do
       case "$1" in
         --date) DATE="$2";; --email) EMAIL="$2";; --every) EVERY="$2";; --from) FROM="$2";;
         --to) TO="$2";; --cap) CAP="$2";; --extra) EXTRA="$2";; --t1) T1="$2";; --t2) T2="$2";;
-        --route) ROUTE="$2";; --day) DAY="$2";; *) echo "unknown option $1" >&2; exit 2;;
+        --route) ROUTE="$2";; --day) DAY="$2";; --site-cap) SITECAP="$2";; --site-month) SITEMONTH="$2";; *) echo "unknown option $1" >&2; exit 2;;
       esac; shift 2
     done
     [[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "--date YYYY-MM-DD is required" >&2; exit 2; }
@@ -76,7 +77,7 @@ case "$cmd" in
       --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset \
       --parameter-overrides NotifyEmail="$EMAIL" Train1="$T1" Train2="$T2" Route="$ROUTE" \
         TravelDate="$DATE" DayOfRun="$DAY" ExtraMinutes="$EXTRA" ScheduleExpression="$CRON" \
-        ScheduleState=DISABLED DailyCallCap="$CAP"
+        ScheduleState=DISABLED DailyCallCap="$CAP" SiteDailyCallCap="$SITECAP" SiteMonthlyCallCap="$SITEMONTH"
     for FN in "$(out FunctionName)" "$(out SiteFunctionName)"; do
       aws lambda update-function-code --function-name "$FN" --zip-file "fileb://$BUILD/code.zip" \
         --query '{function:FunctionName,size:CodeSize}' --output table

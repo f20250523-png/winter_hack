@@ -52,8 +52,12 @@ aws ssm put-parameter --profile aws-agent --region ap-south-1 \
 
 `aws/deploy.sh site` prints its address, a Lambda Function URL in ap-south-1.
 It is open to anyone with the link, with no sign-in or code. Because every live
-check or lookup spends your RailCore calls, the site has its own caps of 20
-calls a day and 100 a month (`SiteDailyCallCap`, `SiteMonthlyCallCap`). They are
+check or lookup spends your RailCore calls, the site has its own caps of 60
+calls a day and 250 a month (`SiteDailyCallCap`, `SiteMonthlyCallCap`; change them
+with `--site-cap` and `--site-month`). List lookups are cached in DynamoDB for every
+visitor. Station search asks RailCore once per 3-letter start, for example "agr",
+and matches longer text against those 50 stations, so typing a name costs about
+one call. They are
 separate from the schedule's caps, so visitors can never use up a trip's checks.
 When a cap is reached, the page says so and suggests trying again later. Loko
 is off on the hosted site.

@@ -41,6 +41,10 @@ class Site:
             return io.BytesIO(json.dumps({'data': {'results': [
                 {'station_code': 'AGC', 'display_name': 'Agra Cantt', 'city': 'Agra'},
                 {'station_code': 'AF', 'display_name': 'Agra Fort', 'city': 'Agra'}]}}).encode())
+        if '/routes/trains' in url:
+            return io.BytesIO(json.dumps({'data': {'trains': [
+                {'train_number': '12280', 'train_name': 'TAJ EXPRESS', 'departure_time': '09:30',
+                 'arrival_time': '11:50', 'running_days': ['MON'], 'duration_minutes': 140}]}}).encode())
         raise AssertionError(url)
 
     def get(self, path, query='', method='GET'):
@@ -120,3 +124,28 @@ def test_modules_restored_after_each_request():
     before = (serve.urlopen, f.urlopen)
     site.get('/api/check', CHECK)
     assert (serve.urlopen, f.urlopen) == before
+
+
+def test_typing_a_station_name_costs_one_call():
+    site = Site()
+    for typed in ('agr', 'agra', 'agra c', 'agra cantt'):
+        site.get('/api/stations', 'q=' + typed.replace(' ', '+'))
+    assert len(site.urls) == 1 and 'q=agr&' in site.urls[0] and 'limit=50' in site.urls[0]
+    best = site.get('/api/stations', 'q=agra+f')[1]['results']
+    assert best[0]['code'] == 'AF' and len(site.urls) == 1
+
+
+def test_lookups_survive_a_restart_and_are_shared():
+    site = Site()
+    site.get('/api/stations', 'q=agra')
+    site.get('/api/trains', 'from=AGC&to=GWL&date=2026-12-22')
+    again = Site(db=site.db)                      # new container, new /tmp, same table
+    assert again.get('/api/stations', 'q=agra')[1]['results'][0]['code'] == 'AGC'
+    assert again.get('/api/trains', 'from=AGC&to=GWL&date=2026-12-22')[1]['trains'][0]['number'] == '12280'
+    assert again.urls == []
+
+
+def test_no_match_in_the_first_three_letters_searches_the_full_text():
+    site = Site()
+    site.get('/api/stations', 'q=agrx')
+    assert len(site.urls) == 2 and 'q=agrx&' in site.urls[1]

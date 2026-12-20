@@ -14,6 +14,7 @@ class DynamoStore:
     BUDGET / MONTH#<yyyy-mm> RailCore calls the schedule reserved that month
     BUDGET / SITEMONTH#<yyyy-mm> RailCore calls the web page reserved that month
     KEY / <ssm name>        a RailCore key parked until a time (no key values)
+    CACHE / <lookup name>   a RailCore list lookup (stations, trains, day of run)
     """
 
     def __init__(self, client, table, daily_cap, monthly_cap, day_prefix='DAY#', month_prefix='MONTH#'):
@@ -99,3 +100,16 @@ class DynamoStore:
         self.c.put_item(TableName=self.t, Item=dict(
             self._key('KEY', name), until={'N': str(int(until))}, code={'N': str(int(code))},
             expires={'N': str(int(until) + 7 * 86400)}))
+
+    def cache_get(self, name, now):
+        item = self.c.get_item(TableName=self.t, Key=self._key('CACHE', name)).get('Item')
+        if not item or int(item['expires']['N']) <= int(now.timestamp()):
+            return None
+        return json.loads(item['data']['S'])
+
+    def cache_put(self, name, data, now, days):
+        body = json.dumps(data)
+        if len(body) < 350000:  # DynamoDB items stop at 400 KB
+            self.c.put_item(TableName=self.t, Item=dict(
+                self._key('CACHE', name), data={'S': body},
+                expires={'N': str(int(now.timestamp()) + int(days * 86400))}))

@@ -66,13 +66,13 @@ Parameters:
     Description: Optional second RailCore key, used when the first is used up. You create it yourself.
   SiteDailyCallCap:
     Type: Number
-    Default: 20
+    Default: 60
     MinValue: 1
     MaxValue: 90
     Description: RailCore calls the web page may use per IST day, separate from DailyCallCap.
   SiteMonthlyCallCap:
     Type: Number
-    Default: 100
+    Default: 250
     MinValue: 1
     MaxValue: 500
     Description: RailCore calls the web page may use per month, separate from MonthlyCallCap.
