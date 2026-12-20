@@ -11,13 +11,15 @@ class DynamoStore:
     trip id / CHECK#<iso>   each answer (expires after KEEP_DAYS)
     BUDGET / DAY#<date>     RailCore calls the schedule reserved that IST day
     BUDGET / SITEDAY#<date> RailCore calls the web page reserved that IST day
-    BUDGET / MONTH#<yyyy-mm> RailCore calls reserved that month, both together
+    BUDGET / MONTH#<yyyy-mm> RailCore calls the schedule reserved that month
+    BUDGET / SITEMONTH#<yyyy-mm> RailCore calls the web page reserved that month
     """
 
-    def __init__(self, client, table, daily_cap, monthly_cap, day_prefix='DAY#'):
+    def __init__(self, client, table, daily_cap, monthly_cap, day_prefix='DAY#', month_prefix='MONTH#'):
         self.c, self.t = client, table
         self.daily, self.monthly = int(daily_cap), int(monthly_cap)
-        self.day_prefix = day_prefix  # DAY# for the schedule, SITEDAY# for the web page
+        self.day_prefix = day_prefix      # DAY# for the schedule, SITEDAY# for the web page
+        self.month_prefix = month_prefix  # MONTH# for the schedule, SITEMONTH# for the web page
 
     def _key(self, pk, sk):
         return {'pk': {'S': pk}, 'sk': {'S': sk}}
@@ -49,7 +51,7 @@ class DynamoStore:
     def _periods(self, clock):
         ist = clock.astimezone(IST)
         return ((f'{self.day_prefix}{ist.date().isoformat()}', self.daily, 3),
-                (f'MONTH#{ist.strftime("%Y-%m")}', self.monthly, 40))
+                (f'{self.month_prefix}{ist.strftime("%Y-%m")}', self.monthly, 40))
 
     def reserve(self, clock, n):
         err = self.c.exceptions.TransactionCanceledException

@@ -17,15 +17,15 @@ from store import DynamoStore
 from test_aws_handler import FakeDynamo
 
 REAL = Path(__file__).parent / 'fixtures' / 'real'
-KEY, CODE = 'test-key-not-real', 'test-code-not-real'
+KEY = 'test-key-not-real'
 CHECK = 't1=12548&t2=12280&date=2026-12-18&day=2,1&route=JP,AGC,GWL&extra=0'
 
 
 class Site:
-    def __init__(self, cap=20, monthly=150, code=CODE, key=KEY):
-        self.db = FakeDynamo()
-        self.store = DynamoStore(self.db, 'table', cap, monthly, day_prefix='SITEDAY#')
-        self.params = {'CODE_PARAM': code, 'KEY_PARAM': key}
+    def __init__(self, cap=20, monthly=100, key=KEY, db=None):
+        self.db = db or FakeDynamo()
+        self.store = DynamoStore(self.db, 'table', cap, monthly, day_prefix='SITEDAY#', month_prefix='SITEMONTH#')
+        self.params = {'KEY_PARAM': key}
         self.urls = []
         serve.CACHE = Path(tempfile.mkdtemp()) / 'lookups.json'
 
@@ -43,10 +43,9 @@ class Site:
                 {'station_code': 'AF', 'display_name': 'Agra Fort', 'city': 'Agra'}]}}).encode())
         raise AssertionError(url)
 
-    def get(self, path, query='', code=CODE, method='GET'):
+    def get(self, path, query='', method='GET'):
         event = {'rawPath': path, 'rawQueryString': query,
-                 'requestContext': {'http': {'method': method}},
-                 'headers': {'x-fogmode-code': code} if code else {}}
+                 'requestContext': {'http': {'method': method}}, 'headers': {}}
         out = web.run(event, self.store, self.params.get, self.opener)
         body = out['body']
         return out['statusCode'], (json.loads(body) if out['headers']['Content-Type'].startswith('application/json') else body), out
@@ -55,34 +54,28 @@ class Site:
         return sum(int(v['calls']['N']) for (pk, sk), v in self.db.items.items() if sk.startswith('SITEDAY#'))
 
 
-def test_page_and_samples_are_open():
+def test_page_and_samples():
     site = Site()
-    code, body, out = site.get('/', code=None)
-    assert code == 200 and '<title>' in body and 'X-FogMode-Code' in body
+    code, body, out = site.get('/')
+    assert code == 200 and '<title>' in body and 'acode' not in body
     assert out['headers']['X-Content-Type-Options'] == 'nosniff'
     for case in ('low', 'watch', 'risk', 'unknown', 'error', 'departed'):
-        code, body, _ = site.get('/api/demo', 'case=' + case, code=None)
+        code, body, _ = site.get('/api/demo', 'case=' + case)
         assert code == 200 and body['demo'] is True
     assert site.urls == [] and site.db.items == {}
 
 
-def test_live_check_needs_the_code_and_spends_nothing_without_it():
-    site = Site()
-    for given in (None, 'wrong-code'):
-        code, body, _ = site.get('/api/check', CHECK, code=given)
-        assert code == 401 and body['state'] == 'LOCKED'
-    code, body, _ = site.get('/api/stations', 'q=agra', code='wrong')
-    assert code == 401 and body == {'results': [], 'note': {'error': 'LOCKED'}}
-    assert site.urls == [] and site.db.items == {}
+def test_site_monthly_cap_is_its_own():
+    db = FakeDynamo()
+    site = Site(monthly=4, db=db)
+    site.get('/api/check', CHECK)                             # 2 of the site's 4 this month
+    assert site.get('/api/check', CHECK)[1]['state'] == 'BUDGET'
+    assert ('BUDGET', 'MONTH#2026-12') not in db.items       # the schedule's month count is untouched
+    schedule = DynamoStore(db, 'table', 30, 150)
+    assert schedule.reserve(__import__('datetime').datetime.now(f.IST), 3)[0]
 
 
-def test_no_code_set_means_live_times_are_off():
-    site = Site(code=None)
-    code, body, _ = site.get('/api/check', CHECK, code='anything')
-    assert code == 401 and 'no access code' in body['reason'] and site.urls == []
-
-
-def test_live_check_with_code_runs_the_detector_and_refunds():
+def test_live_check_runs_the_detector_and_refunds():
     site = Site()
     code, body, out = site.get('/api/check', CHECK)
     assert code == 200 and body['state'] == 'DEPARTED'

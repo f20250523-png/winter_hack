@@ -110,9 +110,6 @@ h1:focus{outline:0}
 .next{margin:0;color:var(--soft);max-width:34ch}
 .next b{color:var(--ink);font-weight:600}
 #status{margin:.6rem 0 0;color:var(--soft);min-height:1.5em}
-.access{margin:1rem 0 0;max-width:30rem}.access[hidden]{display:none}
-.access .row{display:flex;gap:.6rem}.access .row input{flex:1;min-width:0}
-.access .go{padding:.7rem 1.4rem;font-size:.95rem}.access p{margin:.4rem 0 0;color:var(--soft);font-size:.9rem}
 
 /* more */
 .more{margin:3rem 0 0;border-top:1px solid var(--line)}
@@ -221,11 +218,6 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
       <p class="next" id="next"></p>
     </div>
     <p id="status" role="status"></p>
-    <form class="access f" id="access" hidden onsubmit="saveCode(event)">
-      <label for="acode">Access code for live times</label>
-      <div class="row"><input id="acode" type="password" autocomplete="current-password" required><button class="go" type="submit">Use code</button></div>
-      <p>Whoever runs this site can give you the code. The sample answers work without it.</p>
-    </form>
 
     <details class="more" id="more">
       <summary>More about this answer</summary>
@@ -293,9 +285,6 @@ const today=()=>new Intl.DateTimeFormat('en-CA',IST).format(new Date());
 const up=v=>String(v||'').trim().toUpperCase();
 const place=c=>(typeof STN!=='undefined'&&STN[up(c)])||NAMES[up(c)]||up(c);
 const T=v=>v?new Date(v):null;
-const CODE='fogmode-code';
-const api=(u,o={})=>{const c=localStorage.getItem(CODE);return fetch(u,c?{...o,headers:{'X-FogMode-Code':c}}:o)};
-function saveCode(e){e.preventDefault();const v=$('acode').value.trim();if(!v)return;localStorage.setItem(CODE,v);$('acode').value='';$('access').hidden=true;check()}
 const mins=m=>{m=Math.round(Math.abs(m));return m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
 let trip=null,shown=null,demo=false;
 
@@ -304,7 +293,6 @@ const STN=(()=>{try{return JSON.parse(localStorage.getItem('fogmode-stn'))||{}}c
 function noteText(n,what){if(!n||!n.error)return'';const c=n.code;
   return n.error==='SETUP'?`Lists need a RailCore key on this computer. Type the ${what} instead.`:
     n.error==='BUDGET'?`Today’s list lookups are used up, to keep requests for live checks. Type the ${what} instead.`:
-    n.error==='LOCKED'?`Lists need this site’s access code. Type the ${what} instead.`:
     n.error==='NETWORK'?`Couldn’t reach RailCore. Type the ${what} instead.`:
     c===401||c===403?`Your RailCore key isn’t allowed to look this up. Add the stations:read, journeys:read and schedule:read scopes, or type the ${what}.`:
     c===404?(what==='train number'?'No direct trains found between these stations on this date.':'No station found with that name.'):
@@ -319,7 +307,7 @@ function comboInit(id){const inp=$(id+'-in'),list=$(id+'-list'),note=$(id+'-note
   const close=()=>{items=[];act=-1;draw()};
   function pick(s){STN[s.code]=s.name;localStorage.setItem('fogmode-stn',JSON.stringify(STN));$(id).value=s.code;inp.value=label(s.code);
     inp.removeAttribute('aria-invalid');note.textContent='';close();routeChanged()}
-  async function search(q){last=q;let d;try{d=await (await api('/api/stations?q='+encodeURIComponent(q))).json()}catch(e){d={results:[],note:{error:'NETWORK'}}}
+  async function search(q){last=q;let d;try{d=await (await fetch('/api/stations?q='+encodeURIComponent(q))).json()}catch(e){d={results:[],note:{error:'NETWORK'}}}
     if(last!==q||inp.value.trim()!==q)return;items=d.results||[];act=items.length?0:-1;
     note.textContent=!items.length?noteText(d.note,'station code, like AGC'):'';draw()}
   inp.addEventListener('input',()=>{$(id).value='';clearTimeout(tm);const q=inp.value.trim();if(q.length<2){close();note.textContent='';return}tm=setTimeout(()=>search(q),300)});
@@ -351,7 +339,7 @@ async function loadTrains(n){const a=$(n===1?'r0':'ic').value,b=$(n===1?'ic':'r2
   $('l'+n).textContent=(n===1?'First train':'Second train')+(a&&b?`, ${place(a)} to ${place(b)}`:'');
   if(!a||!b||!day){sel.disabled=true;sel.replaceChildren(opt('','Choose the stations first'));return}
   const my=++seqs[n];sel.disabled=true;sel.replaceChildren(opt('','Finding trains…'));hint.textContent='';
-  let d;try{d=await (await api(`/api/trains?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}&date=${day}`)).json()}catch(e){d={trains:[],note:{error:'NETWORK'}}}
+  let d;try{d=await (await fetch(`/api/trains?from=${encodeURIComponent(a)}&to=${encodeURIComponent(b)}&date=${day}`)).json()}catch(e){d={trains:[],note:{error:'NETWORK'}}}
   if(my!==seqs[n])return;const list=d.trains||[],cur=up(txt.value);if(n===1){firstList=list;first=list.find(t=>t.number===cur)||null}
   const wd=WD[new Date(day+'T00:00:00').getDay()],runs=t=>!t.days.length||t.days.map(x=>String(x).slice(0,3).toUpperCase()).includes(wd);
   const text=t=>`${t.number} ${tidy(t.name)}, leaves ${t.dep}, arrives ${t.arr}`;
@@ -379,7 +367,7 @@ function trainPicked(n){const sel=$('t'+n+'sel'),txt=$('t'+n);sel.removeAttribut
 ['1','2'].forEach(n=>$('t'+n+'sel').addEventListener('change',()=>trainPicked(+n)));
 const touched={};['d1','d2'].forEach(k=>$(k).addEventListener('input',()=>touched[k]=1));
 async function autoDay(n){const k='d'+n,train=up($('t'+n).value),st=$(n===1?'r0':'ic').value;if(touched[k]||!train||!st)return;
-  let d={};try{d=await (await api(`/api/day?train=${train}&station=${st}`)).json()}catch(e){}
+  let d={};try{d=await (await fetch(`/api/day?train=${train}&station=${st}`)).json()}catch(e){}
   if(d.day&&!touched[k]){$(k).value=d.day;$('dnote').textContent=`From the timetables: you board the first train on day ${$('d1').value} of its run and the second on day ${$('d2').value}.`}
   else if(DAYS[train]&&!touched[k])$(k).value=DAYS[train]}
 ['t1','t2'].forEach((k,i)=>$(k).addEventListener('change',()=>autoDay(i+1)));
@@ -422,10 +410,10 @@ function words(d,o){const t2=o.t2,ic=place(o.ic);
     RUN_MISMATCH:['That’s a different run of the train.','Check the date and the day of run in your trip.'],
     ROUTE_UNVERIFIED:[`Those trains don’t both stop at ${ic}.`,'Check the station codes in your trip.'],
     DISRUPTED:['A train on your trip is cancelled.','Check station announcements or your rail app for what is running.'],
-    SETUP:['Live times aren’t set up here.','Start Fog Mode with a RailCore key, or pick Loko under Change, then Live times.'],
+    SETUP:['Live times aren’t set up yet.','Fog Mode needs a RailCore key where it runs. On your own computer, start it with the key or pick Loko under Change.'],
     OFFLINE:['Fog Mode isn’t responding.','Check your connection. If you run Fog Mode on this computer, start serve.py.'],
     LOKO_OFF:['Loko isn’t available on this site.','Pick RailCore under Change, then Live times.'],
-    BUDGET:['This site has used today’s live checks.','It allows a set number of RailCore requests a day. Try again after midnight, India time.'],
+    BUDGET:['This site has used its live checks for now.','It allows a set number of RailCore requests each day and month. Try again tomorrow, or run Fog Mode on your own computer.'],
     TIMEOUT:['No answer from the live times.','Check again in a minute.']})[d.state]||['Something went wrong.','Check again in a minute.']}
 
 /* ---------- answer ---------- */
@@ -501,9 +489,8 @@ async function check(){if(demo){location.href='/';return}if(!trip){openSetup();r
   const slow=setTimeout(()=>$('status').textContent=`Still waiting for ${who}.`,8000),ac=new AbortController(),kill=setTimeout(()=>ac.abort(),25000);
   const q=new URLSearchParams({t1:o.t1,t2:o.t2,date:o.date,src:o.src,day:o.d1+','+o.d2,route:[o.r0,o.ic,o.r2].join(','),extra:o.extra||0});
   if(shown&&!demo&&shown.o.t1===o.t1&&shown.o.t2===o.t2&&shown.o.date===o.date&&Date.now()-shown.at<3*36e5)q.set('prev',shown.d.state);
-  let d;try{d=await (await api('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
+  let d;try{d=await (await fetch('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
   clearTimeout(slow);clearTimeout(kill);tracksRun(false);b.disabled=false;b.textContent=shown?'Check again':'Check now';
-  if(d.state==='LOCKED'){const had=localStorage.getItem(CODE);localStorage.removeItem(CODE);$('status').textContent=had?'That access code didn’t work. Try again.':'Live times on this site need an access code.';$('access').hidden=false;$('acode').focus();return}
   if(['TIMEOUT','OFFLINE'].includes(d.state)&&shown){const w=words(d,o);$('status').textContent=w[0]+' '+w[1]+' Your last answer is still shown.';return}
   const at=Date.now();render(d,o,at,true);$('head').focus();
   if(!['TIMEOUT','OFFLINE'].includes(d.state))localStorage.setItem('fogmode-last',JSON.stringify({d,o,at}));

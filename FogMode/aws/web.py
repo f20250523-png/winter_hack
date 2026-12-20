@@ -1,19 +1,16 @@
 """Fog Mode web page on AWS, served by a Lambda Function URL.
 
-Same page and API as serve.py on your computer, with three differences:
-  - live checks and list lookups need the site's access code (X-FogMode-Code header),
-    kept in SSM; the sample answers under /api/demo stay open to anyone,
+Same page and API as serve.py on your computer, open to anyone with the link, with
+two differences:
   - every RailCore request is reserved in DynamoDB first, against the site's own daily
-    cap and the month cap shared with the scheduled check; unused reservations are
+    and monthly caps (separate from the scheduled check's); unused reservations are
     refunded, and a route can never make more requests than it reserved,
   - Loko is off: AGENTS.md does not allow server-side Loko requests.
-The RailCore key and the access code are read from SSM on each request and are
-never logged or returned.
+The RailCore key is read from SSM on each request and is never logged or returned.
 """
 import os
 os.environ.setdefault('FOGMODE_CACHE', '/tmp/fogmode-lookups.json')  # the package folder is read-only
 
-import hmac
 import json
 from datetime import datetime
 from pathlib import Path
@@ -38,16 +35,6 @@ def reply(code, body, kind='application/json'):
     return {'statusCode': code, 'headers': dict(HEADERS, **{'Content-Type': kind}), 'body': body}
 
 
-def locked(path, why):
-    if path == '/api/check':
-        return reply(401, {'state': 'LOCKED', 'reason': why})
-    empty = {'/api/stations': 'results', '/api/trains': 'trains'}.get(path)
-    out = {'note': {'error': 'LOCKED'}}
-    if empty:
-        out[empty] = []
-    return reply(401, out)
-
-
 def run(event, store, get_param, opener=real_urlopen, now=None):
     """One request. store, get_param and opener are injected so tests need no AWS."""
     http = (event.get('requestContext') or {}).get('http') or {}
@@ -64,12 +51,6 @@ def run(event, store, get_param, opener=real_urlopen, now=None):
     if path not in MOST:
         return reply(404, {'error': 'not found'})
 
-    code = get_param('CODE_PARAM')
-    given = ((event.get('headers') or {}).get('x-fogmode-code') or '').strip()
-    if not code:
-        return locked(path, 'This site has no access code set, so live times are off.')
-    if not given or not hmac.compare_digest(given.encode(), code.encode()):
-        return locked(path, 'Live times on this site need its access code.')
     if path == '/api/check' and g('src') == 'loko':
         return reply(200, {'state': 'LOKO_OFF', 'reason': 'Loko is not available on the hosted site'})
 
@@ -121,8 +102,8 @@ def handler(event, context):
     import boto3  # in the Lambda runtime; tests call run() with fakes instead
     region = os.environ.get('AWS_REGION')
     store = DynamoStore(boto3.client('dynamodb', region_name=region), os.environ['TABLE'],
-                        os.environ.get('SITE_DAILY_CAP', '20'), os.environ.get('MONTHLY_CAP', '150'),
-                        day_prefix='SITEDAY#')
+                        os.environ.get('SITE_DAILY_CAP', '20'), os.environ.get('SITE_MONTHLY_CAP', '100'),
+                        day_prefix='SITEDAY#', month_prefix='SITEMONTH#')
     ssm = boto3.client('ssm', region_name=region)
 
     def get_param(env_name):

@@ -30,7 +30,7 @@ trip_id() { echo "$(param Train1)-$(param Train2)-$(param Route | cut -d, -f2)-$
 set_state() {
   # Redeploy with every parameter as it is now, except the schedule state.
   local name k v; name="$(out ScheduleName)"; KEEP=()
-  for k in NotifyEmail Train1 Train2 Route TravelDate DayOfRun ExtraMinutes ScheduleExpression DailyCallCap MonthlyCallCap KeyParameterName SiteDailyCallCap SiteCodeParameterName; do
+  for k in NotifyEmail Train1 Train2 Route TravelDate DayOfRun ExtraMinutes ScheduleExpression DailyCallCap MonthlyCallCap KeyParameterName SiteDailyCallCap SiteMonthlyCallCap; do
     v="$(param "$k")"; [ "$v" = "None" ] && v=""; KEEP+=("$k=$v")
   done
   aws cloudformation deploy --stack-name "$STACK" --template-file "$HERE/template.yaml" \

@@ -33,21 +33,12 @@ aws ssm put-parameter --profile aws-agent --region ap-south-1 \
 ## The web page
 
 `aws/deploy.sh site` prints its address, a Lambda Function URL in ap-south-1.
-Anyone with the link can load the page and the sample answers. Live checks and
-station or train lookups need the site's access code. The code is kept in SSM, and the
-page asks for it once and remembers it in that browser. Each lookup or check is
-reserved against its own cap of 20 RailCore calls a day, separate from the
-schedule's cap. The schedule and the site share the 150-a-month cap. Loko is off
-on the hosted site.
-
-Set or change the code yourself. Use something long, because the page is public:
-
-```sh
-read -s "C?Site access code: "; echo
-aws ssm put-parameter --profile aws-agent --region ap-south-1 \
-  --name /fogmode/site-code --type SecureString --value "$C" --overwrite >/dev/null \
-  && echo stored; unset C
-```
+It is open to anyone with the link, with no sign-in or code. Because every live
+check or lookup spends your RailCore calls, the site has its own caps of 20
+calls a day and 100 a month (`SiteDailyCallCap`, `SiteMonthlyCallCap`). They are
+separate from the schedule's caps, so visitors can never use up a trip's checks.
+When a cap is reached, the page says so and suggests trying again later. Loko
+is off on the hosted site.
 
 ## Use
 

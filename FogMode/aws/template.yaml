@@ -65,11 +65,12 @@ Parameters:
     MinValue: 1
     MaxValue: 90
     Description: RailCore calls the web page may use per IST day, separate from DailyCallCap.
-  SiteCodeParameterName:
-    Type: String
-    Default: /fogmode/site-code
-    AllowedPattern: '/[A-Za-z0-9_./-]+'
-    Description: SSM SecureString holding the web page's access code. You create it yourself.
+  SiteMonthlyCallCap:
+    Type: Number
+    Default: 100
+    MinValue: 1
+    MaxValue: 500
+    Description: RailCore calls the web page may use per month, separate from MonthlyCallCap.
 
 Conditions:
   HasEmail: !Not [!Equals [!Ref NotifyEmail, '']]
@@ -227,9 +228,7 @@ Resources:
                 Resource: !GetAtt Table.Arn
               - Effect: Allow
                 Action: ssm:GetParameter
-                Resource:
-                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
-                  - !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SiteCodeParameterName}'
+                Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${KeyParameterName}'
 
   SiteFunction:
     Type: AWS::Lambda::Function
@@ -246,16 +245,15 @@ Resources:
         Variables:
           TABLE: !Ref Table
           KEY_PARAM: !Ref KeyParameterName
-          CODE_PARAM: !Ref SiteCodeParameterName
           SITE_DAILY_CAP: !Ref SiteDailyCallCap
-          MONTHLY_CAP: !Ref MonthlyCallCap
+          SITE_MONTHLY_CAP: !Ref SiteMonthlyCallCap
       Code:
         ZipFile: |
           def handler(event, context):
               raise RuntimeError('Fog Mode code not uploaded yet: run aws/deploy.sh')
 
-  # Public page: anyone can load it and the sample answers. Live checks and lookups
-  # are gated in web.py by the access code and the DynamoDB call caps.
+  # Public page: anyone with the link can use it. web.py limits what it can spend
+  # with the site's own daily and monthly RailCore caps in DynamoDB.
   SiteUrl:
     Type: AWS::Lambda::Url
     Properties:
