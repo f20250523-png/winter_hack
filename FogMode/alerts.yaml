@@ -1,0 +1,101 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Fog Mode single journey background email monitor
+Parameters:
+  Bucket:
+    Type: String
+  ObjectKey:
+    Type: String
+  Email:
+    Type: String
+    NoEcho: true
+Resources:
+  Trips:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+  Alerts:
+    Type: AWS::SNS::Topic
+  Recipient:
+    Type: AWS::SNS::Subscription
+    Properties:
+      Protocol: email
+      Endpoint: !Ref Email
+      TopicArn: !Ref Alerts
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: FogDemo
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:DeleteItem]
+                Resource: !GetAtt Trips.Arn
+              - Effect: Allow
+                Action: [sns:Publish, sns:ListSubscriptionsByTopic]
+                Resource: !Ref Alerts
+              - Effect: Allow
+                Action: ssm:GetParameter
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/fogmode/demo/railcore
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/fogmode-demo-monitor
+      RetentionInDays: 7
+  Monitor:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: fogmode-demo-monitor
+      Runtime: python3.13
+      Handler: monitor.handler
+      Role: !GetAtt Role.Arn
+      Timeout: 90
+      MemorySize: 256
+      Code:
+        S3Bucket: !Ref Bucket
+        S3Key: !Ref ObjectKey
+      Environment:
+        Variables:
+          JOURNEYS: !Ref Trips
+          TOPIC: !Ref Alerts
+          PARAMETER: /fogmode/demo/railcore
+          FOGMODE_CACHE: /tmp/fogmode-lookups.json
+  Timer:
+    Type: AWS::Events::Rule
+    Properties:
+      ScheduleExpression: rate(10 minutes)
+      State: ENABLED
+      Targets:
+        - Id: tick
+          Arn: !GetAtt Monitor.Arn
+          Input: '{"action":"tick"}'
+          RetryPolicy:
+            MaximumEventAgeInSeconds: 300
+            MaximumRetryAttempts: 1
+  AllowTimer:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      FunctionName: !Ref Monitor
+      SourceArn: !GetAtt Timer.Arn

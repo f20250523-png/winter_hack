@@ -1,0 +1,139 @@
+{
+  "11078": {
+    "data": {
+      "train_number": "11078",
+      "journey_date": "2026-12-19",
+      "status": "AT_STATION",
+      "confidence": "high",
+      "last_reported_at": "2026-12-20T12:58:39.000+05:30",
+      "freshness": {
+        "railcore_cache": "bypassed",
+        "retrieved_at": "2026-12-20T12:58:47.265+05:30",
+        "last_reported_at": "2026-12-20T12:58:39.000+05:30",
+        "age_seconds": 8,
+        "state": "fresh"
+      },
+      "current_station_code": "SHLK",
+      "stations": [
+        {
+          "station_code": "FDB",
+          "eta": "2026-12-20T12:20:39.000+05:30",
+          "etd": "2026-12-20T12:27:02.000+05:30",
+          "scheduled_arrival": "2026-12-20T11:55:00.000+05:30",
+          "scheduled_departure": "2026-12-20T11:57:00.000+05:30",
+          "day": 2,
+          "has_departed": true,
+          "is_stopping": true,
+          "actual_arrival": "2026-12-20T12:20:39.000+05:30",
+          "actual_departure": "2026-12-20T12:27:02.000+05:30",
+          "timing_basis": "reported"
+        },
+        {
+          "station_code": "SHLK",
+          "eta": "2026-12-20T12:58:39.000+05:30",
+          "etd": "2026-12-20T12:58:39.000+05:30",
+          "scheduled_arrival": "2026-12-20T12:30:00.000+05:30",
+          "scheduled_departure": "2026-12-20T12:30:00.000+05:30",
+          "day": 2,
+          "has_departed": false,
+          "is_stopping": false,
+          "actual_arrival": "2026-12-20T12:58:39.000+05:30",
+          "timing_basis": "reported"
+        },
+        {
+          "station_code": "AGC",
+          "eta": "2026-12-20T14:21:20.219+05:30",
+          "etd": "2026-12-20T14:30:45.076+05:30",
+          "scheduled_arrival": "2026-12-20T14:05:00.000+05:30",
+          "scheduled_departure": "2026-12-20T14:10:00.000+05:30",
+          "day": 2,
+          "has_departed": false,
+          "is_stopping": true,
+          "timing_basis": "predicted"
+        }
+      ]
+    }
+  },
+  "20424": {
+    "data": {
+      "train_number": "20424",
+      "journey_date": "2026-12-20",
+      "status": "RUNNING",
+      "confidence": "high",
+      "last_reported_at": "2026-12-20T12:58:39.000+05:30",
+      "freshness": {
+        "railcore_cache": "bypassed",
+        "retrieved_at": "2026-12-20T12:58:57.630+05:30",
+        "last_reported_at": "2026-12-20T12:58:39.000+05:30",
+        "age_seconds": 18,
+        "state": "fresh"
+      },
+      "current_station_code": "TKDC",
+      "stations": [
+        {
+          "station_code": "AGC",
+          "eta": "2026-12-20T15:30:03.368+05:30",
+          "etd": "2026-12-20T15:40:55.368+05:30",
+          "scheduled_arrival": "2026-12-20T14:15:00.000+05:30",
+          "scheduled_departure": "2026-12-20T14:20:00.000+05:30",
+          "day": 1,
+          "has_departed": false,
+          "is_stopping": true,
+          "timing_basis": "predicted"
+        },
+        {
+          "station_code": "GWL",
+          "eta": "2026-12-20T17:04:29.368+05:30",
+          "etd": "2026-12-20T17:13:23.368+05:30",
+          "scheduled_arrival": "2026-12-20T16:05:00.000+05:30",
+          "scheduled_departure": "2026-12-20T16:07:00.000+05:30",
+          "day": 1,
+          "has_departed": false,
+          "is_stopping": true,
+          "timing_basis": "predicted"
+        }
+      ]
+    }
+  },
+  "19326": {
+    "data": {
+      "train_number": "19326",
+      "journey_date": "2026-12-20",
+      "status": "AT_STATION",
+      "confidence": "high",
+      "last_reported_at": "2026-12-20T12:59:16.000+05:30",
+      "freshness": {
+        "railcore_cache": "bypassed",
+        "retrieved_at": "2026-12-20T12:59:42.876+05:30",
+        "last_reported_at": "2026-12-20T12:59:16.000+05:30",
+        "age_seconds": 26,
+        "state": "fresh"
+      },
+      "current_station_code": "MWC",
+      "stations": [
+        {
+          "station_code": "AGC",
+          "eta": "2026-12-20T15:57:52.068+05:30",
+          "etd": "2026-12-20T16:08:09.068+05:30",
+          "scheduled_arrival": "2026-12-20T13:55:00.000+05:30",
+          "scheduled_departure": "2026-12-20T14:00:00.000+05:30",
+          "day": 1,
+          "has_departed": false,
+          "is_stopping": true,
+          "timing_basis": "predicted"
+        },
+        {
+          "station_code": "GWL",
+          "eta": "2026-12-20T17:36:11.068+05:30",
+          "etd": "2026-12-20T17:54:13.068+05:30",
+          "scheduled_arrival": "2026-12-20T15:55:00.000+05:30",
+          "scheduled_departure": "2026-12-20T16:00:00.000+05:30",
+          "day": 1,
+          "has_departed": false,
+          "is_stopping": true,
+          "timing_basis": "predicted"
+        }
+      ]
+    }
+  }
+}

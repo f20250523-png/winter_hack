@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-state="NONE">
+<html lang="en" data-state="NONE" data-monitor="off">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fog Mode</title>
@@ -93,6 +93,24 @@ h1:focus{outline:0}
 .inflate{animation:inflate .7s cubic-bezier(.2,.8,.25,1.15) both}
 @keyframes inflate{from{transform:scaleY(.12) scaleX(.96);opacity:.4}to{transform:none;opacity:1}}
 
+/* Direct trains after the change */
+.options{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:1.2rem;padding:1rem 1.2rem;
+  box-shadow:0 12px 32px -20px rgba(20,24,31,.35);overflow-wrap:anywhere}
+.options h2{margin:0;font-size:1.2rem;font-stretch:var(--wide);line-height:1.25}
+.options p{margin:.35rem 0 0;font-size:.9rem;color:var(--soft)}
+.options ol{list-style:none;padding:0;margin:.8rem 0 0}
+.options li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.options li:first-child{background:#e1f3e8;border:0;border-radius:.8rem;padding:.8rem;margin-bottom:.4rem}
+.options li:nth-child(2){border:0}
+.options strong{display:block;font-size:1.12rem;font-variant-numeric:tabular-nums}
+.options li:first-child strong{font-size:1.28rem}
+.options small{font-weight:600;color:#145839}
+[data-state=AT_RISK] .answer,[data-state=MISSED] .answer{padding-top:1rem}
+[data-state=AT_RISK] .tubebox,[data-state=MISSED] .tubebox{margin-top:1.3rem}
+:is([data-state=AT_RISK],[data-state=MISSED]) h1{font-size:clamp(2rem,4vw,3.2rem);max-width:none;line-height:1.05;margin-bottom:.7rem}
+:is([data-state=AT_RISK],[data-state=MISSED]) .lede{max-width:65ch;font-size:1.12rem}
+.options:not([hidden])+.act{margin-top:1.3rem}
+
 /* action */
 .act{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem;margin:clamp(2rem,6vh,3rem) 0 0}
 .go{border:0;cursor:pointer;border-radius:999px;padding:1rem 2.2rem;font-weight:700;font-stretch:var(--wide);font-size:1.05rem;color:#fff;
@@ -103,6 +121,9 @@ h1:focus{outline:0}
 .next{margin:0;color:var(--soft);max-width:34ch}
 .next b{color:var(--ink);font-weight:600}
 #status{margin:.6rem 0 0;color:var(--soft);min-height:1.5em}
+.monitor{margin:1rem 0;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:1rem;background:rgba(255,255,255,.86)}
+.monitor p{font-size:.92rem;color:var(--soft);margin:.35rem 0 .7rem}
+.monitor button:disabled{opacity:.55;cursor:wait}
 
 /* more */
 .more{margin:3rem 0 0;border-top:1px solid var(--line)}
@@ -205,11 +226,27 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
       </div>
     </section>
 
+    <section id="options" class="options" aria-labelledby="opt-title" aria-live="polite" hidden>
+      <h2 id="opt-title"></h2>
+      <p id="opt-walk"></p>
+      <ol id="opt-list"></ol>
+      <p id="opt-note"></p>
+    </section>
     <div class="act">
       <button class="go" id="go" type="button" onclick="check()">Check now</button>
       <p class="next" id="next"></p>
     </div>
     <p id="status" role="status"></p>
+    <section id="monitor" class="monitor" hidden>
+      <b>Background email alerts</b>
+      <p>Monitor one RailCore trip every 10 minutes for up to 2 hours. AWS emails the confirmed address even when this page is closed. Changing the trip here won’t change an active monitor.</p>
+      <div class="chips">
+        <button type="button" class="chip" id="monitorStart" disabled>Start alerts for this trip</button>
+        <button type="button" class="chip" id="monitorStop" hidden>Stop alerts</button>
+        <button type="button" class="plain" id="monitorRefresh">Refresh status</button>
+      </div>
+      <p id="monitorStatus" role="status"></p>
+    </section>
 
     <details class="more" id="more">
       <summary>More about this answer</summary>
@@ -252,7 +289,7 @@ footer{color:var(--soft);font-size:.95rem;padding:2rem 0 6rem;max-width:56ch}
           <small class="note">For luggage, children or a slow walk.</small></div>
         <details class="adv" id="adv"><summary>Live times and day of run</summary>
           <div class="advin">
-            <label class="radio"><input type="radio" name="src" value="railcore" checked><span><b>RailCore</b>Needs the key set up on this computer. Each check uses about two of the 100 daily lookups.</span></label>
+            <label class="radio"><input type="radio" name="src" value="railcore" checked><span><b>RailCore</b>Each check uses two or three live lookups. Warnings can add two timetable and up to four live lookups for alternatives.</span></label>
             <label class="radio"><input type="radio" name="src" value="loko"><span><b>Loko</b>No key needed. One lookup each time you press the button.</span></label>
             <div class="days"><label class="f"><span>Day of run, first train</span><input id="d1" inputmode="numeric" maxlength="1" value="2"></label>
               <label class="f"><span>Day of run, second train</span><input id="d2" inputmode="numeric" maxlength="1" value="1"></label></div>
@@ -386,9 +423,33 @@ function tripLine(o){const d=new Intl.DateTimeFormat('en-GB',{weekday:'short',da
 function openSetup(){if(demo){location.href='/';return}$('home').hidden=true;$('setup').hidden=false;$('tripbtn').hidden=true;$('cancel').hidden=!trip;
   document.documentElement.dataset.state='NONE';fill(trip||read());setTimeout(()=>$('r0-in').focus(),0)}
 function showHome(){$('setup').hidden=true;$('home').hidden=false;$('tripbtn').hidden=!trip;if(trip)tripLine(trip);
-  document.documentElement.dataset.state=shown?shown.d.state:'NONE'}
+  document.documentElement.dataset.state=shown?shown.d.state:'NONE';
+  if(!demo&&document.documentElement.dataset.monitor==='on')monitorAction('status')}
+let monitoringBusy=false;
+async function monitorAction(action){
+  if(monitoringBusy)return;
+  monitoringBusy=true;
+  const start=$('monitorStart'),stop=$('monitorStop'),refresh=$('monitorRefresh'),msg=$('monitorStatus');
+  $('monitor').hidden=false;
+  start.disabled=stop.disabled=refresh.disabled=true;
+  msg.textContent='Contacting AWS…';
+  try{
+    const r=await fetch('/api/monitor',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(action==='start'?{action,trip}:{action})});
+    if(!r.ok)throw Error();
+    const result=await r.json();
+    msg.textContent=result.message;
+    start.hidden=!!result.active;stop.hidden=!result.active;
+    start.disabled=stop.disabled=false;
+  }catch(e){msg.textContent='Couldn’t verify the monitor. Check your AWS sign-in and refresh status.'}
+  finally{monitoringBusy=false;refresh.disabled=false}
+}
+$('monitorStart').onclick=()=>monitorAction('start');
+$('monitorStop').onclick=()=>monitorAction('stop');
+$('monitorRefresh').onclick=()=>monitorAction('status');
+const sameTrip=(a,b)=>[...FIELDS,'src'].every(k=>a[k]===b[k]);
 function save(ev){ev.preventDefault();if(!valid())return;trip=read();localStorage.setItem('fogmode-trip',JSON.stringify(trip));
-  if(shown&&(shown.o.t1!==trip.t1||shown.o.t2!==trip.t2||shown.o.date!==trip.date))clearAnswer();showHome();check()}
+  if(shown&&!sameTrip(shown.o,trip))clearAnswer();showHome();check()}
 
 /* ---------- words ---------- */
 function words(d,o){const t2=o.t2,ic=place(o.ic);
@@ -396,7 +457,7 @@ function words(d,o){const t2=o.t2,ic=place(o.ic);
     WATCH:['Probably, but keep checking.','This could still go either way. Check again in about 10 minutes.'],
     AT_RISK:[`You’ll probably miss the ${t2}.`,'Check again as you get closer, in case the trains make up time.'],
     UNKNOWN:['Not sure yet.','The latest reports are too old or too thin. Check again in a few minutes.'],
-    MISSED:[`The ${t2} left before you got there.`,'Fog Mode is going by the reported departure time.'],
+    MISSED:[`You missed the ${t2}.`,'Fog Mode is going by the reported departure time.'],
     DEPARTED:[`The ${t2} has left ${ic}.`,'Fog Mode can’t tell whether you were on it.'],
     RUN_NOT_FOUND:['That train isn’t running that day.','Check the train number and date in your trip.'],
     RUN_MISMATCH:['That’s a different run of the train.','Check the date and the day of run in your trip.'],
@@ -407,17 +468,64 @@ function words(d,o){const t2=o.t2,ic=place(o.ic);
     TIMEOUT:['No answer from the live times.','Check again in a minute.']})[d.state]||['Something went wrong.','Check again in a minute.']}
 
 /* ---------- answer ---------- */
-function clearAnswer(){shown=null;localStorage.removeItem('fogmode-last')}
+function clearAnswer(){shown=null;localStorage.removeItem('fogmode-last');$('options').hidden=true}
+const shortDate=d=>new Intl.DateTimeFormat('en-GB',{...IST,day:'numeric',month:'short'}).format(d);
+const optionsExpired=a=>Date.now()>(a.expires?+T(a.expires):+T(a.checked)+5*60000);
+function showOptions(d,o){
+  const a=d.alternatives,list=$('opt-list'),box=$('options');
+  box.hidden=!a||!['AT_RISK','MISSED'].includes(d.state);
+  list.replaceChildren();
+  if(box.hidden)return;
+  $('opt-title').textContent=`Next trains from ${place(o.ic)} to ${place(o.r2)}`;
+  const expired=optionsExpired(a);
+  const options=a.options.filter(t=>T(t.departure)>Date.now());
+  $('opt-walk').textContent=a.ready&&!expired?
+    `Platform unknown. Allow ${mins(a.walk)}${+o.extra?' including your extra time':''} to change. Ready around ${hm(T(a.ready))} on ${shortDate(T(a.ready))}.`:'';
+  let note='';
+  if(expired||options.length<a.options.length)note='Check again for fresh departure options.';
+  else if(a.reason==='inbound')note='We need a fresh arrival time to suggest a train. Check again in a few minutes.';
+  else if(a.blocked==='SETUP')note='Train lists need a RailCore key. Check the station timetable for the next departure.';
+  else if(a.blocked==='BUDGET'&&!options.length)note='The daily timetable limit has been reached. Check departures at the station.';
+  else if(a.missing_days.length)note=options.length?'Only part of the timetable was available. An earlier train may run.':'Couldn’t check the full timetable. Check departures at the station.';
+  else if(!options.length)note='We found no direct train under 15% estimated miss risk. Check station announcements for delays.';
+  if(!expired&&options.length){
+    options.forEach((t,i)=>{
+      const dep=T(t.departure),arr=T(t.arrival);
+      const row=document.createElement('li'),info=document.createElement('div'),times=document.createElement('strong'),risk=document.createElement('small');
+      times.textContent=`${shortDate(dep)} · ${hm(dep)}`+(arr?` → ${shortDate(arr)===shortDate(dep)?'':shortDate(arr)+' · '}${hm(arr)}`:'');
+      info.append(times,`${t.number} ${tidy(t.name)}`);
+      const source=document.createElement('div');
+      source.style.cssText='font-size:.85rem;color:var(--soft)';
+      if(t.live){
+        const scheduled=T(t.scheduled),delay=Math.round((dep-scheduled)/60000);
+        source.textContent=`Live estimate · scheduled ${hm(scheduled)}`+
+          (delay?` · ${mins(delay)} ${delay>0?'late':'early'}`:'')+(t.report?` · reported ${hm(T(t.report))}`:'');
+      }else source.textContent='Timetable only · live departure unconfirmed';
+      info.append(source);
+      if(t.relies_on_delay){
+        const caution=document.createElement('div');
+        caution.style.cssText='font-weight:600;font-size:.88rem;color:#854105';
+        caution.textContent='This connection depends on the delay. Recheck before switching.';
+        info.append(caution);
+      }
+      const pct=t.risk<.01?'<1%':t.risk>=.145?'<15%':Math.round(100*t.risk)+'%';
+      risk.textContent=(i===0?'Next option · ':'')+pct+' estimated miss risk';
+      row.append(info,risk);list.append(row);
+    });
+    note+=' Times in IST. Delays can shrink. Recheck departure and seat availability before booking.';
+  }
+  $('opt-note').textContent=note.trim()}
 function render(d,o,at,animate){
   shown={d,o,at};const[h,next]=words(d,o);const root=document.documentElement;root.dataset.state=d.state;
   $('head').textContent=h;$('next').textContent=next;
   const t=d.times||{},arr=T(t.arr_actual)||T(t.arr_expected)||T(t.arr_booked),dep=T(t.dep_actual)||T(t.dep_expected)||T(t.dep_booked);
   const walk=(d.walk||[8,15,28]).map(x=>x+(+o.extra||0)),p=d.p_last,unsure=d.state==='UNKNOWN';
-  const past=['DEPARTED','MISSED'].includes(d.state)&&t.arr_actual&&t.dep_actual,timed=arr&&dep&&(past||['LOW_RISK','WATCH','AT_RISK','UNKNOWN'].includes(d.state));
+  const past=['DEPARTED','MISSED'].includes(d.state)&&t.arr_actual&&t.dep_actual,timed=arr&&dep&&(past||d.state==='MISSED'&&t.arr_expected||['LOW_RISK','WATCH','AT_RISK','UNKNOWN'].includes(d.state));
   const pm=d.p_last??d.p_transfer_miss;
   let lede='';
   if(timed){const gap=(dep-arr)/6e4;
     lede=past?(gap>=0?`You got to ${place(o.ic)} <b>${mins(gap)}</b> before the ${o.t2} left.`:`Your train got to ${place(o.ic)} <b>${mins(gap)} after</b> the ${o.t2} left.`)
+      :d.state==='MISSED'?`The ${o.t2} left ${place(o.ic)} at ${hm(dep)} while your first train was still on the way.`
       :gap>=0?`You get to ${place(o.ic)} <b>${mins(gap)}</b> before the ${o.t2} leaves.`
       :`Your train gets to ${place(o.ic)} <b>${mins(gap)} after</b> the ${o.t2} is due to leave.`;
     if(pm!=null&&!(past&&gap<0)){const n=Math.round(pm*100),c=n<1?'less than 1 in 100':n>99?'more than 99 in 100':`about ${n} in 100`;lede+=` ${past?'Modelled chance the change was too tight':unsure?'Rough guess from old reports':'Chance of missing it'}: ${c}.`}}
@@ -437,7 +545,7 @@ function render(d,o,at,animate){
     tube.setAttribute('aria-label',$('lede').textContent);
     if(animate){tube.classList.remove('inflate');void tube.offsetWidth;tube.classList.add('inflate')}}
   if(d.data_delayed)$('next').textContent='Your earlier warning is kept because the latest reports are old. Check again in a few minutes.';
-  more(d,o);age()}
+  showOptions(d,o);more(d,o);age()}
 function where(id,txt,pf){const el=$(id);el.replaceChildren(txt);if(pf){const s=document.createElement('span');s.className='pf';s.textContent='Platform '+pf;el.append(s)}}
 function li(x){const e=document.createElement('li');e.textContent=x;return e}
 function more(d,o){const keep=x=>100-Math.round(x*100),oth=[];
@@ -455,6 +563,9 @@ function more(d,o){const keep=x=>100-Math.round(x*100),oth=[];
   $('why').replaceChildren(...(f.length?f:['No further detail.']).map(li));
   $('raw').textContent=JSON.stringify(d,null,2);drawHist()}
 function age(){if(!shown)return;const m=Math.floor((Date.now()-shown.at)/6e4);
+  if(shown.d.alternatives&&$('opt-list').childElementCount){
+    const a=shown.d.alternatives;
+    if(optionsExpired(a)||T(a.options[0].departure)<=Date.now())showOptions(shown.d,shown.o)}
   $('status').textContent=m<1?`Checked just now, at ${hm(new Date(shown.at))}.`:m>=10?`This answer is ${m} minutes old. Check again for a fresh one.`:`Checked ${m} min ago, at ${hm(new Date(shown.at))}.`}
 setInterval(age,30000);
 
@@ -467,11 +578,12 @@ function drawHist(){const L=logs();$('hist').replaceChildren(...(L.length?L:[nul
 /* ---------- check ---------- */
 async function check(){if(demo){location.href='/';return}if(!trip){openSetup();return}
   const o=trip,b=$('go'),who=o.src==='loko'?'Loko':'RailCore';b.disabled=true;b.textContent='Checking…';tracksRun(true);$('status').textContent=`Asking ${who} where both trains are.`;
-  const slow=setTimeout(()=>$('status').textContent=`Still waiting for ${who}.`,8000),ac=new AbortController(),kill=setTimeout(()=>ac.abort(),25000);
+  const slow=setTimeout(()=>$('status').textContent=`Still waiting for ${who}.`,8000),ac=new AbortController(),kill=setTimeout(()=>ac.abort(),56000);
   const q=new URLSearchParams({t1:o.t1,t2:o.t2,date:o.date,src:o.src,day:o.d1+','+o.d2,route:[o.r0,o.ic,o.r2].join(','),extra:o.extra||0});
-  if(shown&&!demo&&shown.o.t1===o.t1&&shown.o.t2===o.t2&&shown.o.date===o.date&&Date.now()-shown.at<3*36e5)q.set('prev',shown.d.state);
+  if(shown&&!demo&&sameTrip(shown.o,o)&&Date.now()-shown.at<3*36e5)q.set('prev',shown.d.state);
   let d;try{d=await (await fetch('/api/check?'+q,{signal:ac.signal})).json()}catch(e){d={state:e.name==='AbortError'?'TIMEOUT':'OFFLINE'}}
   clearTimeout(slow);clearTimeout(kill);tracksRun(false);b.disabled=false;b.textContent='Check again';
+  if(!sameTrip(o,trip))return;
   if(['TIMEOUT','OFFLINE'].includes(d.state)&&shown){const w=words(d,o);$('status').textContent=w[0]+' '+w[1]+' Your last answer is still shown.';return}
   const at=Date.now();render(d,o,at,true);$('head').focus();
   if(!['TIMEOUT','OFFLINE'].includes(d.state))localStorage.setItem('fogmode-last',JSON.stringify({d,o,at}));
@@ -509,12 +621,12 @@ addEventListener('resize',drawTracks);drawTracks();
 /* ---------- start ---------- */
 $('date').value=today();['r0','ic','r2'].forEach((k,i)=>$(k).value=['JP','AGC','GWL'][i]);$('t1').value='12548';$('t2').value='12280';
 try{const s=JSON.parse(localStorage.getItem('fogmode-trip'));if(s){if(!s.date||s.date<today())s.date=today();trip=s;FIELDS.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}}catch(e){}
-const dm=location.hash.match(/^#demo-(low|watch|risk|unknown|error|departed)$/);
-if(dm){demo=true;$('sample').hidden=false;trip=trip||read();showHome();$('go').textContent='Back to my trip';
+const dm=location.hash.match(/^#demo-(low|watch|risk|missed|unknown|error|departed)$/);
+if(dm){demo=true;$('sample').hidden=false;trip={t1:'12548',t2:'12280',r0:'JP',ic:'AGC',r2:'GWL',extra:'0',date:today()};showHome();$('go').textContent='Back to my trip';
   fetch('/api/demo?case='+dm[1]).then(r=>r.json()).then(d=>render(d,trip,Date.now(),true))}
 else if(trip){showHome();try{const l=JSON.parse(localStorage.getItem('fogmode-last'));
-  if(l&&l.o.t1===trip.t1&&l.o.t2===trip.t2&&l.o.date===trip.date){render(l.d,l.o,l.at,false);$('go').textContent='Check again'}
-  else{$('head').textContent='Ready when you are.';$('lede').textContent=`Press Check now to see whether the ${trip.t1} leaves you time for the ${trip.t2}.`;$('tubebox').hidden=true;$('next').textContent='Each check is one live lookup. Nothing runs in the background.';drawHist()}}catch(e){}}
+  if(l&&sameTrip(l.o,trip)){render(l.d,l.o,l.at,false);$('go').textContent='Check again'}
+  else{$('head').textContent='Ready when you are.';$('lede').textContent=`Press Check now to see whether the ${trip.t1} leaves you time for the ${trip.t2}.`;$('tubebox').hidden=true;$('next').textContent='Press the button to refresh the times on this page.';drawHist()}}catch(e){}}
 else openSetup();
 </script>
 </html>
